@@ -1,0 +1,110 @@
+DATA SOURCES FOR REPLICATING
+Rohner, Sunde, Vanden Eynde, Wright & Zeng (2026), "Aiding peace or conflict? The impact of
+USAID cuts on violence", Science 392, eaed6802. doi:10.1126/science.aed6802
+
+Compiled 2026-11-30 from the paper, Supplementary Materials (SM) Sections 3 and 5, and Table S3.
+Every link below was checked and responded on 2026-11-30, except SimpleMaps (item 9), which
+blocks automated checks.
+
+====================================================================================
+START HERE: OFFICIAL REPLICATION PACKAGE
+====================================================================================
+0. Harvard Dataverse replication package (code + merged dataset)
+   Landing page: https://doi.org/10.7910/DVN/EIPVPJ
+                 https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/EIPVPJ
+   Direct file:  https://dataverse.harvard.edu/api/access/datafile/13585020
+                 (USAID_Cuts_Analysis_Repo.zip, about 2.3 MB, version 1.0, released 2026-05-14,
+                  license CC0 1.0, MD5 80f475d720f6db09dd225546724f6e0b)
+   Notes: According to the paper, the package contains all code and the non-proprietary data. For
+          ACLED it includes only an aggregated, redacted version. That should be enough to
+          reproduce the main tables and figures. You need the raw sources below only to rebuild
+          the dataset from scratch or to extend it.
+
+====================================================================================
+RAW SOURCES (to rebuild the merged dataset)
+====================================================================================
+1. GODAD v1.0: Geocoded Official Development Assistance Dataset   [TREATMENT: US aid exposure]
+   What it is used for: US aid disbursements per ADM1 region, 2017-2020 average, in constant 2014
+     USD. Also sector and type splits (economic/production/social/other; governance/humanitarian/
+     economic development), and World Bank, Chinese, and European (FR, UK, DE) aid for robustness.
+   Data page:  https://godad.uni-goettingen.de/data/
+   Codebook:   https://godad.uni-goettingen.de/uploads/GODAD_codebook.pdf
+   Download:   the "Dataverse" button on the data page currently points to a Zenodo record
+               shared through a preview link (record 16310140). It is not yet a public Zenodo DOI.
+               If the link fails, contact the GODAD team at godad@listserv.dfn.de.
+   Files:      ADM1 and ADM2 panels and project-level data (.dta and .csv).
+   Cite:       Bomprezzi et al. (2024), "Wedded to Prosperity? Informal Influence and Regional
+               Favoritism", CEPR DP 18878 / CESifo WP 10969.
+   Chinese aid inside GODAD comes from AidData's Global Chinese Development Finance dataset
+   (the "Banking on Beijing" project). It is only needed if you want the original source:
+               https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-2-0
+   World Bank geocoded aid (an original source for GODAD's World Bank data):
+               https://www.aiddata.org/data/world-bank-geocoded-research-release-level-1-v1-4-2
+
+2. ACLED: Armed Conflict Location & Event Data   [OUTCOMES: events and fatalities]
+   What it is used for: weekly ADM1 counts of events and fatalities for March 2024 to November
+     2025, aggregated by the authors to months. Event types used: battles, protests, riots, and
+     violence against civilians.
+   Aggregated data (Africa, Admin1 x week; needs a free myACLED account):
+               https://acleddata.com/conflict-data/download-data-files/aggregated-data
+               https://acleddata.com/use-access/how-use-acleds-aggregated-data
+   Codebook:   https://acleddata.com/knowledge-base/codebook/
+   Disaggregated event-level data (used only for the ADM2 robustness checks): request access
+               from ACLED at access@acleddata.com, as the paper's data statement instructs.
+   CAVEATS:  - ACLED's licence does not allow redistributing raw data. Do not commit raw ACLED
+               files to a public repo.
+             - The SM says the public aggregated file covers "the most recent 12 months". By
+               now (Nov 2026), March 2024 to November 2025 may fall outside that window, so you
+               may need older aggregated files or event-level access. Check your account tier.
+             - ACLED's Admin1 names may not match GODAD's ADM1 units, so a crosswalk will be
+               needed (see item 8).
+
+3. GDELT 2.0 Event Database   [ROBUSTNESS: alternative conflict data, SM 5.5]
+   What it is used for: CAMEO root codes 14 and 15 (protests, demonstrations, rallies) and 19
+     (fights/battles), for the same window. The authors drop an anomalous Sinai, Egypt spike.
+   Data page:  https://www.gdeltproject.org/data.html
+   Raw files:  http://data.gdeltproject.org/gdeltv2/masterfilelist.txt   (15-minute event files)
+   Easier:     Google BigQuery table gdelt-bq.gdeltv2.events
+
+4. WorldPop   [DENOMINATOR: population for aid per 1,000 inhabitants]
+   What it is used for: gridded 2020 population, summed to ADM1 (and ADM2).
+   Population counts hub: https://hub.worldpop.org/project/categories?id=3
+   Note: the SM does not say which WorldPop product (constrained or unconstrained, 100m or 1km)
+         was used. Check the replication code, or use the 2020 unconstrained 1km global mosaic
+         as a default.
+
+5. ERA5 monthly averaged data on single levels (Copernicus C3S)   [CONTROLS: climate shocks]
+   What it is used for: flood, drought, heatwave and cold-spell dummies, defined as precipitation
+     or temperature more than 2 SD from the 1991-2020 mean.
+   Data page:  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means
+   DOI:        https://doi.org/10.24381/cds.f17050d7
+   Needs a free Copernicus CDS account and API key (the Python package "cdsapi").
+
+6. Polity V (Center for Systemic Peace)   [HETEROGENEITY: executive constraints]
+   What it is used for: XCONST (executive constraints), averaged over 2000-2018 per country.
+     "Cohesive" means the share of years above the African median.
+   Data page:  https://www.systemicpeace.org/inscrdata.html
+   Annual file: https://www.systemicpeace.org/inscr/p5v2018.xls
+   Manual:     https://www.systemicpeace.org/inscr/p5manualv2018.pdf
+
+7. GADM v3.6   [BOUNDARIES: ADM1/ADM2 polygons; identifying capital regions]
+   Download page: https://gadm.org/download_world36.html
+   All levels, one file: https://geodata.ucdavis.edu/gadm/gadm3.6/gadm36_levels_gpkg.zip
+   Note: the paper cites version 3.6 specifically, not the current 4.1. Use 3.6 so that units
+         match GODAD's ADM1 codes.
+
+8. ADM1 crosswalk (GODAD <-> ACLED <-> GADM): there is no external file. Build it from GADM 3.6
+   names and codes, or check whether the replication package already contains the merged keys.
+   The sample is all African countries: 870 ADM1 regions x 21 months.
+
+9. SimpleMaps World Cities Database (free "Basic" version)   [ROBUSTNESS: excluding capitals, SM 5.1]
+   Download page: https://simplemaps.com/data/world-cities
+   What it is used for: capital-city coordinates, overlaid on GADM 3.6 to flag capital regions.
+
+====================================================================================
+SUGGESTED ORDER
+====================================================================================
+1) Download item 0 and run the code. That reproduces the published results.
+2) Register for ACLED (item 2) and GODAD (item 1) access. These are the only gated sources and
+   the critical path for any extension, such as longer windows, other regions, or ADM2.
+3) Items 3-7 and 9 are public and can be fetched by script when needed.
