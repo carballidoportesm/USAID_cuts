@@ -1,0 +1,227 @@
+OPEN DECISIONS FOR THE REPLICATION
+Rohner, Sunde, Vanden Eynde, Wright & Zeng (2026), Science 392, eaed6802
+
+Choices the paper and Supplementary Materials (SM) do not pin down, or describe in ways that
+conflict. Each entry gives: the question, where it bites, the options, how we will test it
+against published numbers, and our default until tested. "SM p." = supplement page.
+
+When an entry is settled, mark it RESOLVED with the date and the evidence, and write a
+decision record in 00_Context_and_documents/decisions/.
+
+Status key: OPEN | DEFAULT CHOSEN (untested) | RESOLVED
+Last updated: 2026-12-02
+
+====================================================================================
+A. PINNED BY THE PAPER (not open; listed so we don't re-ask)
+====================================================================================
+- Unit: ADM1 region x month. 870 regions x 21 months = 18,270 obs (Table S2).
+- Window: March 2024 to November 2025 (SM p.S6). Post = February 2025 onward (SM p.S8).
+- Event time: t = 0 is February 2025; t = -1 (January 2025) is the reference (Fig. 2).
+- Treatment: average yearly US disbursements 2017-2020, constant 2014 USD, divided by 2020
+  WorldPop population, times 1,000, then IHS = asinh(x) (SM p.S5-S8).
+  Check: asinh(254.2) = 6.231, which matches the stated p75 IHS value of 6.23.
+- Binary treatment for event studies: above the 75th percentile of the ADM1 distribution
+  of per-1,000 aid, about $254.2 per 1,000 (SM p.S9, Table S19).
+- Main specification: region FE + country-by-month FE, SE clustered by ADM1 (SM p.S8).
+- Table S12 (weather placebo) uses region FE + month FE, not country-month FE (Table S12 note).
+- Table S7: Post1 = Feb-Jul 2025, Post2 = Aug-Nov 2025; SE clustered by country.
+- Fig. S6 exposure windows: 2015-20, 2016-20, 2017-20 (main), 2018-20, 2019-20, 2020.
+- Table S16: winsorize per-1,000 aid at p99 before IHS. Table S17: log(1+x).
+  Table S18: IHS of aid levels. Table S20: IHS of aid per person.
+- Table S19: Panel A >p75 of per-1,000 aid; Panel B >p75 of aid levels (cutoff 316,451 USD,
+  Table S18); Panel C any positive US aid.
+- Table S25: Chinese aid = average annual per-capita COMMITMENTS 2017-2020; High = above
+  the sample mean.
+- Table S5 drops 56 capital regions.
+
+====================================================================================
+B. OPEN DECISIONS
+====================================================================================
+
+--- Conflict outcomes (ACLED) ---------------------------------------------------------
+
+D01  Assigning ACLED weeks to months                                            OPEN
+     The aggregated file reports Saturday-to-Friday weeks. SM p.S6 says weekly rows are
+     "aggregated at the monthly level" without saying how weeks that span two months are
+     assigned.
+     Options: (a) month of the week's start (Saturday); (b) month of its end (Friday);
+              (c) month holding most of the week's days (4 or more of 7);
+              (d) split counts across months in proportion to days.
+     Test: Table S2 means, SDs and maxima of counts and deaths; Table S4 coefficients.
+     Default: (a), since the `week` column is the start date.
+     Script: 170_build_conflict_panel.do (option switch global $week_rule).
+
+D02  Matching ACLED Admin1 names to GADM 3.6 regions                            OPEN
+     ACLED uses current Admin1 boundaries; GADM 3.6 dates from about 2018. Examples:
+     Uganda has 58 regions in GADM 3.6 but 130 districts in ACLED (newer districts were
+     carved out of old ones, so several ACLED districts map into one GADM region); spelling
+     differs (GADM "Kibale" vs ACLED "Kibaale"); Ethiopia's new regions (Sidama, South West,
+     Central and South Ethiopia). The SM does not say how the two were linked.
+     Options: (a) normalized name match, then ACLED centroid inside a GADM polygon, then a
+              manual override file; (b) centroid-in-polygon only.
+     Note: when an ACLED region splits a GADM region (or the reverse), all events go to one
+     gid_1 under (a)/(b), because the aggregated file has no event coordinates. Event-level
+     data (Research access) would allow an exact point-in-polygon assignment.
+     Test: Table S2 conflict statistics; number of regions with any event.
+     Default: (a). Script: 130_spatial_acled_crosswalk.R; manual file in $dropbox/crosswalks.
+
+D03  Which events count as "all ACLED events"                                   OPEN
+     Table S3 defines total counts as "battles, protests, riots, strategic developments,
+     and violence against civilians", which omits Explosions/Remote violence. Elsewhere
+     the SM says "an overall conflict measure that captures all ACLED events".
+     Options: (a) all six event types; (b) the five listed in Table S3.
+     Test: Table S2 mean of total counts (5.02) and deaths (1.44); the "any event" mean.
+     Default: (a).
+
+D04  Category definitions                                                       DEFAULT CHOSEN
+     Battles = event_type "Battles"; Protest/riot = "Protests" + "Riots"; VAC = event_type
+     "Violence against civilians" (not civilian-targeting remote violence). Deaths = sum of
+     `fatalities` within the category. "Any" = count > 0.
+     Test: Table S2 rows for each category.
+
+D05  ACLED data vintage                                                         OPEN (cannot fully resolve)
+     ACLED revises past events. Our file was downloaded 2026-12-02; the authors' around
+     November 2025 to March 2026. Small differences in counts are expected.
+     Action: set a tolerance for "matching" Table S2/S4 and report differences.
+
+D06  ADM2 conflict outcomes (Table S8)                                          OPEN
+     Needs event-level ACLED (Research access level). The SM also mentions an ADM2
+     "consistency check" (ADM1 total = sum of ADM2), but not how failing regions are treated.
+     Default: skip Table S8 until event-level data is available.
+
+--- Region universe and population -------------------------------------------------------
+
+D07  The 870-region universe                                                    DEFAULT CHOSEN
+     GODAD's ADM1 file has exactly 870 GADM 3.6 regions in 58 African countries and
+     territories (including Western Sahara, Mayotte, Reunion and Saint Helena). SM says
+     "covering most of Africa".
+     Default: these 870. Check: N = 18,270 and Table S2 statistics.
+
+D08  WorldPop product                                                           OPEN
+     SM says only "gridded population ... 2020" (ref. 43 is the WorldPop homepage).
+     Candidates: (a) classic Global 2000-2020 unconstrained 1 km mosaic
+     (ppp_2020_1km_Aggregated.tif); (b) Global2 R2025A constrained, UN-adjusted 1 km
+     (global_pop_2020_CN_1km_R2025A_UA_v1.tif, alpha release); (c) 100 m constrained 2020;
+     (d) UN-adjusted versions of (a).
+     Test (in 200_check_population.do): Kibale = $0, Kayunga = $251, Kitgum = $1,393 per
+     1,000; p75 = 254.2; mean 857.64, SD 4,021.79, median 11.46; IHS mean 3.37 and SD 3.34.
+     The level p75 (316,451 USD) involves no population, so it tests the GODAD aggregation
+     separately: if levels match but per-1,000 values do not, the population product is wrong.
+     Default: (a). Global $pop_product in _config.do.
+
+D09  How rasters are summed within regions                                      OPEN
+     Options: (a) coverage-fraction weighted sum (exactextractr); (b) cells whose centre
+     falls inside the polygon.
+     Test: same checks as D08 (matters for small regions and coastal or island units).
+     Default: (a).
+
+--- Aid exposure (GODAD) ---------------------------------------------------------------
+
+D10  Which US aid variable                                                      OPEN
+     GODAD's ADM1 file has USA_disb (all CRS-located projects) and USA_disb_aims (adds
+     recipient-system AIMS data), each with sector splits. The project-level file also
+     allows filtering by precision_crs. The SM says only "yearly disbursements in constant
+     2014 US dollars".
+     Options: (a) USA_disb from the ADM1 file; (b) USA_disb_aims; (c) rebuild from the
+              project-level file with a precision filter (for example precision_crs >= 3).
+     Test: level p75 = 316,451 USD (Table S18); Table S2 statistics; Kayunga and Kitgum.
+     Default: (a).
+
+D11  Averaging over 2017-2020                                                   DEFAULT CHOSEN
+     Mean of the four annual values with years without aid counted as 0 (not missing).
+     Negative disbursements (refunds) are kept as recorded, then the average is floored at 0
+     only if needed for IHS (to be checked: are there negative averages?).
+     Test: as D10.
+
+D12  Sector split (Table S21)                                                   DEFAULT CHOSEN
+     Use GODAD's USA_disb_{eco,soc,prod,other}_split columns, averaged and scaled like the
+     total. Check that the four splits sum to USA_disb.
+
+D13  Aid types (Tables S22-S23)                                                 OPEN
+     Governance / Humanitarian / Economic development / Other, built by "grouping GODAD
+     subcategories, as defined by the OECD". The mapping from OECD purpose codes to these
+     four groups is not given; Table S23 lists the subcategories with project counts and
+     dollar shares.
+     Plan: rebuild the mapping from Table S23's subcategory list and the project-level
+     `purpose_code`/`sector_name`; check counts and shares against Table S23.
+
+D14  Other donors (Tables S10-S11, S25)                                         OPEN
+     World Bank: WB_disb total or IDA + IBRD? European: France + UK + Germany disbursements,
+     but France also has separate AFD project data in GODAD. China: CHN_comm (ODA-like +
+     OOF-like) or ODA-like only?
+     Defaults: WB_disb total; FRA + UK + GER from the CRS-based columns (no AFD extra);
+     CHN_comm total. Test: Table S2 rows for WB, China and European aid.
+
+D15  75th percentile                                                            DEFAULT CHOSEN
+     Computed across the 870 regions (one value per region), not across region-months.
+     Treated = strictly above p75. Test: cutoff of about 254.2 and share treated = 25%.
+
+--- Institutions (Polity V) ------------------------------------------------------------
+
+D16  Executive constraints: two conflicting descriptions                        OPEN
+     SM p.S7: "share of years between 2000 and 2018 in which a country's executive
+     constraint score is above the continent's median". Table S24 note: "average value over
+     2000-2018 ... above the median = High, at or below = Low; countries missing more than
+     half of their Polity values are excluded". Table S3: "country-level average of XCONST".
+     Options: (a) country average of XCONST, High if above the median of country averages
+              (Table S24 / S3); (b) share of years above the pooled African median (SM p.S7).
+     Default: (a), since the Table S24 note is the most specific. Test: Table S24.
+
+D17  Polity special codes and coverage                                          OPEN
+     XCONST takes -66 (foreign interruption), -77 (anarchy) and -88 (transition).
+     Options: treat all as missing (default); or convert as Polity does for polity2.
+     Small states (under about 500,000 people) are not in Polity; they are excluded from
+     Table S24 by the "missing more than half" rule.
+     Also needed: a Polity scode/ccode to ISO3 crosswalk (Sudan / South Sudan, etc.).
+
+--- Capitals (SimpleMaps) --------------------------------------------------------------
+
+D18  Defining capital regions                                                   OPEN
+     Target: 56 regions dropped (Table S5 note). SimpleMaps marks national capitals as
+     capital == "primary", but some countries have more than one capital or a seat of
+     government different from the official capital (South Africa, Cote d'Ivoire,
+     Tanzania, Benin, Eswatini, Western Sahara).
+     Default: all "primary" cities, one region each; adjust if the count is not 56.
+
+--- Climate (ERA5) ---------------------------------------------------------------------
+
+D19  Region climate series                                                      OPEN
+     Options: area-weighted mean of ERA5 cells in the region (default) vs simple mean vs
+     population-weighted mean. Variables: 2 m temperature and total precipitation, monthly
+     means. Anomaly: more than 2 SD from the region's own calendar-month mean over
+     1991-2020 (pinned by SM p.S13). Flood = precipitation above, drought = below,
+     heatwave = temperature above, cold spell = below.
+     Test: Table S2 means for Flood, Drought, Heatwave, Coldspell.
+
+--- GDELT ------------------------------------------------------------------------------
+
+D20  GDELT event codes and location                                             OPEN
+     SM p.S13 calls root codes 14 and 15 "protests, demonstrations, and rallies", but in
+     CAMEO 14 = Protest and 15 = Exhibit force posture; 19 = Fight.
+     Options: (a) codes 14 + 15 as written; (b) 14 only. Also open: which location field
+     (ActionGeo), whether to count events or mentions, and how the Sinai anomaly was
+     dropped (all of Sinai, or one region-month).
+     Test: Table S15 summary statistics.
+
+--- Event study, placebos and inference -----------------------------------------------
+
+D21  Event-study blocks (Fig. S4, Table S9)                                     OPEN
+     Block B3 contains t = -1. The boundaries of the other blocks are only visible in
+     Fig. S4. Plan: read them off the figure and check against Table S9.
+
+D22  Time-reshuffle placebo (Fig. S5)                                           OPEN
+     "Every observation in the same month is assigned to the same placebo month."
+     Unknown: number of draws, seed, and whether Post is re-defined on the shuffled months
+     (presumably yes). Default: 1,000 draws, Post re-defined. Test: the p-values implied
+     by Fig. S5.
+
+====================================================================================
+C. HOW EACH DECISION IS TESTED
+====================================================================================
+Checks live in 10_replication/code/2xx_check_*.do and write
+10_replication/results/checks/<script>_vs_published.csv.
+  200_check_population.do  -> D07, D08, D09, D10, D11, D15
+  210_check_conflict.do    -> D01, D02, D03, D04, D05
+  220_tab_summary_stats.do -> full Table S2 (all of the above plus D14, D19)
+  230_tab_aid_types.do     -> D13 (Table S23)
+  Main coefficients (Table S4) in 300_main_did.do are the final check for everything.
