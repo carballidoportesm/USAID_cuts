@@ -14,7 +14,7 @@ never edit it): Gentzkow & Shapiro (2014), TIER, AEA Data Editor standards.
   (`ACLED_data`, `GODAD_data`, `GADM_v3.6_data`, `POLITY_V_data`, `SIMPLEMAPS_data`,
   `WORLDPOP_data`, `ERA5_data`, `GDELT_data`) are read-only inputs.
 - **Independent replication.** Build everything from the Supplementary Materials
-  (`00_Context_and_documents/science.aed6802_sm.pdf`) and raw data. Do not open the
+  (`00_Context_and_documents/Supplementary_Materials.pdf`) and raw data. Do not open the
   authors' Dataverse package (code or data) unless the owner says so.
 - **Languages.** R only for spatial work (rasters, NetCDF, polygons, point-in-polygon).
   Everything else is Stata (StataNow 19 MP). R scripts hand off plain CSV files; Stata never
@@ -27,27 +27,30 @@ USAID_cuts/
 ├── CLAUDE.md                    this file
 ├── README.md                    project overview and how to run
 ├── 00_Context_and_documents/    paper, SM, data_sources.txt, open_decisions.txt
-│   └── decisions/               NNNN-title.md records once a choice is settled
-├── 10_replication/
-│   ├── code/                    master.do, _config.do, _config.R, _progs.do, numbered stages
-│   ├── results/
-│   │   ├── tables/              .tex produced by code, never hand-edited
-│   │   ├── figures/             .pdf/.png produced by code
-│   │   └── checks/              comparisons of our numbers against published ones
-│   └── README.md
+├── 01_replication_code/         master.do, _config.do, _config.R, _progs.do, numbered stages
+│   └── inputs/                  values transcribed from the SM (published_*.csv)
+├── 01.1_replication_outputs/
+│   ├── tables/                  .tex produced by code, never hand-edited
+│   ├── figures/                 .pdf/.png produced by code
+│   ├── checks/                  results_*.dta/csv and comparisons with published numbers
+│   └── logs/                    replication_run.log and the R script logs
 ├── 20_extensions/               research beyond the replication (later)
 └── 90_scratchpad/               throwaway exploration, not part of the pipeline
 ```
+
+Overleaf (Dropbox, `.../Aplicaciones/Overleaf/USAID`): `replication_report.tex` reads
+`01.1_replication_outputs/{tables,figures}`, which `390_export_overleaf.do` fills on every run.
 
 Dropbox side: `$dropbox/created/spatial` (R outputs), `$dropbox/created/build` (Stata
 intermediates), `$dropbox/crosswalks` (hand-curated mappings, versioned by date in the name).
 
 ## Code conventions
 
-- **Ordinal prefixes encode run order.** `1xx` build (R spatial `100–150`, Stata build
-  `160–190`), `2xx` validation checks and descriptives, `3xx` analysis. Gaps leave room.
+- **Ordinal prefixes encode run order.** `1xx` build (R spatial `100–145`, Stata `150–190`; `145_gdelt_extract.sql` is a manual BigQuery step),
+  `2xx` validation checks and descriptives, `3xx` analysis. Gaps leave room.
 - **One entry point.** `master.do` runs everything downstream of raw data, including the R
-  scripts via `shell "$rscript" <script>`. No manual steps.
+  scripts via `shell $rscript <script>` (logs in `01.1_replication_outputs/logs`). No manual steps.
+  Run it in batch from any folder other than `logs/`: `StataMP-64.exe /e do .../master.do`.
 - **Setup helpers start with `_`** (`_config.do`, `_config.R`, `_progs.do`). Every numbered
   script loads its config, so any script can run alone.
 - **Paths:** machine-specific paths appear only in the per-user block of `_config.*`, keyed on
@@ -60,7 +63,7 @@ intermediates), `$dropbox/crosswalks` (hand-curated mappings, versioned by date 
 - **Every built dataset is checked** (unique keys, expected N, no missing treatment) with
   `assert`/`isid` or `stopifnot` before saving.
 - **Every published number we try to hit is compared in code**, written to
-  `results/checks/<script>_vs_published.csv` (our value, published value, difference).
+  `01.1_replication_outputs/checks/` (our value, published value, difference).
 - **Ambiguities**: never decide silently. Log them in
   `00_Context_and_documents/open_decisions.txt` (ID `Dnn`), implement switchable options
   where feasible, and record the settled choice as a decision record.

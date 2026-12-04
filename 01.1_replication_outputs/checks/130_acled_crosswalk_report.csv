@@ -1,0 +1,848 @@
+country,admin1,centroid_latitude,centroid_longitude,iso3,key_name,gid_centroid,gid_nearest,gid_name,gid_1,method,name_centroid_conflict
+Algeria,Adrar,26.484,-1.388,DZA,adrar,DZA.1_1,,DZA.1_1,DZA.1_1,name,FALSE
+Algeria,Ain Defla,36.161,2.086,DZA,aindefla,DZA.2_1,,DZA.2_1,DZA.2_1,name,FALSE
+Algeria,Alger,36.702,3.032,DZA,alger,DZA.4_1,,DZA.4_1,DZA.4_1,name,FALSE
+Algeria,Annaba,36.846,7.6,DZA,annaba,DZA.5_1,,DZA.5_1,DZA.5_1,name,FALSE
+Algeria,Batna,35.341,5.731,DZA,batna,DZA.6_1,,DZA.6_1,DZA.6_1,name,FALSE
+Algeria,Bechar,31.39,-2.017,DZA,bechar,DZA.7_1,,DZA.7_1,DZA.7_1,name,FALSE
+Algeria,Bejaia,36.558,4.79,DZA,bejaia,DZA.8_1,,DZA.8_1,DZA.8_1,name,FALSE
+Algeria,Biskra,34.788,5.81,DZA,biskra,DZA.9_1,,DZA.9_1,DZA.9_1,name,FALSE
+Algeria,Blida,36.504,2.956,DZA,blida,DZA.10_1,,DZA.10_1,DZA.10_1,name,FALSE
+Algeria,Bordj Bou Arreridj,36.098,4.663,DZA,bordjbouarreridj,DZA.11_1,,DZA.11_1,DZA.11_1,name,FALSE
+Algeria,Bouira,36.233,3.908,DZA,bouira,DZA.12_1,,DZA.12_1,DZA.12_1,name,FALSE
+Algeria,Boumerdes,36.736,3.62,DZA,boumerdes,DZA.13_1,,DZA.13_1,DZA.13_1,name,FALSE
+Algeria,Chlef,36.205,1.267,DZA,chlef,DZA.14_1,,DZA.14_1,DZA.14_1,name,FALSE
+Algeria,Constantine,36.36,6.668,DZA,constantine,DZA.15_1,,DZA.15_1,DZA.15_1,name,FALSE
+Algeria,Djanet,24.121,9.588,DZA,djanet,DZA.22_1,,,DZA.22_1,centroid,FALSE
+Algeria,Djelfa,34.347,3.212,DZA,djelfa,DZA.16_1,,DZA.16_1,DZA.16_1,name,FALSE
+Algeria,El Bayadh,32.608,1.11,DZA,elbayadh,DZA.17_1,,DZA.17_1,DZA.17_1,name,FALSE
+Algeria,El Tarf,36.672,8.071,DZA,eltarf,DZA.19_1,,DZA.19_1,DZA.19_1,name,FALSE
+Algeria,Guelma,36.349,7.412,DZA,guelma,DZA.21_1,,DZA.21_1,DZA.21_1,name,FALSE
+Algeria,Illizi,27.854,7.813,DZA,illizi,DZA.22_1,,DZA.22_1,DZA.22_1,name,FALSE
+Algeria,Jijel,36.731,5.961,DZA,jijel,DZA.23_1,,DZA.23_1,DZA.23_1,name,FALSE
+Algeria,Khenchela,34.916,6.904,DZA,khenchela,DZA.24_1,,DZA.24_1,DZA.24_1,name,FALSE
+Algeria,Laghouat,33.75,2.639,DZA,laghouat,DZA.25_1,,DZA.25_1,DZA.25_1,name,FALSE
+Algeria,Medea,35.978,3.012,DZA,medea,DZA.28_1,,DZA.28_1,DZA.28_1,name,FALSE
+Algeria,Mila,36.252,6.165,DZA,mila,DZA.29_1,,DZA.29_1,DZA.29_1,name,FALSE
+Algeria,Msila,35.125,4.21,DZA,msila,DZA.26_1,,DZA.26_1,DZA.26_1,name,FALSE
+Algeria,Naama,33.234,-0.818,DZA,naama,DZA.31_1,,DZA.31_1,DZA.31_1,name,FALSE
+Algeria,Oran,35.623,-0.703,DZA,oran,DZA.32_1,,DZA.32_1,DZA.32_1,name,FALSE
+Algeria,Oum El Bouaghi,35.813,7.017,DZA,oumelbouaghi,DZA.34_1,,DZA.34_1,DZA.34_1,name,FALSE
+Algeria,Relizane,35.839,0.911,DZA,relizane,DZA.35_1,,DZA.35_1,DZA.35_1,name,FALSE
+Algeria,Setif,36.109,5.559,DZA,setif,DZA.37_1,,DZA.37_1,DZA.37_1,name,FALSE
+Algeria,Sidi Bel Abbes,34.687,-0.44,DZA,sidibelabbes,DZA.38_1,,DZA.38_1,DZA.38_1,name,FALSE
+Algeria,Skikda,36.755,6.889,DZA,skikda,DZA.39_1,,DZA.39_1,DZA.39_1,name,FALSE
+Algeria,Tamanrasset,23.712,2.384,DZA,tamanrasset,DZA.41_1,,DZA.41_1,DZA.41_1,name,FALSE
+Algeria,Tebessa,35.12,7.894,DZA,tebessa,DZA.42_1,,DZA.42_1,DZA.42_1,name,FALSE
+Algeria,Tiaret,34.897,1.591,DZA,tiaret,DZA.43_1,,,DZA.43_1,centroid,FALSE
+Algeria,Tindouf,27.581,-6.269,DZA,tindouf,DZA.44_1,,DZA.44_1,DZA.44_1,name,FALSE
+Algeria,Tipaza,36.53,2.17,DZA,tipaza,DZA.45_1,,DZA.45_1,DZA.45_1,name,FALSE
+Algeria,Tissemsilt,35.788,1.833,DZA,tissemsilt,DZA.46_1,,DZA.46_1,DZA.46_1,name,FALSE
+Algeria,Tizi Ouzou,36.683,4.239,DZA,tiziouzou,DZA.47_1,,DZA.47_1,DZA.47_1,name,FALSE
+Algeria,Tlemcen,34.673,-1.295,DZA,tlemcen,DZA.48_1,,DZA.48_1,DZA.48_1,name,FALSE
+Angola,Bengo,-8.284,13.988,AGO,bengo,AGO.1_1,,AGO.1_1,AGO.1_1,name,FALSE
+Angola,Benguela,-12.819,13.901,AGO,benguela,AGO.2_1,,AGO.2_1,AGO.2_1,name,FALSE
+Angola,Bie,-12.442,17.417,AGO,bie,AGO.3_1,,AGO.3_1,AGO.3_1,name,FALSE
+Angola,Cabinda,-5.081,12.256,AGO,cabinda,AGO.4_1,,AGO.4_1,AGO.4_1,name,FALSE
+Angola,Cuando Cubango,-15.803,19.467,AGO,cuandocubango,AGO.5_1,,AGO.5_1,AGO.5_1,name,FALSE
+Angola,Cuanza Norte,-8.859,15.096,AGO,cuanzanorte,AGO.6_1,,AGO.6_1,AGO.6_1,name,FALSE
+Angola,Cuanza Sul,-10.945,15.049,AGO,cuanzasul,AGO.7_1,,AGO.7_1,AGO.7_1,name,FALSE
+Angola,Cunene,-16.293,15.601,AGO,cunene,AGO.8_1,,AGO.8_1,AGO.8_1,name,FALSE
+Angola,Huambo,-12.605,15.609,AGO,huambo,AGO.9_1,,AGO.9_1,AGO.9_1,name,FALSE
+Angola,Huila,-14.853,15.01,AGO,huila,AGO.10_1,,AGO.10_1,AGO.10_1,name,FALSE
+Angola,Luanda,-9.591,13.678,AGO,luanda,AGO.1_1,,AGO.11_1,AGO.11_1,name,TRUE
+Angola,Lunda Norte,-8.599,19.35,AGO,lundanorte,AGO.12_1,,AGO.12_1,AGO.12_1,name,FALSE
+Angola,Lunda Sul,-9.898,20.953,AGO,lundasul,AGO.13_1,,AGO.13_1,AGO.13_1,name,FALSE
+Angola,Malanje,-9.53,16.266,AGO,malanje,AGO.14_1,,AGO.14_1,AGO.14_1,name,FALSE
+Angola,Moxico,-13.386,19.973,AGO,moxico,AGO.15_1,,AGO.15_1,AGO.15_1,name,FALSE
+Angola,Namibe,-15.394,12.729,AGO,namibe,AGO.16_1,,AGO.16_1,AGO.16_1,name,FALSE
+Angola,Uige,-7.126,15.39,AGO,uige,AGO.17_1,,AGO.17_1,AGO.17_1,name,FALSE
+Angola,Zaire,-6.813,13.471,AGO,zaire,AGO.18_1,,AGO.18_1,AGO.18_1,name,FALSE
+Benin,Alibori,11.466,2.796,BEN,alibori,BEN.1_1,,BEN.1_1,BEN.1_1,name,FALSE
+Benin,Atacora,10.518,1.52,BEN,atacora,BEN.2_1,,,BEN.2_1,centroid,FALSE
+Benin,Atlantique,6.613,2.219,BEN,atlantique,BEN.3_1,,BEN.3_1,BEN.3_1,name,FALSE
+Benin,Borgou,9.71,2.74,BEN,borgou,BEN.4_1,,BEN.4_1,BEN.4_1,name,FALSE
+Benin,Collines,7.941,2.166,BEN,collines,BEN.5_1,,BEN.5_1,BEN.5_1,name,FALSE
+Benin,Couffo,7.133,1.757,BEN,couffo,BEN.7_1,,BEN.7_1,BEN.7_1,name,FALSE
+Benin,Donga,9.264,1.719,BEN,donga,BEN.6_1,,BEN.6_1,BEN.6_1,name,FALSE
+Benin,Littoral,6.371,2.392,BEN,littoral,BEN.8_1,,BEN.8_1,BEN.8_1,name,FALSE
+Benin,Mono,6.544,1.844,BEN,mono,BEN.9_1,,BEN.9_1,BEN.9_1,name,FALSE
+Benin,Oueme,6.666,2.516,BEN,oueme,BEN.10_1,,BEN.10_1,BEN.10_1,name,FALSE
+Benin,Plateau,7.099,2.647,BEN,plateau,BEN.11_1,,BEN.11_1,BEN.11_1,name,FALSE
+Benin,Zou,7.281,2.123,BEN,zou,BEN.12_1,,BEN.12_1,BEN.12_1,name,FALSE
+Botswana,Central,-21.482,25.909,BWA,central,BWA.1_1,,BWA.1_1,BWA.1_1,name,FALSE
+Botswana,Chobe,-18.39,24.706,BWA,chobe,BWA.2_1,,BWA.2_1,BWA.2_1,name,FALSE
+Botswana,Kweneng,-23.864,24.53,BWA,kweneng,BWA.9_1,,BWA.9_1,BWA.9_1,name,FALSE
+Botswana,Ngamiland,-19.512,22.999,BWA,ngamiland,BWA.12_1,,,BWA.12_1,centroid,FALSE
+Botswana,Ngwaketsi,-24.955,24.92,BWA,ngwaketsi,BWA.15_1,,,BWA.15_1,centroid,FALSE
+Botswana,North East,-21.019,27.525,BWA,northeast,BWA.11_1,,BWA.11_1,BWA.11_1,name,FALSE
+Botswana,South East,-24.99,25.726,BWA,southeast,BWA.14_1,,BWA.14_1,BWA.14_1,name,FALSE
+Burkina Faso,Boucle du Mouhoun,12.474,-3.589,BFA,boucledumouhoun,BFA.1_1,,BFA.1_1,BFA.1_1,name,FALSE
+Burkina Faso,Cascades,10.309,-4.49,BFA,cascades,BFA.2_1,,BFA.2_1,BFA.2_1,name,FALSE
+Burkina Faso,Centre,12.363,-1.542,BFA,centre,BFA.7_1,,BFA.7_1,BFA.7_1,name,FALSE
+Burkina Faso,Centre-Est,11.718,-0.276,BFA,centreest,BFA.3_1,,BFA.3_1,BFA.3_1,name,FALSE
+Burkina Faso,Centre-Nord,13.224,-1.031,BFA,centrenord,BFA.4_1,,BFA.4_1,BFA.4_1,name,FALSE
+Burkina Faso,Centre-Ouest,11.904,-2.304,BFA,centreouest,BFA.5_1,,BFA.5_1,BFA.5_1,name,FALSE
+Burkina Faso,Centre-Sud,11.587,-1.062,BFA,centresud,BFA.6_1,,BFA.6_1,BFA.6_1,name,FALSE
+Burkina Faso,Est,12.257,1.006,BFA,est,BFA.8_1,,BFA.8_1,BFA.8_1,name,FALSE
+Burkina Faso,Hauts-Bassins,11.396,-4.033,BFA,hautsbassins,BFA.9_1,,,BFA.9_1,centroid,FALSE
+Burkina Faso,Nord,13.453,-2.251,BFA,nord,BFA.10_1,,BFA.10_1,BFA.10_1,name,FALSE
+Burkina Faso,Plateau-Central,12.402,-0.889,BFA,plateaucentral,BFA.11_1,,BFA.11_1,BFA.11_1,name,FALSE
+Burkina Faso,Sahel,14.024,-0.768,BFA,sahel,BFA.12_1,,BFA.12_1,BFA.12_1,name,FALSE
+Burkina Faso,Sud-Ouest,10.388,-3.282,BFA,sudouest,BFA.13_1,,BFA.13_1,BFA.13_1,name,FALSE
+Burundi,Bubanza,-3.118,29.399,BDI,bubanza,BDI.1_1,,BDI.1_1,BDI.1_1,name,FALSE
+Burundi,Bujumbura Mairie,-3.394,29.367,BDI,bujumburamairie,BDI.2_1,,BDI.2_1,BDI.2_1,name,FALSE
+Burundi,Bujumbura Rural,-3.463,29.485,BDI,bujumburarural,BDI.3_1,,BDI.3_1,BDI.3_1,name,FALSE
+Burundi,Bururi,-3.859,29.732,BDI,bururi,BDI.4_1,,BDI.4_1,BDI.4_1,name,FALSE
+Burundi,Cankuzo,-3.144,30.591,BDI,cankuzo,BDI.5_1,,BDI.5_1,BDI.5_1,name,FALSE
+Burundi,Cibitoke,-2.847,29.262,BDI,cibitoke,BDI.6_1,,BDI.6_1,BDI.6_1,name,FALSE
+Burundi,Gitega,-3.451,29.963,BDI,gitega,BDI.7_1,,BDI.7_1,BDI.7_1,name,FALSE
+Burundi,Karuzi,-3.149,30.079,BDI,karuzi,BDI.8_1,,BDI.8_1,BDI.8_1,name,FALSE
+Burundi,Kayanza,-3.009,29.662,BDI,kayanza,BDI.9_1,,BDI.9_1,BDI.9_1,name,FALSE
+Burundi,Kirundo,-2.556,30.166,BDI,kirundo,BDI.10_1,,BDI.10_1,BDI.10_1,name,FALSE
+Burundi,Makamba,-4.235,29.8,BDI,makamba,BDI.11_1,,BDI.11_1,BDI.11_1,name,FALSE
+Burundi,Muramvya,-3.267,29.653,BDI,muramvya,BDI.12_1,,BDI.12_1,BDI.12_1,name,FALSE
+Burundi,Muyinga,-2.735,30.316,BDI,muyinga,BDI.13_1,,BDI.13_1,BDI.13_1,name,FALSE
+Burundi,Mwaro,-3.51,29.715,BDI,mwaro,BDI.14_1,,BDI.14_1,BDI.14_1,name,FALSE
+Burundi,Ngozi,-2.872,29.923,BDI,ngozi,BDI.15_1,,BDI.15_1,BDI.15_1,name,FALSE
+Burundi,Rumonge,-3.875,29.47,BDI,rumonge,BDI.4_1,,,BDI.4_1,centroid,FALSE
+Burundi,Rutana,-3.865,30.093,BDI,rutana,BDI.16_1,,BDI.16_1,BDI.16_1,name,FALSE
+Burundi,Ruyigi,-3.461,30.344,BDI,ruyigi,BDI.17_1,,BDI.17_1,BDI.17_1,name,FALSE
+Cameroon,Adamaoua,7.078,13.218,CMR,adamaoua,CMR.1_1,,CMR.1_1,CMR.1_1,name,FALSE
+Cameroon,Centre,4.684,11.854,CMR,centre,CMR.2_1,,CMR.2_1,CMR.2_1,name,FALSE
+Cameroon,Est,3.895,13.859,CMR,est,CMR.3_1,,CMR.3_1,CMR.3_1,name,FALSE
+Cameroon,Extreme-Nord,11.456,14.792,CMR,extremenord,CMR.4_1,,CMR.4_1,CMR.4_1,name,FALSE
+Cameroon,Littoral,4.29,10.223,CMR,littoral,CMR.5_1,,CMR.5_1,CMR.5_1,name,FALSE
+Cameroon,Nord,8.637,13.873,CMR,nord,CMR.7_1,,CMR.7_1,CMR.7_1,name,FALSE
+Cameroon,Nord-Ouest,6.434,10.468,CMR,nordouest,CMR.6_1,,CMR.6_1,CMR.6_1,name,FALSE
+Cameroon,Ouest,5.535,10.583,CMR,ouest,CMR.8_1,,CMR.8_1,CMR.8_1,name,FALSE
+Cameroon,Sud,2.921,11.347,CMR,sud,CMR.10_1,,CMR.10_1,CMR.10_1,name,FALSE
+Cameroon,Sud-Ouest,5.236,9.281,CMR,sudouest,CMR.9_1,,CMR.9_1,CMR.9_1,name,FALSE
+Cape Verde,Boa Vista,16.1,-22.801,CPV,boavista,CPV.1_1,,CPV.1_1,CPV.1_1,name,FALSE
+Cape Verde,Brava,14.854,-24.707,CPV,brava,CPV.2_1,,CPV.2_1,CPV.2_1,name,FALSE
+Cape Verde,Maio,15.225,-23.156,CPV,maio,CPV.3_1,,CPV.3_1,CPV.3_1,name,FALSE
+Cape Verde,Mosteiros,14.999,-24.337,CPV,mosteiros,CPV.4_1,,CPV.4_1,CPV.4_1,name,FALSE
+Cape Verde,Porto Novo,17.018,-25.198,CPV,portonovo,CPV.6_1,,CPV.6_1,CPV.6_1,name,FALSE
+Cape Verde,Praia,14.949,-23.522,CPV,praia,CPV.7_1,,CPV.7_1,CPV.7_1,name,FALSE
+Cape Verde,Ribeira Grande,17.137,-25.138,CPV,ribeiragrande,CPV.9_1,,CPV.9_1,CPV.9_1,name,FALSE
+Cape Verde,Sal,16.721,-22.939,CPV,sal,CPV.11_1,,CPV.11_1,CPV.11_1,name,FALSE
+Cape Verde,Santa Catarina,15.089,-23.714,CPV,santacatarina,CPV.12_1,,CPV.12_1,CPV.12_1,name,FALSE
+Cape Verde,Sao Filipe,14.922,-24.441,CPV,saofilipe,CPV.16_1,,CPV.16_1,CPV.16_1,name,FALSE
+Cape Verde,Sao Lourenco dos Orgaos,15.071,-23.587,CPV,saolourencodosorgaos,CPV.17_1,,CPV.17_1,CPV.17_1,name,FALSE
+Cape Verde,Sao Miguel,15.19,-23.641,CPV,saomiguel,CPV.18_1,,CPV.18_1,CPV.18_1,name,FALSE
+Cape Verde,Sao Vicente,16.849,-24.972,CPV,saovicente,CPV.20_1,,CPV.20_1,CPV.20_1,name,FALSE
+Central African Republic,Bamingui-Bangoran,8.389,20.571,CAF,baminguibangoran,CAF.1_1,,CAF.1_1,CAF.1_1,name,FALSE
+Central African Republic,Bangui,4.375,18.553,CAF,bangui,CAF.2_1,,CAF.2_1,CAF.2_1,name,FALSE
+Central African Republic,Basse-Kotto,4.958,21.351,CAF,bassekotto,CAF.3_1,,CAF.3_1,CAF.3_1,name,FALSE
+Central African Republic,Haut-Mbomou,6.584,25.375,CAF,hautmbomou,CAF.4_1,,CAF.4_1,CAF.4_1,name,FALSE
+Central African Republic,Haute-Kotto,7.33,22.946,CAF,hautekotto,CAF.5_1,,CAF.5_1,CAF.5_1,name,FALSE
+Central African Republic,Kemo,5.728,19.145,CAF,kemo,CAF.6_1,,CAF.6_1,CAF.6_1,name,FALSE
+Central African Republic,Lobaye,4.272,17.54,CAF,lobaye,CAF.7_1,,CAF.7_1,CAF.7_1,name,FALSE
+Central African Republic,Mambere-Kadei,4.549,15.858,CAF,mamberekadei,CAF.8_1,,CAF.8_1,CAF.8_1,name,FALSE
+Central African Republic,Mbomou,5.432,23.428,CAF,mbomou,CAF.9_1,,CAF.9_1,CAF.9_1,name,FALSE
+Central African Republic,Nana-Grebizi,7.497,19.25,CAF,nanagrebizi,CAF.10_1,,CAF.10_1,CAF.10_1,name,FALSE
+Central African Republic,Nana-Mambere,5.842,15.281,CAF,nanamambere,CAF.11_1,,CAF.11_1,CAF.11_1,name,FALSE
+Central African Republic,Ombella-M'Poko,4.879,18.191,CAF,ombellampoko,CAF.12_1,,CAF.12_1,CAF.12_1,name,FALSE
+Central African Republic,Ouaka,6.13,20.812,CAF,ouaka,CAF.13_1,,CAF.13_1,CAF.13_1,name,FALSE
+Central African Republic,Ouham,7.064,17.745,CAF,ouham,CAF.15_1,,CAF.15_1,CAF.15_1,name,FALSE
+Central African Republic,Ouham-Pende,6.715,15.979,CAF,ouhampende,CAF.14_1,,CAF.14_1,CAF.14_1,name,FALSE
+Central African Republic,Sangha-Mbaere,3.223,16.174,CAF,sanghambaere,CAF.16_1,,CAF.16_1,CAF.16_1,name,FALSE
+Central African Republic,Vakaga,9.802,22.402,CAF,vakaga,CAF.17_1,,CAF.17_1,CAF.17_1,name,FALSE
+Chad,Batha,14.45,18.915,TCD,batha,TCD.2_1,,TCD.2_1,TCD.2_1,name,FALSE
+Chad,Borkou,17.474,18.147,TCD,borkou,TCD.3_1,,TCD.3_1,TCD.3_1,name,FALSE
+Chad,Chari Baguirmi,11.103,16.376,TCD,charibaguirmi,TCD.4_1,,TCD.4_1,TCD.4_1,name,FALSE
+Chad,Ennedi Est,17.435,23.175,TCD,ennediest,TCD.5_1,,TCD.5_1,TCD.5_1,name,FALSE
+Chad,Ennedi Ouest,18.337,20.919,TCD,ennediouest,TCD.6_1,,TCD.6_1,TCD.6_1,name,FALSE
+Chad,Guera,11.461,18.105,TCD,guera,TCD.7_1,,TCD.7_1,TCD.7_1,name,FALSE
+Chad,Hadjer-Lamis,12.421,15.485,TCD,hadjerlamis,TCD.8_1,,TCD.8_1,TCD.8_1,name,FALSE
+Chad,Kanem,14.982,15.033,TCD,kanem,TCD.9_1,,TCD.9_1,TCD.9_1,name,FALSE
+Chad,Lac,13.753,14.176,TCD,lac,TCD.10_1,,TCD.10_1,TCD.10_1,name,FALSE
+Chad,Logone Occidental,8.769,15.936,TCD,logoneoccidental,TCD.11_1,,TCD.11_1,TCD.11_1,name,FALSE
+Chad,Logone Oriental,8.3,16.462,TCD,logoneoriental,TCD.12_1,,TCD.12_1,TCD.12_1,name,FALSE
+Chad,Mandoul,8.711,17.579,TCD,mandoul,TCD.13_1,,TCD.13_1,TCD.13_1,name,FALSE
+Chad,Mayo Kebbi Est,10.21,15.806,TCD,mayokebbiest,TCD.14_1,,TCD.14_1,TCD.14_1,name,FALSE
+Chad,Mayo Kebbi Ouest,9.232,14.86,TCD,mayokebbiouest,TCD.15_1,,TCD.15_1,TCD.15_1,name,FALSE
+Chad,Moyen-Chari,9.321,18.863,TCD,moyenchari,TCD.16_1,,TCD.16_1,TCD.16_1,name,FALSE
+Chad,Ndjamena,12.152,15.02,TCD,ndjamena,TCD.22_1,,TCD.22_1,TCD.22_1,name,FALSE
+Chad,Ouaddai,13.515,21.268,TCD,ouaddai,TCD.17_1,,TCD.17_1,TCD.17_1,name,FALSE
+Chad,Salamat,10.612,20.71,TCD,salamat,TCD.18_1,,TCD.18_1,TCD.18_1,name,FALSE
+Chad,Sila,11.996,21.482,TCD,sila,TCD.19_1,,TCD.19_1,TCD.19_1,name,FALSE
+Chad,Tandjile,9.648,16.653,TCD,tandjile,TCD.20_1,,TCD.20_1,TCD.20_1,name,FALSE
+Chad,Tibesti,20.223,18.262,TCD,tibesti,TCD.3_1,,TCD.21_1,TCD.21_1,name,TRUE
+Chad,Wadi Fira,14.945,21.403,TCD,wadifira,TCD.23_1,,TCD.23_1,TCD.23_1,name,FALSE
+Comoros,Anjouan,12.224,44.446,COM,anjouan,,COM.2_1,COM.3_1,COM.3_1,name,FALSE
+Comoros,Grande Comore,11.63,43.334,COM,grandecomore,,COM.2_1,COM.2_1,COM.2_1,name,FALSE
+Comoros,Mwali ou Moheli,-12.325,43.731,COM,mwalioumoheli,COM.3_1,,,COM.3_1,centroid,FALSE
+Comoros,Ndzuwani ou Anjouan,-12.214,44.438,COM,ndzuwaniouanjouan,COM.1_1,,,COM.1_1,centroid,FALSE
+Comoros,Ngazidja ou Grande Comore,-11.718,43.36,COM,ngazidjaougrandecomore,COM.2_1,,,COM.2_1,centroid,FALSE
+Democratic Republic of Congo,Bas-Uele,3.665,25.377,COD,basuele,COD.1_1,,COD.1_1,COD.1_1,name,FALSE
+Democratic Republic of Congo,Equateur,0.063,19.141,COD,equateur,COD.2_1,,COD.2_1,COD.2_1,name,FALSE
+Democratic Republic of Congo,Haut-Katanga,-10.516,27.62,COD,hautkatanga,COD.3_1,,COD.3_1,COD.3_1,name,FALSE
+Democratic Republic of Congo,Haut-Lomami,-8.09,25.621,COD,hautlomami,COD.4_1,,COD.4_1,COD.4_1,name,FALSE
+Democratic Republic of Congo,Haut-Uele,3.337,28.789,COD,hautuele,COD.5_1,,COD.5_1,COD.5_1,name,FALSE
+Democratic Republic of Congo,Ituri,2.13,29.051,COD,ituri,COD.6_1,,COD.6_1,COD.6_1,name,FALSE
+Democratic Republic of Congo,Kasai,-4.894,21.118,COD,kasai,COD.9_1,,COD.9_1,COD.9_1,name,FALSE
+Democratic Republic of Congo,Kasai-Central,-6.066,22.264,COD,kasaicentral,COD.7_1,,COD.7_1,COD.7_1,name,FALSE
+Democratic Republic of Congo,Kasai-Oriental,-6.211,23.551,COD,kasaioriental,COD.8_1,,COD.8_1,COD.8_1,name,FALSE
+Democratic Republic of Congo,Kinshasa,-4.479,15.783,COD,kinshasa,COD.10_1,,COD.10_1,COD.10_1,name,FALSE
+Democratic Republic of Congo,Kongo-Central,-5.143,14.385,COD,kongocentral,COD.11_1,,COD.11_1,COD.11_1,name,FALSE
+Democratic Republic of Congo,Kwango,-6.211,17.771,COD,kwango,COD.12_1,,COD.12_1,COD.12_1,name,FALSE
+Democratic Republic of Congo,Kwilu,-4.81,18.805,COD,kwilu,COD.13_1,,COD.13_1,COD.13_1,name,FALSE
+Democratic Republic of Congo,Lomami,-6.404,24.642,COD,lomami,COD.14_1,,COD.14_1,COD.14_1,name,FALSE
+Democratic Republic of Congo,Lualaba,-9.683,22.999,COD,lualaba,COD.15_1,,COD.15_1,COD.15_1,name,FALSE
+Democratic Republic of Congo,Mai-Ndombe,-2.558,18.603,COD,maindombe,COD.16_1,,COD.16_1,COD.16_1,name,FALSE
+Democratic Republic of Congo,Maniema,-2.498,25.953,COD,maniema,COD.17_1,,COD.17_1,COD.17_1,name,FALSE
+Democratic Republic of Congo,Mongala,2.029,21.176,COD,mongala,COD.18_1,,COD.18_1,COD.18_1,name,FALSE
+Democratic Republic of Congo,Nord-Kivu,-0.551,28.719,COD,nordkivu,COD.19_1,,COD.19_1,COD.19_1,name,FALSE
+Democratic Republic of Congo,Nord-Ubangi,4.019,21.303,COD,nordubangi,COD.20_1,,COD.20_1,COD.20_1,name,FALSE
+Democratic Republic of Congo,Sankuru,-3.771,23.459,COD,sankuru,COD.21_1,,COD.21_1,COD.21_1,name,FALSE
+Democratic Republic of Congo,Sud-Kivu,-3.297,28.167,COD,sudkivu,COD.22_1,,COD.22_1,COD.22_1,name,FALSE
+Democratic Republic of Congo,Sud-Ubangi,3.329,19.463,COD,sudubangi,COD.23_1,,COD.23_1,COD.23_1,name,FALSE
+Democratic Republic of Congo,Tanganyika,-6.716,27.969,COD,tanganyika,COD.24_1,,COD.24_1,COD.24_1,name,FALSE
+Democratic Republic of Congo,Tshopo,0.205,25.633,COD,tshopo,COD.25_1,,COD.25_1,COD.25_1,name,FALSE
+Democratic Republic of Congo,Tshuapa,-0.453,21.691,COD,tshuapa,COD.26_1,,COD.26_1,COD.26_1,name,FALSE
+Djibouti,Dikhil,11.401,42.11,DJI,dikhil,DJI.2_1,,DJI.2_1,DJI.2_1,name,FALSE
+Djibouti,Djibouti,11.549,43.055,DJI,djibouti,DJI.3_1,,DJI.3_1,DJI.3_1,name,FALSE
+Djibouti,Obock,12.273,43.038,DJI,obock,DJI.4_1,,DJI.4_1,DJI.4_1,name,FALSE
+Djibouti,Tadjourah,12.032,42.523,DJI,tadjourah,DJI.5_1,,DJI.5_1,DJI.5_1,name,FALSE
+Egypt,Alexandria,30.811,29.754,EGY,alexandria,EGY.6_1,,EGY.6_1,EGY.6_1,name,FALSE
+Egypt,Assiut,27.404,31.74,EGY,assiut,EGY.18_1,,EGY.18_1,EGY.18_1,name,FALSE
+Egypt,Aswan,23.668,32.692,EGY,aswan,EGY.17_1,,EGY.17_1,EGY.17_1,name,FALSE
+Egypt,Beheira,30.69,30.367,EGY,beheira,EGY.3_1,,EGY.3_1,EGY.3_1,name,FALSE
+Egypt,Beni Suef,28.838,30.854,EGY,benisuef,EGY.19_1,,EGY.19_1,EGY.19_1,name,FALSE
+Egypt,Cairo,30.037,31.564,EGY,cairo,EGY.11_1,,EGY.11_1,EGY.11_1,name,FALSE
+Egypt,Dakahlia,31.038,31.572,EGY,dakahlia,EGY.1_1,,EGY.1_1,EGY.1_1,name,FALSE
+Egypt,Damietta,31.319,31.692,EGY,damietta,EGY.21_1,,EGY.21_1,EGY.21_1,name,FALSE
+Egypt,Fayoum,29.341,30.62,EGY,fayoum,EGY.4_1,,EGY.4_1,EGY.4_1,name,FALSE
+Egypt,Gharbia,30.84,31.003,EGY,gharbia,EGY.5_1,,EGY.5_1,EGY.5_1,name,FALSE
+Egypt,Giza,29.054,29.419,EGY,giza,EGY.8_1,,EGY.8_1,EGY.8_1,name,FALSE
+Egypt,Ismailia,30.538,31.903,EGY,ismailia,EGY.7_1,,EGY.7_1,EGY.7_1,name,FALSE
+Egypt,Kafr el-Sheikh,31.279,30.905,EGY,kafrelsheikh,EGY.23_1,,EGY.23_1,EGY.23_1,name,FALSE
+Egypt,Luxor,25.695,32.688,EGY,luxor,EGY.13_1,,EGY.13_1,EGY.13_1,name,FALSE
+Egypt,Matrouh,29.74,27.397,EGY,matrouh,EGY.24_1,,EGY.24_1,EGY.24_1,name,FALSE
+Egypt,Menia,28.213,30.912,EGY,menia,EGY.10_1,,EGY.10_1,EGY.10_1,name,FALSE
+Egypt,Menoufia,30.439,30.929,EGY,menoufia,EGY.9_1,,EGY.9_1,EGY.9_1,name,FALSE
+Egypt,New Valley,23.555,28.443,EGY,newvalley,EGY.14_1,,EGY.14_1,EGY.14_1,name,FALSE
+Egypt,North Sinai,30.428,33.616,EGY,northsinai,EGY.26_1,,EGY.26_1,EGY.26_1,name,FALSE
+Egypt,Port Said,31.026,32.446,EGY,portsaid,EGY.20_1,,EGY.20_1,EGY.20_1,name,FALSE
+Egypt,Qalyubia,30.331,31.225,EGY,qalyubia,EGY.12_1,,,EGY.12_1,centroid,FALSE
+Egypt,Qena,26.011,33.13,EGY,qena,EGY.25_1,,EGY.25_1,EGY.25_1,name,FALSE
+Egypt,Red Sea,25.57,34.047,EGY,redsea,EGY.2_1,,EGY.2_1,EGY.2_1,name,FALSE
+Egypt,Sharqia,30.633,31.789,EGY,sharqia,EGY.16_1,,EGY.16_1,EGY.16_1,name,FALSE
+Egypt,Sohag,26.762,32.091,EGY,sohag,EGY.27_1,,EGY.27_1,EGY.27_1,name,FALSE
+Egypt,South Sinai,28.826,33.904,EGY,southsinai,EGY.22_1,,EGY.22_1,EGY.22_1,name,FALSE
+Egypt,Suez,29.62,32.127,EGY,suez,EGY.15_1,,EGY.15_1,EGY.15_1,name,FALSE
+Equatorial Guinea,Annobon,-1.435,5.639,GNQ,annobon,GNQ.1_1,,GNQ.1_1,GNQ.1_1,name,FALSE
+Equatorial Guinea,Bioko Norte,3.647,8.775,GNQ,biokonorte,GNQ.2_1,,GNQ.2_1,GNQ.2_1,name,FALSE
+Equatorial Guinea,Djibloho,1.597,10.826,GNQ,djibloho,GNQ.7_1,,,GNQ.7_1,centroid,FALSE
+Equatorial Guinea,Litoral,1.635,9.794,GNQ,litoral,GNQ.6_1,,GNQ.6_1,GNQ.6_1,name,FALSE
+Eritrea,Debub,14.842,39.004,ERI,debub,ERI.5_1,,ERI.2_1,ERI.2_1,name,TRUE
+Eritrea,Debubawi Keih Bahri,13.688,41.679,ERI,debubawikeihbahri,ERI.3_1,,,ERI.3_1,centroid,FALSE
+Eritrea,Gash Barka,15.279,37.631,ERI,gashbarka,ERI.4_1,,ERI.4_1,ERI.4_1,name,FALSE
+Eritrea,Maekel,15.367,38.875,ERI,maekel,ERI.1_1,,ERI.5_1,ERI.5_1,name,TRUE
+Eritrea,Semienawi Keih Bahri,16.196,38.84,ERI,semienawikeihbahri,ERI.2_1,,,ERI.2_1,centroid,FALSE
+Ethiopia,Addis Ababa,8.964,38.776,ETH,addisababa,ETH.1_1,,ETH.1_1,ETH.1_1,name,FALSE
+Ethiopia,Afar,11.691,40.879,ETH,afar,ETH.2_1,,ETH.2_1,ETH.2_1,name,FALSE
+Ethiopia,Amhara,11.241,38.322,ETH,amhara,ETH.3_1,,ETH.3_1,ETH.3_1,name,FALSE
+Ethiopia,Benshangul/Gumuz,10.474,35.346,ETH,benshangulgumuz,ETH.4_1,,,ETH.4_1,centroid,FALSE
+Ethiopia,Central Ethiopia,7.754,37.923,ETH,centralethiopia,ETH.10_1,,,ETH.10_1,centroid,FALSE
+Ethiopia,Dire Dawa,9.626,41.876,ETH,diredawa,ETH.5_1,,ETH.5_1,ETH.5_1,name,FALSE
+Ethiopia,Gambela,7.495,34.521,ETH,gambela,ETH.6_1,,ETH.6_1,ETH.6_1,name,FALSE
+Ethiopia,Harari,9.292,42.161,ETH,harari,ETH.7_1,,,ETH.7_1,centroid,FALSE
+Ethiopia,Oromia,6.95,40.414,ETH,oromia,ETH.8_1,,ETH.8_1,ETH.8_1,name,FALSE
+Ethiopia,Sidama,6.652,38.478,ETH,sidama,ETH.10_1,,,ETH.10_1,centroid,FALSE
+Ethiopia,Somali,7.247,44.728,ETH,somali,ETH.9_1,,ETH.9_1,ETH.9_1,name,FALSE
+Ethiopia,South Ethiopia Region,5.816,36.987,ETH,southethiopiaregion,ETH.10_1,,,ETH.10_1,centroid,FALSE
+Ethiopia,South West,6.71,35.943,ETH,southwest,ETH.10_1,,,ETH.10_1,centroid,FALSE
+Ethiopia,Tigray,13.55,39.147,ETH,tigray,ETH.11_1,,ETH.11_1,ETH.11_1,name,FALSE
+Gabon,Estuaire,0.215,10.244,GAB,estuaire,GAB.1_1,,GAB.1_1,GAB.1_1,name,FALSE
+Gabon,Haut-Ogooue,-1.208,13.806,GAB,hautogooue,GAB.2_1,,GAB.2_1,GAB.2_1,name,FALSE
+Gabon,Moyen-Ogooue,-0.534,10.53,GAB,moyenogooue,GAB.3_1,,GAB.3_1,GAB.3_1,name,FALSE
+Gabon,Ngounie,-1.676,11.026,GAB,ngounie,GAB.4_1,,GAB.4_1,GAB.4_1,name,FALSE
+Gabon,Nyanga,-3.108,11.08,GAB,nyanga,GAB.5_1,,GAB.5_1,GAB.5_1,name,FALSE
+Gabon,Ogooue-Ivindo,0.342,12.71,GAB,ogooueivindo,GAB.6_1,,GAB.6_1,GAB.6_1,name,FALSE
+Gabon,Ogooue-Lolo,-0.794,12.533,GAB,ogoouelolo,GAB.7_1,,GAB.7_1,GAB.7_1,name,FALSE
+Gabon,Ogooue-Maritime,-1.544,9.593,GAB,ogoouemaritime,GAB.8_1,,GAB.8_1,GAB.8_1,name,FALSE
+Gabon,Woleu-Ntem,1.259,12.049,GAB,woleuntem,GAB.9_1,,GAB.9_1,GAB.9_1,name,FALSE
+Gambia,Banjul,13.452,-16.595,GMB,banjul,GMB.1_1,,GMB.1_1,GMB.1_1,name,FALSE
+Gambia,Brikama,13.261,-16.511,GMB,brikama,GMB.6_1,,,GMB.6_1,centroid,FALSE
+Gambia,Central River,13.559,-14.763,GMB,centralriver,GMB.3_1,,GMB.3_1,GMB.3_1,name,FALSE
+Gambia,Kanifing,13.437,-16.659,GMB,kanifing,GMB.1_1,,,GMB.1_1,centroid,FALSE
+Gambia,Kerewan,13.485,-16.139,GMB,kerewan,GMB.4_1,,,GMB.4_1,centroid,FALSE
+Ghana,Ahafo,6.86,-2.616,GHA,ahafo,GHA.2_1,,,GHA.2_1,centroid,FALSE
+Ghana,Ashanti,6.74,-1.625,GHA,ashanti,GHA.1_1,,GHA.1_1,GHA.1_1,name,FALSE
+Ghana,Bono,7.813,-2.362,GHA,bono,GHA.2_1,,,GHA.2_1,centroid,FALSE
+Ghana,Bono East,7.982,-1.091,GHA,bonoeast,GHA.6_1,,,GHA.6_1,centroid,FALSE
+Ghana,Central,5.671,-1.167,GHA,central,GHA.3_1,,GHA.3_1,GHA.3_1,name,FALSE
+Ghana,Eastern,6.46,-0.458,GHA,eastern,GHA.4_1,,GHA.4_1,GHA.4_1,name,FALSE
+Ghana,Greater Accra,5.759,-0.044,GHA,greateraccra,GHA.5_1,,GHA.5_1,GHA.5_1,name,FALSE
+Ghana,North East,10.325,-0.437,GHA,northeast,GHA.6_1,,,GHA.6_1,centroid,FALSE
+Ghana,Northern,9.277,0.002,GHA,northern,GHA.6_1,,GHA.6_1,GHA.6_1,name,FALSE
+Ghana,Oti,7.933,0.236,GHA,oti,GHA.9_1,,,GHA.9_1,centroid,FALSE
+Ghana,Savannah,9.038,-1.492,GHA,savannah,GHA.6_1,,,GHA.6_1,centroid,FALSE
+Ghana,Upper East,10.726,-0.819,GHA,uppereast,GHA.7_1,,GHA.7_1,GHA.7_1,name,FALSE
+Ghana,Upper West,10.347,-2.199,GHA,upperwest,GHA.8_1,,GHA.8_1,GHA.8_1,name,FALSE
+Ghana,Volta,6.538,0.397,GHA,volta,GHA.9_1,,GHA.9_1,GHA.9_1,name,FALSE
+Ghana,Western,5.44,-2.102,GHA,western,GHA.10_1,,GHA.10_1,GHA.10_1,name,FALSE
+Ghana,Western North,6.169,-2.644,GHA,westernnorth,GHA.10_1,,,GHA.10_1,centroid,FALSE
+Guinea,Boke,11.263,-14.311,GIN,boke,GIN.1_1,,GIN.1_1,GIN.1_1,name,FALSE
+Guinea,Conakry,9.628,-13.55,GIN,conakry,GIN.2_1,,GIN.2_1,GIN.2_1,name,FALSE
+Guinea,Faranah,10.516,-10.974,GIN,faranah,GIN.3_1,,GIN.3_1,GIN.3_1,name,FALSE
+Guinea,Kankan,10.631,-9.374,GIN,kankan,GIN.4_1,,GIN.4_1,GIN.4_1,name,FALSE
+Guinea,Kindia,10.195,-13.016,GIN,kindia,GIN.5_1,,GIN.5_1,GIN.5_1,name,FALSE
+Guinea,Labe,11.721,-11.937,GIN,labe,GIN.6_1,,GIN.6_1,GIN.6_1,name,FALSE
+Guinea,Mamou,10.592,-12.008,GIN,mamou,GIN.7_1,,GIN.7_1,GIN.7_1,name,FALSE
+Guinea,Nzerekore,8.396,-8.897,GIN,nzerekore,GIN.8_1,,GIN.8_1,GIN.8_1,name,FALSE
+Guinea-Bissau,Bafata,12.134,-14.75,GNB,bafata,GNB.1_1,,GNB.1_1,GNB.1_1,name,FALSE
+Guinea-Bissau,Bissau,11.871,-15.607,GNB,bissau,GNB.3_1,,GNB.3_1,GNB.3_1,name,FALSE
+Guinea-Bissau,Cacheu,12.195,-15.985,GNB,cacheu,GNB.5_1,,GNB.5_1,GNB.5_1,name,FALSE
+Guinea-Bissau,Gabu,12.117,-14.176,GNB,gabu,GNB.6_1,,GNB.6_1,GNB.6_1,name,FALSE
+Guinea-Bissau,Oio,12.287,-15.339,GNB,oio,GNB.7_1,,GNB.7_1,GNB.7_1,name,FALSE
+Guinea-Bissau,Quinara,11.641,-14.951,GNB,quinara,GNB.8_1,,GNB.8_1,GNB.8_1,name,FALSE
+Ivory Coast,Abidjan,5.415,-4.067,CIV,abidjan,CIV.1_1,,CIV.1_1,CIV.1_1,name,FALSE
+Ivory Coast,Bas-Sassandra,5.458,-6.45,CIV,bassassandra,CIV.2_1,,CIV.2_1,CIV.2_1,name,FALSE
+Ivory Coast,Comoe,6.221,-3.313,CIV,comoe,CIV.3_1,,CIV.3_1,CIV.3_1,name,FALSE
+Ivory Coast,Denguele,9.499,-7.44,CIV,denguele,CIV.4_1,,CIV.4_1,CIV.4_1,name,FALSE
+Ivory Coast,Goh-Djiboua,5.906,-5.64,CIV,gohdjiboua,CIV.5_1,,CIV.5_1,CIV.5_1,name,FALSE
+Ivory Coast,Lacs,7.118,-4.56,CIV,lacs,CIV.6_1,,CIV.6_1,CIV.6_1,name,FALSE
+Ivory Coast,Lagunes,5.868,-4.173,CIV,lagunes,CIV.7_1,,CIV.7_1,CIV.7_1,name,FALSE
+Ivory Coast,Montagnes,6.883,-7.694,CIV,montagnes,CIV.8_1,,CIV.8_1,CIV.8_1,name,FALSE
+Ivory Coast,Sassandra-Marahoue,7.032,-6.266,CIV,sassandramarahoue,CIV.9_1,,CIV.9_1,CIV.9_1,name,FALSE
+Ivory Coast,Savanes,9.637,-5.596,CIV,savanes,CIV.10_1,,CIV.10_1,CIV.10_1,name,FALSE
+Ivory Coast,Vallee du Bandama,8.33,-4.699,CIV,valleedubandama,CIV.11_1,,CIV.11_1,CIV.11_1,name,FALSE
+Ivory Coast,Woroba,8.377,-6.578,CIV,woroba,CIV.12_1,,CIV.12_1,CIV.12_1,name,FALSE
+Ivory Coast,Yamoussoukro,6.815,-5.222,CIV,yamoussoukro,CIV.13_1,,CIV.13_1,CIV.13_1,name,FALSE
+Ivory Coast,Zanzan,8.51,-3.249,CIV,zanzan,CIV.14_1,,CIV.14_1,CIV.14_1,name,FALSE
+Kenya,Baringo,0.72,36.018,KEN,baringo,KEN.1_1,,KEN.1_1,KEN.1_1,name,FALSE
+Kenya,Bomet,-0.7,35.235,KEN,bomet,KEN.2_1,,KEN.2_1,KEN.2_1,name,FALSE
+Kenya,Bungoma,0.784,34.718,KEN,bungoma,KEN.3_1,,KEN.3_1,KEN.3_1,name,FALSE
+Kenya,Busia,0.375,34.266,KEN,busia,KEN.4_1,,KEN.4_1,KEN.4_1,name,FALSE
+Kenya,Elgeyo Marakwet,0.743,35.559,KEN,elgeyomarakwet,KEN.5_1,,KEN.5_1,KEN.5_1,name,FALSE
+Kenya,Embu,-0.531,37.664,KEN,embu,KEN.6_1,,KEN.6_1,KEN.6_1,name,FALSE
+Kenya,Garissa,-0.519,40.321,KEN,garissa,KEN.7_1,,KEN.7_1,KEN.7_1,name,FALSE
+Kenya,Homa Bay,-0.568,34.324,KEN,homabay,KEN.8_1,,KEN.8_1,KEN.8_1,name,FALSE
+Kenya,Isiolo,1.043,38.738,KEN,isiolo,KEN.9_1,,KEN.9_1,KEN.9_1,name,FALSE
+Kenya,Kajiado,-2.118,36.784,KEN,kajiado,KEN.10_1,,KEN.10_1,KEN.10_1,name,FALSE
+Kenya,Kakamega,0.498,34.801,KEN,kakamega,KEN.11_1,,KEN.11_1,KEN.11_1,name,FALSE
+Kenya,Kericho,-0.236,35.499,KEN,kericho,KEN.12_1,,KEN.12_1,KEN.12_1,name,FALSE
+Kenya,Kiambu,-1.038,36.847,KEN,kiambu,KEN.13_1,,KEN.13_1,KEN.13_1,name,FALSE
+Kenya,Kilifi,-3.148,39.671,KEN,kilifi,KEN.14_1,,KEN.14_1,KEN.14_1,name,FALSE
+Kenya,Kirinyaga,-0.467,37.3,KEN,kirinyaga,KEN.15_1,,KEN.15_1,KEN.15_1,name,FALSE
+Kenya,Kisii,-0.739,34.754,KEN,kisii,KEN.16_1,,KEN.16_1,KEN.16_1,name,FALSE
+Kenya,Kisumu,-0.196,34.778,KEN,kisumu,KEN.17_1,,KEN.17_1,KEN.17_1,name,FALSE
+Kenya,Kitui,-1.56,38.371,KEN,kitui,KEN.18_1,,KEN.18_1,KEN.18_1,name,FALSE
+Kenya,Kwale,-4.12,39.063,KEN,kwale,KEN.19_1,,KEN.19_1,KEN.19_1,name,FALSE
+Kenya,Laikipia,0.288,36.794,KEN,laikipia,KEN.20_1,,KEN.20_1,KEN.20_1,name,FALSE
+Kenya,Lamu,-2.063,40.544,KEN,lamu,KEN.21_1,,KEN.21_1,KEN.21_1,name,FALSE
+Kenya,Machakos,-1.277,37.396,KEN,machakos,KEN.22_1,,KEN.22_1,KEN.22_1,name,FALSE
+Kenya,Makueni,-2.251,37.875,KEN,makueni,KEN.23_1,,KEN.23_1,KEN.23_1,name,FALSE
+Kenya,Mandera,3.22,40.711,KEN,mandera,KEN.24_1,,KEN.24_1,KEN.24_1,name,FALSE
+Kenya,Marsabit,2.885,37.706,KEN,marsabit,KEN.25_1,,KEN.25_1,KEN.25_1,name,FALSE
+Kenya,Meru,0.226,37.777,KEN,meru,KEN.26_1,,KEN.26_1,KEN.26_1,name,FALSE
+Kenya,Migori,-1.019,34.313,KEN,migori,KEN.27_1,,KEN.27_1,KEN.27_1,name,FALSE
+Kenya,Mombasa,-3.997,39.601,KEN,mombasa,KEN.28_1,,KEN.28_1,KEN.28_1,name,FALSE
+Kenya,Muranga,-0.83,37.003,KEN,muranga,KEN.29_1,,KEN.29_1,KEN.29_1,name,FALSE
+Kenya,Nairobi,-1.302,36.827,KEN,nairobi,KEN.30_1,,KEN.30_1,KEN.30_1,name,FALSE
+Kenya,Nakuru,-0.461,36.099,KEN,nakuru,KEN.31_1,,KEN.31_1,KEN.31_1,name,FALSE
+Kenya,Nandi,0.226,35.121,KEN,nandi,KEN.32_1,,KEN.32_1,KEN.32_1,name,FALSE
+Kenya,Narok,-1.298,35.47,KEN,narok,KEN.33_1,,KEN.33_1,KEN.33_1,name,FALSE
+Kenya,Nyamira,-0.651,34.933,KEN,nyamira,KEN.34_1,,KEN.34_1,KEN.34_1,name,FALSE
+Kenya,Nyandarua,-0.39,36.495,KEN,nyandarua,KEN.35_1,,KEN.35_1,KEN.35_1,name,FALSE
+Kenya,Nyeri,-0.315,36.928,KEN,nyeri,KEN.36_1,,KEN.36_1,KEN.36_1,name,FALSE
+Kenya,Samburu,1.541,36.94,KEN,samburu,KEN.37_1,,KEN.37_1,KEN.37_1,name,FALSE
+Kenya,Siaya,-0.052,34.205,KEN,siaya,KEN.38_1,,KEN.38_1,KEN.38_1,name,FALSE
+Kenya,Taita Taveta,-3.409,38.373,KEN,taitataveta,KEN.39_1,,KEN.39_1,KEN.39_1,name,FALSE
+Kenya,Tana River,-1.547,39.552,KEN,tanariver,KEN.40_1,,KEN.40_1,KEN.40_1,name,FALSE
+Kenya,Tharaka-Nithi,-0.19,37.961,KEN,tharakanithi,KEN.41_1,,KEN.41_1,KEN.41_1,name,FALSE
+Kenya,Trans Nzoia,1.043,34.984,KEN,transnzoia,KEN.42_1,,KEN.42_1,KEN.42_1,name,FALSE
+Kenya,Turkana,2.977,35.359,KEN,turkana,KEN.43_1,,KEN.43_1,KEN.43_1,name,FALSE
+Kenya,Uasin Gishu,0.488,35.306,KEN,uasingishu,KEN.44_1,,KEN.44_1,KEN.44_1,name,FALSE
+Kenya,Vihiga,0.086,34.707,KEN,vihiga,KEN.45_1,,KEN.45_1,KEN.45_1,name,FALSE
+Kenya,Wajir,1.922,40.028,KEN,wajir,KEN.46_1,,KEN.46_1,KEN.46_1,name,FALSE
+Kenya,West Pokot,1.89,35.202,KEN,westpokot,KEN.47_1,,KEN.47_1,KEN.47_1,name,FALSE
+Lesotho,Berea,-29.171,27.914,LSO,berea,LSO.1_1,,LSO.1_1,LSO.1_1,name,FALSE
+Lesotho,Leribe,-29.033,28.283,LSO,leribe,LSO.3_1,,LSO.3_1,LSO.3_1,name,FALSE
+Lesotho,Mafeteng,-29.792,27.408,LSO,mafeteng,LSO.4_1,,LSO.4_1,LSO.4_1,name,FALSE
+Lesotho,Maseru,-29.622,27.795,LSO,maseru,LSO.5_1,,LSO.5_1,LSO.5_1,name,FALSE
+Lesotho,Mokhotlong,-29.156,29,LSO,mokhotlong,LSO.7_1,,LSO.7_1,LSO.7_1,name,FALSE
+Lesotho,Thaba-Tseka,-29.509,28.512,LSO,thabatseka,LSO.10_1,,LSO.10_1,LSO.10_1,name,FALSE
+Liberia,Bong,6.929,-9.794,LBR,bong,LBR.2_1,,LBR.2_1,LBR.2_1,name,FALSE
+Liberia,Gbarpolu,7.427,-10.218,LBR,gbarpolu,LBR.3_1,,LBR.3_1,LBR.3_1,name,FALSE
+Liberia,Grand Bassa,6.16,-9.911,LBR,grandbassa,LBR.5_1,,LBR.5_1,LBR.5_1,name,FALSE
+Liberia,Grand Cape Mount,7.058,-11.13,LBR,grandcapemount,LBR.4_1,,LBR.4_1,LBR.4_1,name,FALSE
+Liberia,Lofa,7.872,-9.869,LBR,lofa,LBR.8_1,,LBR.8_1,LBR.8_1,name,FALSE
+Liberia,Margibi,6.52,-10.04,LBR,margibi,LBR.9_1,,LBR.9_1,LBR.9_1,name,FALSE
+Liberia,Maryland,4.748,-7.683,LBR,maryland,LBR.10_1,,LBR.10_1,LBR.10_1,name,FALSE
+Liberia,Montserrado,6.522,-10.593,LBR,montserrado,LBR.1_1,,LBR.11_1,LBR.11_1,name,TRUE
+Liberia,Nimba,6.76,-8.746,LBR,nimba,LBR.12_1,,LBR.12_1,LBR.12_1,name,FALSE
+Liberia,River Gee,5.214,-7.868,LBR,rivergee,LBR.14_1,,LBR.14_1,LBR.14_1,name,FALSE
+Liberia,Rivercess,5.878,-9.367,LBR,rivercess,LBR.13_1,,LBR.13_1,LBR.13_1,name,FALSE
+Liberia,Sinoe,5.335,-8.801,LBR,sinoe,LBR.15_1,,LBR.15_1,LBR.15_1,name,FALSE
+Libya,East,26.513,22.085,LBY,east,LBY.6_1,,,LBY.6_1,centroid,FALSE
+Libya,South,25.945,14.376,LBY,south,LBY.16_1,,,LBY.16_1,centroid,FALSE
+Libya,West,30.829,14.149,LBY,west,LBY.15_1,,,LBY.15_1,centroid,FALSE
+Madagascar,Alaotra Mangoro,-18.011,48.351,MDG,alaotramangoro,MDG.5_1,,,MDG.5_1,centroid,FALSE
+Madagascar,Amoron I Mania,-20.453,46.783,MDG,amoronimania,MDG.3_1,,,MDG.3_1,centroid,FALSE
+Madagascar,Analamanga,-18.6,47.513,MDG,analamanga,MDG.1_1,,,MDG.1_1,centroid,FALSE
+Madagascar,Analanjirofo,-16.318,49.491,MDG,analanjirofo,MDG.5_1,,,MDG.5_1,centroid,FALSE
+Madagascar,Androy,-24.683,45.525,MDG,androy,MDG.6_1,,,MDG.6_1,centroid,FALSE
+Madagascar,Anosy,-23.937,46.136,MDG,anosy,MDG.6_1,,,MDG.6_1,centroid,FALSE
+Madagascar,Atsimo Andrefana,-23.094,44.403,MDG,atsimoandrefana,MDG.6_1,,,MDG.6_1,centroid,FALSE
+Madagascar,Atsimo Atsinanana,-23.225,47.284,MDG,atsimoatsinanana,MDG.3_1,,,MDG.3_1,centroid,FALSE
+Madagascar,Atsinanana,-18.978,48.862,MDG,atsinanana,MDG.5_1,,,MDG.5_1,centroid,FALSE
+Madagascar,Betsiboka,-17.096,47.26,MDG,betsiboka,MDG.4_1,,,MDG.4_1,centroid,FALSE
+Madagascar,Boeny,-16.233,46.129,MDG,boeny,MDG.4_1,,,MDG.4_1,centroid,FALSE
+Madagascar,Bongolava,-18.593,46.311,MDG,bongolava,MDG.1_1,,,MDG.1_1,centroid,FALSE
+Madagascar,Diana,-13.108,49.139,MDG,diana,MDG.2_1,,,MDG.2_1,centroid,FALSE
+Madagascar,Haute Matsiatra,-21.466,46.467,MDG,hautematsiatra,MDG.3_1,,,MDG.3_1,centroid,FALSE
+Madagascar,Ihorombe,-22.633,46.1,MDG,ihorombe,MDG.3_1,,,MDG.3_1,centroid,FALSE
+Madagascar,Itasy,-19.054,46.992,MDG,itasy,MDG.1_1,,,MDG.1_1,centroid,FALSE
+Madagascar,Melaky,-17.756,44.993,MDG,melaky,MDG.4_1,,,MDG.4_1,centroid,FALSE
+Madagascar,Menabe,-20.036,45.131,MDG,menabe,MDG.6_1,,,MDG.6_1,centroid,FALSE
+Madagascar,Sava,-14.366,49.711,MDG,sava,MDG.2_1,,,MDG.2_1,centroid,FALSE
+Madagascar,Sofia,-15.281,48.146,MDG,sofia,MDG.4_1,,,MDG.4_1,centroid,FALSE
+Madagascar,Vakinankaratra,-19.711,46.835,MDG,vakinankaratra,MDG.1_1,,,MDG.1_1,centroid,FALSE
+Madagascar,Vatovavy Fitovinany,-21.289,47.848,MDG,vatovavyfitovinany,MDG.3_1,,,MDG.3_1,centroid,FALSE
+Malawi,Central,-13.747,33.709,MWI,central,MWI.11_1,,,MWI.11_1,centroid,FALSE
+Malawi,Northern,-11.897,33.929,MWI,northern,MWI.19_1,,,MWI.19_1,centroid,FALSE
+Malawi,Southern,-15.306,35.328,MWI,southern,MWI.28_1,,,MWI.28_1,centroid,FALSE
+Mali,Bamako,12.605,-7.99,MLI,bamako,MLI.1_1,,MLI.1_1,MLI.1_1,name,FALSE
+Mali,Gao,16.988,-0.109,MLI,gao,MLI.2_1,,MLI.2_1,MLI.2_1,name,FALSE
+Mali,Kayes,13.796,-10.226,MLI,kayes,MLI.3_1,,MLI.3_1,MLI.3_1,name,FALSE
+Mali,Kidal,19.805,0.63,MLI,kidal,MLI.4_1,,MLI.4_1,MLI.4_1,name,FALSE
+Mali,Koulikoro,13.479,-7.617,MLI,koulikoro,MLI.5_1,,MLI.5_1,MLI.5_1,name,FALSE
+Mali,Menaka,16.661,2.916,MLI,menaka,MLI.2_1,,,MLI.2_1,centroid,FALSE
+Mali,Mopti,14.515,-3.649,MLI,mopti,MLI.6_1,,MLI.6_1,MLI.6_1,name,FALSE
+Mali,Segou,14.051,-6.003,MLI,segou,MLI.7_1,,MLI.7_1,MLI.7_1,name,FALSE
+Mali,Sikasso,11.531,-6.856,MLI,sikasso,MLI.8_1,,MLI.8_1,MLI.8_1,name,FALSE
+Mali,Tombouctou,20.193,-3.819,MLI,tombouctou,MLI.9_1,,MLI.9_1,MLI.9_1,name,FALSE
+Mauritania,Adrar,21.592,-8.867,MRT,adrar,MRT.1_1,,MRT.1_1,MRT.1_1,name,FALSE
+Mauritania,Assaba,16.7,-11.852,MRT,assaba,MRT.2_1,,MRT.2_1,MRT.2_1,name,FALSE
+Mauritania,Brakna,17.331,-13.255,MRT,brakna,MRT.3_1,,MRT.3_1,MRT.3_1,name,FALSE
+Mauritania,Dakhlet Nouadhibou,20.168,-15.885,MRT,dakhletnouadhibou,MRT.9_1,,MRT.4_1,MRT.4_1,name,TRUE
+Mauritania,Gorgol,15.982,-12.687,MRT,gorgol,MRT.5_1,,MRT.5_1,MRT.5_1,name,FALSE
+Mauritania,Guidimakha,15.384,-12.211,MRT,guidimakha,MRT.6_1,,MRT.6_1,MRT.6_1,name,FALSE
+Mauritania,Hodh Ech Chargi,19.429,-6.969,MRT,hodhechchargi,MRT.7_1,,,MRT.7_1,centroid,FALSE
+Mauritania,Hodh El Gharbi,16.572,-9.726,MRT,hodhelgharbi,MRT.8_1,,MRT.8_1,MRT.8_1,name,FALSE
+Mauritania,Inchiri,19.648,-14.886,MRT,inchiri,MRT.9_1,,MRT.9_1,MRT.9_1,name,FALSE
+Mauritania,Nouakchott,18.144,-15.958,MRT,nouakchott,MRT.10_1,,MRT.10_1,MRT.10_1,name,FALSE
+Mauritania,Tagant,18.429,-10.551,MRT,tagant,MRT.11_1,,MRT.11_1,MRT.11_1,name,FALSE
+Mauritania,Tiris Zemmour,24.156,-9.485,MRT,tiriszemmour,MRT.12_1,,MRT.12_1,MRT.12_1,name,FALSE
+Mauritania,Trarza,17.542,-15.043,MRT,trarza,MRT.13_1,,MRT.13_1,MRT.13_1,name,FALSE
+Mauritius,Black River,-20.327,57.416,MUS,blackriver,MUS.2_1,,MUS.2_1,MUS.2_1,name,FALSE
+Mauritius,Flacq,-20.222,57.723,MUS,flacq,MUS.3_1,,MUS.3_1,MUS.3_1,name,FALSE
+Mauritius,Grand Port,-20.404,57.633,MUS,grandport,MUS.4_1,,MUS.4_1,MUS.4_1,name,FALSE
+Mauritius,Moka,-20.253,57.589,MUS,moka,MUS.5_1,,MUS.5_1,MUS.5_1,name,FALSE
+Mauritius,Pamplemousses,-20.097,57.573,MUS,pamplemousses,MUS.6_1,,MUS.6_1,MUS.6_1,name,FALSE
+Mauritius,Plaines Wilhems,-20.304,57.496,MUS,plaineswilhems,MUS.7_1,,MUS.7_1,MUS.7_1,name,FALSE
+Mauritius,Port Louis,-20.169,57.516,MUS,portlouis,MUS.8_1,,MUS.8_1,MUS.8_1,name,FALSE
+Mauritius,Riviere du Rempart,-20.067,57.651,MUS,rivieredurempart,MUS.9_1,,MUS.9_1,MUS.9_1,name,FALSE
+Mauritius,Rodriguez,-19.719,63.418,MUS,rodriguez,MUS.10_1,,MUS.10_1,MUS.10_1,name,FALSE
+Mauritius,Savanne,-20.458,57.489,MUS,savanne,MUS.12_1,,MUS.12_1,MUS.12_1,name,FALSE
+Mayotte,Acoua,-12.724,45.065,MYT,acoua,MYT.1_1,,MYT.1_1,MYT.1_1,name,FALSE
+Mayotte,Bandraboua,-12.719,45.116,MYT,bandraboua,MYT.2_1,,MYT.2_1,MYT.2_1,name,FALSE
+Mayotte,Bandrele,-12.924,45.177,MYT,bandrele,MYT.3_1,,MYT.3_1,MYT.3_1,name,FALSE
+Mayotte,Boueni,-12.924,45.103,MYT,boueni,MYT.4_1,,MYT.4_1,MYT.4_1,name,FALSE
+Mayotte,Chiconi,-12.832,45.114,MYT,chiconi,MYT.5_1,,MYT.5_1,MYT.5_1,name,FALSE
+Mayotte,Chirongui,-12.923,45.159,MYT,chirongui,MYT.6_1,,MYT.6_1,MYT.6_1,name,FALSE
+Mayotte,Dembeni,-12.853,45.174,MYT,dembeni,MYT.7_1,,MYT.7_1,MYT.7_1,name,FALSE
+Mayotte,Dzaoudzi,-12.78,45.283,MYT,dzaoudzi,MYT.8_1,,MYT.8_1,MYT.8_1,name,FALSE
+Mayotte,Kani Keli,-12.965,45.121,MYT,kanikeli,MYT.9_1,,MYT.9_1,MYT.9_1,name,FALSE
+Mayotte,Koungou,-12.746,45.182,MYT,koungou,MYT.10_1,,MYT.10_1,MYT.10_1,name,FALSE
+Mayotte,Mamoudzou,-12.79,45.195,MYT,mamoudzou,MYT.12_1,,MYT.12_1,MYT.12_1,name,FALSE
+Mayotte,Mtsamboro,-12.677,45.058,MYT,mtsamboro,MYT.13_1,,MYT.13_1,MYT.13_1,name,FALSE
+Mayotte,Mtsangamouji,-12.75,45.083,MYT,mtsangamouji,MYT.11_1,,MYT.11_1,MYT.11_1,name,FALSE
+Mayotte,Ouangani,-12.839,45.133,MYT,ouangani,MYT.14_1,,MYT.14_1,MYT.14_1,name,FALSE
+Mayotte,Pamandzi,-12.795,45.283,MYT,pamandzi,MYT.15_1,,MYT.15_1,MYT.15_1,name,FALSE
+Mayotte,Sada,-12.863,45.12,MYT,sada,MYT.16_1,,MYT.16_1,MYT.16_1,name,FALSE
+Mayotte,Tsingoni,-12.786,45.134,MYT,tsingoni,MYT.17_1,,MYT.17_1,MYT.17_1,name,FALSE
+Morocco,Beni Mellal-Khenifra,32.409,-6.28,MAR,benimellalkhenifra,MAR.13_1,,,MAR.13_1,centroid,FALSE
+Morocco,Casablanca-Settat,33.065,-7.799,MAR,casablancasettat,MAR.1_1,,,MAR.1_1,centroid,FALSE
+Morocco,Draa-Tafilalet,31.292,-5.575,MAR,draatafilalet,MAR.12_1,,,MAR.12_1,centroid,FALSE
+Morocco,Eddakhla-Oued Eddahab,22.735,-14.742,MAR,eddakhlaouededdahab,ESH.4_1,,,ESH.4_1,centroid,FALSE
+Morocco,Fes-Meknes,33.747,-4.848,MAR,fesmeknes,MAR.3_1,,,MAR.3_1,centroid,FALSE
+Morocco,Guelmim-Oued Noun,28.386,-10.084,MAR,guelmimouednoun,MAR.6_1,,,MAR.6_1,centroid,FALSE
+Morocco,Laayoune-Sakia El Hamra,26.291,-11.486,MAR,laayounesakiaelhamra,ESH.2_1,,,ESH.2_1,centroid,FALSE
+Morocco,Marrakech-Safi,31.806,-8.306,MAR,marrakechsafi,MAR.8_1,,,MAR.8_1,centroid,FALSE
+Morocco,Oriental,33.581,-2.391,MAR,oriental,MAR.10_1,,MAR.10_1,MAR.10_1,name,FALSE
+Morocco,Rabat-Sale-Kenitra,34.085,-6.329,MAR,rabatsalekenitra,MAR.11_1,,,MAR.11_1,centroid,FALSE
+Morocco,Souss-Massa,29.736,-8.158,MAR,soussmassa,MAR.6_1,,,MAR.6_1,centroid,FALSE
+Morocco,Tanger-Tetouan-Al Hoceima,35.218,-5.435,MAR,tangertetouanalhoceima,MAR.14_1,,,MAR.14_1,centroid,FALSE
+Mozambique,Cabo Delgado,-12.32,39.357,MOZ,cabodelgado,MOZ.1_1,,MOZ.1_1,MOZ.1_1,name,FALSE
+Mozambique,Gaza,-23.346,32.71,MOZ,gaza,MOZ.2_1,,MOZ.2_1,MOZ.2_1,name,FALSE
+Mozambique,Inhambane,-22.909,34.596,MOZ,inhambane,MOZ.3_1,,MOZ.3_1,MOZ.3_1,name,FALSE
+Mozambique,Manica,-18.986,33.373,MOZ,manica,MOZ.4_1,,MOZ.4_1,MOZ.4_1,name,FALSE
+Mozambique,Maputo,-25.533,32.444,MOZ,maputo,MOZ.6_1,,MOZ.6_1,MOZ.6_1,name,FALSE
+Mozambique,Maputo City,-26.031,32.55,MOZ,maputocity,MOZ.5_1,,MOZ.5_1,MOZ.5_1,name,FALSE
+Mozambique,Nampula,-15.175,39.037,MOZ,nampula,MOZ.7_1,,MOZ.7_1,MOZ.7_1,name,FALSE
+Mozambique,Niassa,-13.368,36.316,MOZ,niassa,MOZ.8_1,,MOZ.8_1,MOZ.8_1,name,FALSE
+Mozambique,Sofala,-19.058,34.886,MOZ,sofala,MOZ.9_1,,MOZ.9_1,MOZ.9_1,name,FALSE
+Mozambique,Tete,-15.85,32.336,MOZ,tete,MOZ.10_1,,MOZ.10_1,MOZ.10_1,name,FALSE
+Mozambique,Zambezia,-16.952,37.159,MOZ,zambezia,MOZ.11_1,,MOZ.11_1,MOZ.11_1,name,FALSE
+Namibia,Erongo,-22.149,15.354,NAM,erongo,NAM.2_1,,NAM.2_1,NAM.2_1,name,FALSE
+Namibia,Hardap,-24.523,17.302,NAM,hardap,NAM.3_1,,NAM.3_1,NAM.3_1,name,FALSE
+Namibia,Karas,-26.985,17.618,NAM,karas,NAM.1_1,,NAM.1_1,NAM.1_1,name,FALSE
+Namibia,Kavango East,-18.476,20.308,NAM,kavangoeast,NAM.4_1,,,NAM.4_1,centroid,FALSE
+Namibia,Kavango West,-18.362,18.776,NAM,kavangowest,NAM.4_1,,,NAM.4_1,centroid,FALSE
+Namibia,Khomas,-22.908,17.092,NAM,khomas,NAM.5_1,,NAM.5_1,NAM.5_1,name,FALSE
+Namibia,Kunene,-19.079,13.461,NAM,kunene,NAM.6_1,,NAM.6_1,NAM.6_1,name,FALSE
+Namibia,Ohangwena,-17.666,16.827,NAM,ohangwena,NAM.7_1,,NAM.7_1,NAM.7_1,name,FALSE
+Namibia,Omaheke,-21.727,19.562,NAM,omaheke,NAM.8_1,,NAM.8_1,NAM.8_1,name,FALSE
+Namibia,Omusati,-18.34,14.915,NAM,omusati,NAM.9_1,,NAM.9_1,NAM.9_1,name,FALSE
+Namibia,Oshana,-18.5,15.745,NAM,oshana,NAM.10_1,,NAM.10_1,NAM.10_1,name,FALSE
+Namibia,Oshikoto,-18.615,17.007,NAM,oshikoto,NAM.11_1,,NAM.11_1,NAM.11_1,name,FALSE
+Namibia,Otjozondjupa,-20.564,17.175,NAM,otjozondjupa,NAM.12_1,,NAM.12_1,NAM.12_1,name,FALSE
+Namibia,Zambezi,-17.986,23.418,NAM,zambezi,NAM.13_1,,NAM.13_1,NAM.13_1,name,FALSE
+Niger,Agadez,19.42,10.687,NER,agadez,NER.1_1,,NER.1_1,NER.1_1,name,FALSE
+Niger,Diffa,15.532,13.127,NER,diffa,NER.2_1,,NER.2_1,NER.2_1,name,FALSE
+Niger,Dosso,13.162,3.305,NER,dosso,NER.3_1,,NER.3_1,NER.3_1,name,FALSE
+Niger,Maradi,14.232,7.475,NER,maradi,NER.4_1,,NER.4_1,NER.4_1,name,FALSE
+Niger,Niamey,13.526,2.119,NER,niamey,NER.5_1,,NER.5_1,NER.5_1,name,FALSE
+Niger,Tahoua,16.16,5.34,NER,tahoua,NER.6_1,,NER.6_1,NER.6_1,name,FALSE
+Niger,Tillaberi,13.799,1.877,NER,tillaberi,NER.7_1,,NER.7_1,NER.7_1,name,FALSE
+Niger,Zinder,15.219,9.715,NER,zinder,NER.8_1,,NER.8_1,NER.8_1,name,FALSE
+Nigeria,Abia,5.433,7.494,NGA,abia,NGA.1_1,,NGA.1_1,NGA.1_1,name,FALSE
+Nigeria,Adamawa,9.17,12.295,NGA,adamawa,NGA.2_1,,NGA.2_1,NGA.2_1,name,FALSE
+Nigeria,Akwa Ibom,4.998,7.802,NGA,akwaibom,NGA.3_1,,NGA.3_1,NGA.3_1,name,FALSE
+Nigeria,Anambra,6.234,6.942,NGA,anambra,NGA.4_1,,NGA.4_1,NGA.4_1,name,FALSE
+Nigeria,Bauchi,10.99,9.332,NGA,bauchi,NGA.5_1,,NGA.5_1,NGA.5_1,name,FALSE
+Nigeria,Bayelsa,4.825,5.959,NGA,bayelsa,NGA.6_1,,NGA.6_1,NGA.6_1,name,FALSE
+Nigeria,Benue,7.297,8.816,NGA,benue,NGA.7_1,,NGA.7_1,NGA.7_1,name,FALSE
+Nigeria,Borno,11.876,13.435,NGA,borno,NGA.8_1,,NGA.8_1,NGA.8_1,name,FALSE
+Nigeria,Cross River,5.791,8.414,NGA,crossriver,NGA.9_1,,NGA.9_1,NGA.9_1,name,FALSE
+Nigeria,Delta,5.76,6.327,NGA,delta,NGA.10_1,,NGA.10_1,NGA.10_1,name,FALSE
+Nigeria,Ebonyi,6.244,8.068,NGA,ebonyi,NGA.11_1,,NGA.11_1,NGA.11_1,name,FALSE
+Nigeria,Edo,6.654,5.878,NGA,edo,NGA.12_1,,NGA.12_1,NGA.12_1,name,FALSE
+Nigeria,Ekiti,7.696,5.301,NGA,ekiti,NGA.13_1,,NGA.13_1,NGA.13_1,name,FALSE
+Nigeria,Enugu,6.511,7.393,NGA,enugu,NGA.14_1,,NGA.14_1,NGA.14_1,name,FALSE
+Nigeria,Federal Capital Territory,8.985,7.188,NGA,federalcapitalterritory,NGA.15_1,,NGA.15_1,NGA.15_1,name,FALSE
+Nigeria,Gombe,10.413,11.209,NGA,gombe,NGA.16_1,,NGA.16_1,NGA.16_1,name,FALSE
+Nigeria,Imo,5.555,7.03,NGA,imo,NGA.17_1,,NGA.17_1,NGA.17_1,name,FALSE
+Nigeria,Jigawa,11.979,9.61,NGA,jigawa,NGA.18_1,,NGA.18_1,NGA.18_1,name,FALSE
+Nigeria,Kaduna,10.262,7.873,NGA,kaduna,NGA.19_1,,NGA.19_1,NGA.19_1,name,FALSE
+Nigeria,Kano,11.573,8.526,NGA,kano,NGA.20_1,,NGA.20_1,NGA.20_1,name,FALSE
+Nigeria,Katsina,12.243,7.506,NGA,katsina,NGA.21_1,,NGA.21_1,NGA.21_1,name,FALSE
+Nigeria,Kebbi,11.679,4.002,NGA,kebbi,NGA.22_1,,NGA.22_1,NGA.22_1,name,FALSE
+Nigeria,Kogi,7.621,6.854,NGA,kogi,NGA.23_1,,NGA.23_1,NGA.23_1,name,FALSE
+Nigeria,Kwara,9.086,4.571,NGA,kwara,NGA.24_1,,NGA.24_1,NGA.24_1,name,FALSE
+Nigeria,Lagos,6.491,3.785,NGA,lagos,NGA.25_1,,NGA.25_1,NGA.25_1,name,FALSE
+Nigeria,Nassarawa,8.553,8.193,NGA,nassarawa,NGA.26_1,,NGA.26_1,NGA.26_1,name,FALSE
+Nigeria,Niger,9.795,5.738,NGA,niger,NGA.27_1,,NGA.27_1,NGA.27_1,name,FALSE
+Nigeria,Ogun,7.117,3.267,NGA,ogun,NGA.28_1,,NGA.28_1,NGA.28_1,name,FALSE
+Nigeria,Ondo,6.821,4.863,NGA,ondo,NGA.29_1,,NGA.29_1,NGA.29_1,name,FALSE
+Nigeria,Osun,7.543,4.535,NGA,osun,NGA.30_1,,NGA.30_1,NGA.30_1,name,FALSE
+Nigeria,Oyo,8.133,3.614,NGA,oyo,NGA.31_1,,NGA.31_1,NGA.31_1,name,FALSE
+Nigeria,Plateau,9.365,9.628,NGA,plateau,NGA.32_1,,NGA.32_1,NGA.32_1,name,FALSE
+Nigeria,Rivers,5.036,6.84,NGA,rivers,NGA.33_1,,NGA.33_1,NGA.33_1,name,FALSE
+Nigeria,Sokoto,12.708,5.211,NGA,sokoto,NGA.34_1,,NGA.34_1,NGA.34_1,name,FALSE
+Nigeria,Taraba,8.054,10.384,NGA,taraba,NGA.35_1,,NGA.35_1,NGA.35_1,name,FALSE
+Nigeria,Yobe,11.983,11.548,NGA,yobe,NGA.36_1,,NGA.36_1,NGA.36_1,name,FALSE
+Nigeria,Zamfara,12.083,6.002,NGA,zamfara,NGA.37_1,,NGA.37_1,NGA.37_1,name,FALSE
+Republic of Congo,Bouenza,-4.132,13.523,COG,bouenza,COG.1_1,,COG.1_1,COG.1_1,name,FALSE
+Republic of Congo,Brazzaville,-3.965,15.474,COG,brazzaville,COG.11_1,,COG.2_1,COG.2_1,name,TRUE
+Republic of Congo,Plateaux,-1.791,15.653,COG,plateaux,COG.9_1,,COG.9_1,COG.9_1,name,FALSE
+Republic of Congo,Pointe-Noire,-4.789,11.884,COG,pointenoire,COG.10_1,,COG.10_1,COG.10_1,name,FALSE
+Republic of Congo,Pool,-3.835,14.706,COG,pool,COG.11_1,,COG.11_1,COG.11_1,name,FALSE
+Republic of Congo,Sangha,1.379,15.617,COG,sangha,COG.12_1,,COG.12_1,COG.12_1,name,FALSE
+Reunion,Saint-Benoit,-21.093,55.644,REU,saintbenoit,REU.1_1,,REU.1_1,REU.1_1,name,FALSE
+Reunion,Saint-Denis,-20.93,55.446,REU,saintdenis,REU.2_1,,REU.2_1,REU.2_1,name,FALSE
+Reunion,Saint-Paul,-21.046,55.313,REU,saintpaul,REU.3_1,,REU.3_1,REU.3_1,name,FALSE
+Reunion,Saint-Pierre,-21.316,55.478,REU,saintpierre,REU.4_1,,REU.4_1,REU.4_1,name,FALSE
+Rwanda,East,-1.742,30.539,RWA,east,RWA.3_1,,,RWA.3_1,centroid,FALSE
+Rwanda,Kigali City,-1.93,30.133,RWA,kigalicity,RWA.5_1,,RWA.5_1,RWA.5_1,name,FALSE
+Rwanda,North,-1.61,29.91,RWA,north,RWA.1_1,,,RWA.1_1,centroid,FALSE
+Rwanda,South,-2.286,29.682,RWA,south,RWA.2_1,,,RWA.2_1,centroid,FALSE
+Rwanda,West,-2.127,29.391,RWA,west,RWA.4_1,,,RWA.4_1,centroid,FALSE
+Sao Tome and Principe,Agua Grande,0.346,6.717,STP,aguagrande,STP.2_1,,,STP.2_1,centroid,FALSE
+Sao Tome and Principe,Lobata,0.381,6.652,STP,lobata,STP.2_1,,,STP.2_1,centroid,FALSE
+Sao Tome and Principe,Me-Zochi,0.299,6.652,STP,mezochi,STP.2_1,,,STP.2_1,centroid,FALSE
+Senegal,Dakar,14.737,-17.24,SEN,dakar,SEN.1_1,,SEN.1_1,SEN.1_1,name,FALSE
+Senegal,Diourbel,14.762,-16.026,SEN,diourbel,SEN.2_1,,SEN.2_1,SEN.2_1,name,FALSE
+Senegal,Fatick,14.174,-16.561,SEN,fatick,SEN.3_1,,SEN.3_1,SEN.3_1,name,FALSE
+Senegal,Kaffrine,14.206,-15.214,SEN,kaffrine,SEN.4_1,,SEN.4_1,SEN.4_1,name,FALSE
+Senegal,Kaolack,14.046,-16.018,SEN,kaolack,SEN.5_1,,SEN.5_1,SEN.5_1,name,FALSE
+Senegal,Kedougou,12.885,-12.285,SEN,kedougou,SEN.6_1,,SEN.6_1,SEN.6_1,name,FALSE
+Senegal,Kolda,13.009,-14.347,SEN,kolda,SEN.7_1,,SEN.7_1,SEN.7_1,name,FALSE
+Senegal,Louga,15.403,-15.746,SEN,louga,SEN.8_1,,SEN.8_1,SEN.8_1,name,FALSE
+Senegal,Matam,15.278,-13.679,SEN,matam,SEN.9_1,,SEN.9_1,SEN.9_1,name,FALSE
+Senegal,Saint Louis,16.092,-14.733,SEN,saintlouis,SEN.10_1,,SEN.10_1,SEN.10_1,name,FALSE
+Senegal,Sedhiou,12.912,-15.554,SEN,sedhiou,SEN.11_1,,SEN.11_1,SEN.11_1,name,FALSE
+Senegal,Tambacounda,13.865,-13.324,SEN,tambacounda,SEN.12_1,,SEN.12_1,SEN.12_1,name,FALSE
+Senegal,Thies,14.701,-16.87,SEN,thies,SEN.13_1,,SEN.13_1,SEN.13_1,name,FALSE
+Senegal,Ziguinchor,12.753,-16.4,SEN,ziguinchor,SEN.14_1,,SEN.14_1,SEN.14_1,name,FALSE
+Seychelles,Anse Royale,-4.74,55.51,SYC,anseroyale,SYC.4_1,,SYC.4_1,SYC.4_1,name,FALSE
+Seychelles,Au Cap,-4.708,55.512,SYC,aucap,SYC.5_1,,SYC.5_1,SYC.5_1,name,FALSE
+Seychelles,Bel Air,-4.638,55.446,SYC,belair,SYC.9_1,,SYC.9_1,SYC.9_1,name,FALSE
+Seychelles,Cascade,-4.67,55.495,SYC,cascade,SYC.11_1,,SYC.11_1,SYC.11_1,name,FALSE
+Sierra Leone,Eastern,8.205,-10.844,SLE,eastern,SLE.1_1,,SLE.1_1,SLE.1_1,name,FALSE
+Sierra Leone,Northern,9.118,-11.486,SLE,northern,SLE.2_1,,SLE.2_1,SLE.2_1,name,FALSE
+Sierra Leone,Northwestern,9.1,-12.678,SLE,northwestern,SLE.2_1,,,SLE.2_1,centroid,FALSE
+Sierra Leone,Southern,7.71,-12,SLE,southern,SLE.3_1,,SLE.3_1,SLE.3_1,name,FALSE
+Sierra Leone,Western,8.335,-13.066,SLE,western,SLE.4_1,,SLE.4_1,SLE.4_1,name,FALSE
+Somalia,Awdal,10.574,43.4,SOM,awdal,SOM.1_1,,SOM.1_1,SOM.1_1,name,FALSE
+Somalia,Bakool,4.183,43.84,SOM,bakool,SOM.2_1,,SOM.2_1,SOM.2_1,name,FALSE
+Somalia,Banadir,2.088,45.393,SOM,banadir,SOM.3_1,,,SOM.3_1,centroid,FALSE
+Somalia,Bari,10.159,49.972,SOM,bari,SOM.4_1,,SOM.4_1,SOM.4_1,name,FALSE
+Somalia,Bay,2.669,43.588,SOM,bay,SOM.5_1,,SOM.5_1,SOM.5_1,name,FALSE
+Somalia,Galgaduud,4.985,46.897,SOM,galgaduud,SOM.6_1,,,SOM.6_1,centroid,FALSE
+Somalia,Gedo,2.768,41.77,SOM,gedo,SOM.7_1,,SOM.7_1,SOM.7_1,name,FALSE
+Somalia,Hiraan,4.322,45.492,SOM,hiraan,SOM.8_1,,,SOM.8_1,centroid,FALSE
+Somalia,Lower Juba,0.662,41.818,SOM,lowerjuba,SOM.10_1,,SOM.10_1,SOM.10_1,name,FALSE
+Somalia,Lower Shabelle,1.971,44.659,SOM,lowershabelle,SOM.15_1,,,SOM.15_1,centroid,FALSE
+Somalia,Middle Juba,1.152,42.837,SOM,middlejuba,SOM.9_1,,SOM.9_1,SOM.9_1,name,FALSE
+Somalia,Middle Shabelle,3.016,45.875,SOM,middleshabelle,SOM.14_1,,,SOM.14_1,centroid,FALSE
+Somalia,Mudug,6.026,48.223,SOM,mudug,SOM.11_1,,SOM.11_1,SOM.11_1,name,FALSE
+Somalia,Nugaal,8.271,49.114,SOM,nugaal,SOM.12_1,,SOM.12_1,SOM.12_1,name,FALSE
+Somalia,Sanaag,10.46,47.529,SOM,sanaag,SOM.13_1,,SOM.13_1,SOM.13_1,name,FALSE
+Somalia,Sool,9.07,47.611,SOM,sool,SOM.16_1,,SOM.16_1,SOM.16_1,name,FALSE
+Somalia,Togdheer,9.155,45.443,SOM,togdheer,SOM.17_1,,SOM.17_1,SOM.17_1,name,FALSE
+Somalia,Woqooyi Galbeed,9.83,44.109,SOM,woqooyigalbeed,SOM.18_1,,SOM.18_1,SOM.18_1,name,FALSE
+South Africa,Eastern Cape,-32.108,26.59,ZAF,easterncape,ZAF.1_1,,ZAF.1_1,ZAF.1_1,name,FALSE
+South Africa,Free State,-28.681,26.628,ZAF,freestate,ZAF.2_1,,ZAF.2_1,ZAF.2_1,name,FALSE
+South Africa,Gauteng,-26.019,28.012,ZAF,gauteng,ZAF.3_1,,ZAF.3_1,ZAF.3_1,name,FALSE
+South Africa,KwaZulu-Natal,-28.942,30.469,ZAF,kwazulunatal,ZAF.4_1,,ZAF.4_1,ZAF.4_1,name,FALSE
+South Africa,Limpopo,-23.774,29.342,ZAF,limpopo,ZAF.5_1,,ZAF.5_1,ZAF.5_1,name,FALSE
+South Africa,Mpumalanga,-25.744,30.148,ZAF,mpumalanga,ZAF.6_1,,ZAF.6_1,ZAF.6_1,name,FALSE
+South Africa,North West,-26.371,25.237,ZAF,northwest,ZAF.7_1,,ZAF.7_1,ZAF.7_1,name,FALSE
+South Africa,Northern Cape,-28.855,22.021,ZAF,northerncape,ZAF.8_1,,ZAF.8_1,ZAF.8_1,name,FALSE
+South Africa,Western Cape,-32.635,22.222,ZAF,westerncape,ZAF.9_1,,ZAF.9_1,ZAF.9_1,name,FALSE
+South Sudan,Central Equatoria,4.89,31.459,SSD,centralequatoria,SSD.1_1,,SSD.1_1,SSD.1_1,name,FALSE
+South Sudan,Eastern Equatoria,4.755,33.397,SSD,easternequatoria,SSD.2_1,,SSD.2_1,SSD.2_1,name,FALSE
+South Sudan,Jonglei,7.631,32.141,SSD,jonglei,SSD.3_1,,SSD.3_1,SSD.3_1,name,FALSE
+South Sudan,Lakes,6.695,30.126,SSD,lakes,SSD.4_1,,SSD.4_1,SSD.4_1,name,FALSE
+South Sudan,Northern Bahr el Ghazal,8.917,27.038,SSD,northernbahrelghazal,SSD.5_1,,,SSD.5_1,centroid,FALSE
+South Sudan,Unity,8.664,29.801,SSD,unity,SSD.6_1,,SSD.6_1,SSD.6_1,name,FALSE
+South Sudan,Upper Nile,10.112,32.797,SSD,uppernile,SSD.7_1,,SSD.7_1,SSD.7_1,name,FALSE
+South Sudan,Warrap,7.928,28.954,SSD,warrap,SSD.8_1,,,SSD.8_1,centroid,FALSE
+South Sudan,Western Bahr el Ghazal,8.539,25.219,SSD,westernbahrelghazal,SSD.9_1,,SSD.9_1,SSD.9_1,name,FALSE
+South Sudan,Western Equatoria,5.54,29.146,SSD,westernequatoria,SSD.10_1,,,SSD.10_1,centroid,FALSE
+Sudan,Abyei,9.733,28.471,SDN,abyei,SDN.17_1,,,SDN.17_1,centroid,FALSE
+Sudan,Al Jazirah,14.659,33.229,SDN,aljazirah,SDN.1_1,,SDN.1_1,SDN.1_1,name,FALSE
+Sudan,Blue Nile,11.008,34.095,SDN,bluenile,SDN.3_1,,SDN.3_1,SDN.3_1,name,FALSE
+Sudan,Central Darfur,12.308,23.234,SDN,centraldarfur,SDN.4_1,,SDN.4_1,SDN.4_1,name,FALSE
+Sudan,East Darfur,11.23,26.397,SDN,eastdarfur,SDN.5_1,,SDN.5_1,SDN.5_1,name,FALSE
+Sudan,Gedaref,14.214,35.022,SDN,gedaref,SDN.2_1,,SDN.2_1,SDN.2_1,name,FALSE
+Sudan,Kassala,15.71,35.536,SDN,kassala,SDN.6_1,,SDN.6_1,SDN.6_1,name,FALSE
+Sudan,Khartoum,15.915,33.135,SDN,khartoum,SDN.7_1,,SDN.7_1,SDN.7_1,name,FALSE
+Sudan,North Darfur,15.86,25.501,SDN,northdarfur,SDN.8_1,,SDN.8_1,SDN.8_1,name,FALSE
+Sudan,North Kordofan,14.389,29.437,SDN,northkordofan,SDN.9_1,,SDN.9_1,SDN.9_1,name,FALSE
+Sudan,Northern,19.366,29.896,SDN,northern,SDN.10_1,,SDN.10_1,SDN.10_1,name,FALSE
+Sudan,Red Sea,20.074,35.413,SDN,redsea,SDN.11_1,,SDN.11_1,SDN.11_1,name,FALSE
+Sudan,River Nile,18.835,33.123,SDN,rivernile,SDN.12_1,,SDN.12_1,SDN.12_1,name,FALSE
+Sudan,Sennar,12.909,34.082,SDN,sennar,SDN.13_1,,SDN.13_1,SDN.13_1,name,FALSE
+Sudan,South Darfur,10.9,24.302,SDN,southdarfur,SDN.14_1,,SDN.14_1,SDN.14_1,name,FALSE
+Sudan,South Kordofan,11.229,30.914,SDN,southkordofan,SDN.15_1,,,SDN.15_1,centroid,FALSE
+Sudan,West Darfur,13.508,22.703,SDN,westdarfur,SDN.16_1,,SDN.16_1,SDN.16_1,name,FALSE
+Sudan,West Kordofan,11.869,28.221,SDN,westkordofan,SDN.17_1,,,SDN.17_1,centroid,FALSE
+Sudan,White Nile,13.59,32.352,SDN,whitenile,SDN.18_1,,SDN.18_1,SDN.18_1,name,FALSE
+Tanzania,Arusha,-2.917,36.098,TZA,arusha,TZA.1_1,,TZA.1_1,TZA.1_1,name,FALSE
+Tanzania,Dar es Salaam,-6.872,39.191,TZA,daressalaam,TZA.2_1,,TZA.2_1,TZA.2_1,name,FALSE
+Tanzania,Dodoma,-5.845,35.959,TZA,dodoma,TZA.3_1,,TZA.3_1,TZA.3_1,name,FALSE
+Tanzania,Geita,-3.381,31.732,TZA,geita,TZA.4_1,,TZA.4_1,TZA.4_1,name,FALSE
+Tanzania,Iringa,-7.964,35.794,TZA,iringa,TZA.5_1,,TZA.5_1,TZA.5_1,name,FALSE
+Tanzania,Kagera,-2.172,31.272,TZA,kagera,TZA.6_1,,TZA.6_1,TZA.6_1,name,FALSE
+Tanzania,Kaskazini Pemba,-5.036,39.759,TZA,kaskazinipemba,TZA.18_1,,TZA.18_1,TZA.18_1,name,FALSE
+Tanzania,Katavi,-6.373,31.472,TZA,katavi,TZA.7_1,,TZA.7_1,TZA.7_1,name,FALSE
+Tanzania,Kigoma,-4.7,30.511,TZA,kigoma,TZA.8_1,,TZA.8_1,TZA.8_1,name,FALSE
+Tanzania,Kilimanjaro,-3.731,37.645,TZA,kilimanjaro,TZA.9_1,,TZA.9_1,TZA.9_1,name,FALSE
+Tanzania,Lindi,-9.335,38.476,TZA,lindi,TZA.10_1,,TZA.10_1,TZA.10_1,name,FALSE
+Tanzania,Manyara,-4.699,37.144,TZA,manyara,TZA.11_1,,TZA.11_1,TZA.11_1,name,FALSE
+Tanzania,Mara,-1.762,34.452,TZA,mara,TZA.12_1,,TZA.12_1,TZA.12_1,name,FALSE
+Tanzania,Mbeya,-8.291,33.982,TZA,mbeya,TZA.13_1,,TZA.13_1,TZA.13_1,name,FALSE
+Tanzania,Mjini Magharibi,-6.174,39.235,TZA,mjinimagharibi,TZA.30_1,,TZA.30_1,TZA.30_1,name,FALSE
+Tanzania,Morogoro,-7.861,37.312,TZA,morogoro,TZA.14_1,,TZA.14_1,TZA.14_1,name,FALSE
+Tanzania,Mtwara,-10.774,39.047,TZA,mtwara,TZA.15_1,,TZA.15_1,TZA.15_1,name,FALSE
+Tanzania,Mwanza,-2.903,33.163,TZA,mwanza,TZA.16_1,,TZA.16_1,TZA.16_1,name,FALSE
+Tanzania,Njombe,-9.601,34.77,TZA,njombe,TZA.17_1,,TZA.17_1,TZA.17_1,name,FALSE
+Tanzania,Pwani,-7.177,38.938,TZA,pwani,TZA.20_1,,,TZA.20_1,centroid,FALSE
+Tanzania,Rukwa,-7.981,31.397,TZA,rukwa,TZA.21_1,,TZA.21_1,TZA.21_1,name,FALSE
+Tanzania,Ruvuma,-10.505,36.172,TZA,ruvuma,TZA.22_1,,TZA.22_1,TZA.22_1,name,FALSE
+Tanzania,Shinyanga,-3.76,33.231,TZA,shinyanga,TZA.23_1,,TZA.23_1,TZA.23_1,name,FALSE
+Tanzania,Simiyu,-3.13,34.184,TZA,simiyu,TZA.24_1,,TZA.24_1,TZA.24_1,name,FALSE
+Tanzania,Singida,-5.669,34.696,TZA,singida,TZA.25_1,,TZA.25_1,TZA.25_1,name,FALSE
+Tanzania,Songwe,-8.276,32.862,TZA,songwe,TZA.13_1,,,TZA.13_1,centroid,FALSE
+Tanzania,Tabora,-5.427,32.692,TZA,tabora,TZA.26_1,,TZA.26_1,TZA.26_1,name,FALSE
+Tanzania,Tanga,-4.955,38.568,TZA,tanga,TZA.27_1,,TZA.27_1,TZA.27_1,name,FALSE
+Togo,Centrale,8.607,1.046,TGO,centrale,TGO.1_1,,,TGO.1_1,centroid,FALSE
+Togo,Kara,9.543,0.791,TGO,kara,TGO.2_1,,TGO.2_1,TGO.2_1,name,FALSE
+Togo,Maritime,6.517,1.204,TGO,maritime,TGO.3_1,,TGO.3_1,TGO.3_1,name,FALSE
+Togo,Plateaux,7.465,1.078,TGO,plateaux,TGO.4_1,,TGO.4_1,TGO.4_1,name,FALSE
+Togo,Savanes,10.512,0.465,TGO,savanes,TGO.5_1,,TGO.5_1,TGO.5_1,name,FALSE
+Tunisia,Ariana,36.97,10.122,TUN,ariana,TUN.1_1,,TUN.1_1,TUN.1_1,name,FALSE
+Tunisia,Beja,36.746,9.203,TUN,beja,TUN.2_1,,TUN.2_1,TUN.2_1,name,FALSE
+Tunisia,Ben Arous,36.626,10.21,TUN,benarous,TUN.3_1,,TUN.3_1,TUN.3_1,name,FALSE
+Tunisia,Bizerte,37.036,9.639,TUN,bizerte,TUN.4_1,,TUN.4_1,TUN.4_1,name,FALSE
+Tunisia,Gabes,33.776,9.791,TUN,gabes,TUN.5_1,,TUN.5_1,TUN.5_1,name,FALSE
+Tunisia,Gafsa,34.432,8.79,TUN,gafsa,TUN.6_1,,TUN.6_1,TUN.6_1,name,FALSE
+Tunisia,Jendouba,36.678,8.753,TUN,jendouba,TUN.7_1,,TUN.7_1,TUN.7_1,name,FALSE
+Tunisia,Kairouan,35.58,9.835,TUN,kairouan,TUN.8_1,,TUN.8_1,TUN.8_1,name,FALSE
+Tunisia,Kasserine,35.209,8.855,TUN,kasserine,TUN.9_1,,TUN.9_1,TUN.9_1,name,FALSE
+Tunisia,Kebili,33.339,8.714,TUN,kebili,TUN.10_1,,TUN.10_1,TUN.10_1,name,FALSE
+Tunisia,Kef,36.036,8.725,TUN,kef,TUN.11_1,,TUN.11_1,TUN.11_1,name,FALSE
+Tunisia,Mahdia,35.343,10.602,TUN,mahdia,TUN.12_1,,TUN.12_1,TUN.12_1,name,FALSE
+Tunisia,Manubah,36.766,9.83,TUN,manubah,TUN.13_1,,TUN.13_1,TUN.13_1,name,FALSE
+Tunisia,Medenine,32.982,11.286,TUN,medenine,TUN.14_1,,TUN.14_1,TUN.14_1,name,FALSE
+Tunisia,Monastir,35.607,10.788,TUN,monastir,TUN.15_1,,TUN.15_1,TUN.15_1,name,FALSE
+Tunisia,Nabeul,36.72,10.702,TUN,nabeul,TUN.16_1,,TUN.16_1,TUN.16_1,name,FALSE
+Tunisia,Sfax,34.723,10.336,TUN,sfax,TUN.17_1,,TUN.17_1,TUN.17_1,name,FALSE
+Tunisia,Sidi Bouzid,34.882,9.527,TUN,sidibouzid,TUN.18_1,,TUN.18_1,TUN.18_1,name,FALSE
+Tunisia,Siliana,35.972,9.358,TUN,siliana,TUN.19_1,,TUN.19_1,TUN.19_1,name,FALSE
+Tunisia,Sousse,35.894,10.398,TUN,sousse,TUN.20_1,,TUN.20_1,TUN.20_1,name,FALSE
+Tunisia,Tataouine,31.736,9.768,TUN,tataouine,TUN.21_1,,TUN.21_1,TUN.21_1,name,FALSE
+Tunisia,Tozeur,33.984,8.07,TUN,tozeur,TUN.22_1,,TUN.22_1,TUN.22_1,name,FALSE
+Tunisia,Tunis,36.818,10.213,TUN,tunis,,TUN.23_1,TUN.23_1,TUN.23_1,name,FALSE
+Tunisia,Zaghouan,36.332,10.045,TUN,zaghouan,TUN.24_1,,TUN.24_1,TUN.24_1,name,FALSE
+Uganda,Abim,2.746,33.726,UGA,abim,UGA.28_1,,,UGA.28_1,centroid,FALSE
+Uganda,Adjumani,3.235,31.787,UGA,adjumani,UGA.1_1,,UGA.1_1,UGA.1_1,name,FALSE
+Uganda,Agago,2.945,33.387,UGA,agago,UGA.49_1,,,UGA.49_1,centroid,FALSE
+Uganda,Alebtong,2.266,33.325,UGA,alebtong,UGA.33_1,,,UGA.33_1,centroid,FALSE
+Uganda,Amolatar,1.636,32.633,UGA,amolatar,UGA.33_1,,,UGA.33_1,centroid,FALSE
+Uganda,Amudat,1.825,34.93,UGA,amudat,UGA.45_1,,,UGA.45_1,centroid,FALSE
+Uganda,Amuria,1.981,33.658,UGA,amuria,UGA.22_1,,,UGA.22_1,centroid,FALSE
+Uganda,Amuru,3.128,32.105,UGA,amuru,UGA.8_1,,,UGA.8_1,centroid,FALSE
+Uganda,Apac,1.931,32.502,UGA,apac,UGA.2_1,,UGA.2_1,UGA.2_1,name,FALSE
+Uganda,Arua,2.998,31.015,UGA,arua,UGA.3_1,,UGA.3_1,UGA.3_1,name,FALSE
+Uganda,Budaka,1.064,34.005,UGA,budaka,UGA.50_1,,,UGA.50_1,centroid,FALSE
+Uganda,Bududa,1.027,34.391,UGA,bududa,UGA.38_1,,,UGA.38_1,centroid,FALSE
+Uganda,Bugiri,0.522,33.775,UGA,bugiri,UGA.4_1,,UGA.4_1,UGA.4_1,name,FALSE
+Uganda,Bugweri,0.622,33.616,UGA,bugweri,UGA.10_1,,,UGA.10_1,centroid,FALSE
+Uganda,Buhweju,-0.323,30.348,UGA,buhweju,UGA.6_1,,,UGA.6_1,centroid,FALSE
+Uganda,Buikwe,0.311,33.015,UGA,buikwe,UGA.44_1,,,UGA.44_1,centroid,FALSE
+Uganda,Bukedea,1.369,34.142,UGA,bukedea,UGA.29_1,,,UGA.29_1,centroid,FALSE
+Uganda,Bukomansimbi,-0.128,31.624,UGA,bukomansimbi,UGA.35_1,,,UGA.35_1,centroid,FALSE
+Uganda,Bukwo,1.27,34.698,UGA,bukwo,UGA.20_1,,,UGA.20_1,centroid,FALSE
+Uganda,Bulambuli,1.348,34.279,UGA,bulambuli,UGA.54_1,,,UGA.54_1,centroid,FALSE
+Uganda,Buliisa,1.974,31.383,UGA,buliisa,UGA.31_1,,,UGA.31_1,centroid,FALSE
+Uganda,Bundibugyo,0.646,30.042,UGA,bundibugyo,UGA.5_1,,UGA.5_1,UGA.5_1,name,FALSE
+Uganda,Bunyangabu,-1.147,30.055,UGA,bunyangabu,UGA.12_1,,,UGA.12_1,centroid,FALSE
+Uganda,Bushenyi,-0.475,30.171,UGA,bushenyi,UGA.6_1,,UGA.6_1,UGA.6_1,name,FALSE
+Uganda,Busia,0.408,34.016,UGA,busia,UGA.7_1,,UGA.7_1,UGA.7_1,name,FALSE
+Uganda,Butaleja,0.866,33.885,UGA,butaleja,UGA.56_1,,,UGA.56_1,centroid,FALSE
+Uganda,Butambala,0.162,32.136,UGA,butambala,UGA.42_1,,,UGA.42_1,centroid,FALSE
+Uganda,Butebo,1.172,34.06,UGA,butebo,UGA.50_1,,,UGA.50_1,centroid,FALSE
+Uganda,Buvuma,0.195,33.292,UGA,buvuma,UGA.44_1,,,UGA.44_1,centroid,FALSE
+Uganda,Buyende,1.233,33.176,UGA,buyende,UGA.17_1,,,UGA.17_1,centroid,FALSE
+Uganda,Dokolo,1.907,33.076,UGA,dokolo,UGA.33_1,,,UGA.33_1,centroid,FALSE
+Uganda,Gomba,0.203,31.737,UGA,gomba,UGA.42_1,,,UGA.42_1,centroid,FALSE
+Uganda,Gulu,3.019,32.388,UGA,gulu,UGA.8_1,,UGA.8_1,UGA.8_1,name,FALSE
+Uganda,Hoima,1.564,31.149,UGA,hoima,UGA.9_1,,UGA.9_1,UGA.9_1,name,FALSE
+Uganda,Ibanda,-0.062,30.492,UGA,ibanda,UGA.39_1,,,UGA.39_1,centroid,FALSE
+Uganda,Iganga,0.722,33.502,UGA,iganga,UGA.10_1,,UGA.10_1,UGA.10_1,name,FALSE
+Uganda,Isingiro,-0.838,30.936,UGA,isingiro,UGA.39_1,,,UGA.39_1,centroid,FALSE
+Uganda,Jinja,0.555,33.217,UGA,jinja,UGA.11_1,,UGA.11_1,UGA.11_1,name,FALSE
+Uganda,Kaabong,3.651,34.206,UGA,kaabong,UGA.28_1,,,UGA.28_1,centroid,FALSE
+Uganda,Kabale,-1.335,30.037,UGA,kabale,UGA.12_1,,UGA.12_1,UGA.12_1,name,FALSE
+Uganda,Kabarole,0.621,30.268,UGA,kabarole,UGA.13_1,,UGA.13_1,UGA.13_1,name,FALSE
+Uganda,Kagadi,1.02,30.832,UGA,kagadi,UGA.24_1,,,UGA.24_1,centroid,FALSE
+Uganda,Kakumiro,0.961,31.291,UGA,kakumiro,UGA.24_1,,,UGA.24_1,centroid,FALSE
+Uganda,Kalaki,1.83,33.356,UGA,kalaki,UGA.14_1,,,UGA.14_1,centroid,FALSE
+Uganda,Kalangala,-0.327,32.59,UGA,kalangala,UGA.15_1,,UGA.15_1,UGA.15_1,name,FALSE
+Uganda,Kaliro,1.08,33.482,UGA,kaliro,UGA.17_1,,,UGA.17_1,centroid,FALSE
+Uganda,Kalungu,-0.1,31.815,UGA,kalungu,UGA.35_1,,,UGA.35_1,centroid,FALSE
+Uganda,Kampala,0.315,32.591,UGA,kampala,UGA.16_1,,UGA.16_1,UGA.16_1,name,FALSE
+Uganda,Kamuli,0.94,33.128,UGA,kamuli,UGA.17_1,,UGA.17_1,UGA.17_1,name,FALSE
+Uganda,Kamwenge,0.334,30.614,UGA,kamwenge,UGA.18_1,,UGA.18_1,UGA.18_1,name,FALSE
+Uganda,Kanungu,-0.76,29.727,UGA,kanungu,UGA.19_1,,UGA.19_1,UGA.19_1,name,FALSE
+Uganda,Kapchorwa,1.328,34.407,UGA,kapchorwa,UGA.20_1,,UGA.20_1,UGA.20_1,name,FALSE
+Uganda,Kapelebyong,2.195,33.777,UGA,kapelebyong,UGA.22_1,,,UGA.22_1,centroid,FALSE
+Uganda,Karenga,3.704,33.771,UGA,karenga,UGA.28_1,,,UGA.28_1,centroid,FALSE
+Uganda,Kasese,0.137,30.009,UGA,kasese,UGA.21_1,,UGA.21_1,UGA.21_1,name,FALSE
+Uganda,Kassanda,0.531,31.763,UGA,kassanda,UGA.43_1,,,UGA.43_1,centroid,FALSE
+Uganda,Katakwi,1.971,34.058,UGA,katakwi,UGA.22_1,,UGA.22_1,UGA.22_1,name,FALSE
+Uganda,Kayunga,0.99,32.862,UGA,kayunga,UGA.23_1,,UGA.23_1,UGA.23_1,name,FALSE
+Uganda,Kibaale,0.821,31.027,UGA,kibaale,UGA.24_1,,UGA.24_1,UGA.24_1,name,FALSE
+Uganda,Kiboga,0.855,31.929,UGA,kiboga,UGA.25_1,,UGA.25_1,UGA.25_1,name,FALSE
+Uganda,Kibuku,1.055,33.806,UGA,kibuku,UGA.50_1,,,UGA.50_1,centroid,FALSE
+Uganda,Kikuube,1.308,31.001,UGA,kikuube,UGA.9_1,,,UGA.9_1,centroid,FALSE
+Uganda,Kiryandongo,1.991,32.051,UGA,kiryandongo,UGA.36_1,,,UGA.36_1,centroid,FALSE
+Uganda,Kisoro,-1.199,29.67,UGA,kisoro,UGA.26_1,,UGA.26_1,UGA.26_1,name,FALSE
+Uganda,Kitagwenda,0.014,30.324,UGA,kitagwenda,UGA.18_1,,,UGA.18_1,centroid,FALSE
+Uganda,Kitgum,3.417,33.318,UGA,kitgum,UGA.27_1,,UGA.27_1,UGA.27_1,name,FALSE
+Uganda,Koboko,3.533,30.985,UGA,koboko,UGA.3_1,,,UGA.3_1,centroid,FALSE
+Uganda,Kole,2.299,32.739,UGA,kole,UGA.2_1,,,UGA.2_1,centroid,FALSE
+Uganda,Kotido,2.989,34.035,UGA,kotido,UGA.28_1,,UGA.28_1,UGA.28_1,name,FALSE
+Uganda,Kumi,1.454,33.923,UGA,kumi,UGA.29_1,,UGA.29_1,UGA.29_1,name,FALSE
+Uganda,Kwania,1.901,32.774,UGA,kwania,UGA.2_1,,,UGA.2_1,centroid,FALSE
+Uganda,Kween,1.351,34.561,UGA,kween,UGA.20_1,,,UGA.20_1,centroid,FALSE
+Uganda,Kyankwanzi,1.091,31.682,UGA,kyankwanzi,UGA.25_1,,,UGA.25_1,centroid,FALSE
+Uganda,Kyegegwa,0.478,31.001,UGA,kyegegwa,UGA.30_1,,,UGA.30_1,centroid,FALSE
+Uganda,Kyenjojo,0.643,30.659,UGA,kyenjojo,UGA.30_1,,UGA.30_1,UGA.30_1,name,FALSE
+Uganda,Kyotera,-0.715,31.621,UGA,kyotera,UGA.51_1,,,UGA.51_1,centroid,FALSE
+Uganda,Lamwo,3.521,32.623,UGA,lamwo,UGA.27_1,,,UGA.27_1,centroid,FALSE
+Uganda,Lira,2.332,32.95,UGA,lira,UGA.33_1,,UGA.33_1,UGA.33_1,name,FALSE
+Uganda,Luuka,0.818,33.328,UGA,luuka,UGA.10_1,,,UGA.10_1,centroid,FALSE
+Uganda,Luwero,0.846,32.603,UGA,luwero,UGA.34_1,,UGA.34_1,UGA.34_1,name,FALSE
+Uganda,Lwengo,-0.447,31.4,UGA,lwengo,UGA.35_1,,,UGA.35_1,centroid,FALSE
+Uganda,Lyantonde,-0.262,31.184,UGA,lyantonde,UGA.51_1,,,UGA.51_1,centroid,FALSE
+Uganda,Madi Okollo,2.867,31.238,UGA,madiokollo,UGA.3_1,,,UGA.3_1,centroid,FALSE
+Uganda,Manafwa,0.883,34.27,UGA,manafwa,UGA.38_1,,,UGA.38_1,centroid,FALSE
+Uganda,Maracha,3.244,30.927,UGA,maracha,UGA.3_1,,,UGA.3_1,centroid,FALSE
+Uganda,Masaka,-0.449,31.777,UGA,masaka,UGA.35_1,,UGA.35_1,UGA.35_1,name,FALSE
+Uganda,Masindi,1.812,31.737,UGA,masindi,UGA.36_1,,UGA.36_1,UGA.36_1,name,FALSE
+Uganda,Mayuge,0.388,33.535,UGA,mayuge,UGA.37_1,,UGA.37_1,UGA.37_1,name,FALSE
+Uganda,Mbale,1.002,34.197,UGA,mbale,UGA.38_1,,UGA.38_1,UGA.38_1,name,FALSE
+Uganda,Mbarara,-0.487,30.628,UGA,mbarara,UGA.39_1,,UGA.39_1,UGA.39_1,name,FALSE
+Uganda,Mitooma,-0.609,30.008,UGA,mitooma,UGA.6_1,,,UGA.6_1,centroid,FALSE
+Uganda,Mityana,0.453,32.078,UGA,mityana,UGA.43_1,,,UGA.43_1,centroid,FALSE
+Uganda,Moroto,2.609,34.643,UGA,moroto,UGA.40_1,,UGA.40_1,UGA.40_1,name,FALSE
+Uganda,Moyo,3.664,31.746,UGA,moyo,UGA.41_1,,UGA.41_1,UGA.41_1,name,FALSE
+Uganda,Mpigi,0.139,32.263,UGA,mpigi,UGA.42_1,,UGA.42_1,UGA.42_1,name,FALSE
+Uganda,Mubende,0.514,31.411,UGA,mubende,UGA.43_1,,UGA.43_1,UGA.43_1,name,FALSE
+Uganda,Mukono,0.468,32.813,UGA,mukono,UGA.44_1,,UGA.44_1,UGA.44_1,name,FALSE
+Uganda,Nabilatuk,2.038,34.586,UGA,nabilatuk,UGA.45_1,,,UGA.45_1,centroid,FALSE
+Uganda,Nakapiripirit,1.847,34.639,UGA,nakapiripirit,UGA.45_1,,UGA.45_1,UGA.45_1,name,FALSE
+Uganda,Nakaseke,1,32.177,UGA,nakaseke,UGA.34_1,,,UGA.34_1,centroid,FALSE
+Uganda,Nakasongola,1.316,32.491,UGA,nakasongola,UGA.46_1,,UGA.46_1,UGA.46_1,name,FALSE
+Uganda,Namayingo,0.315,33.826,UGA,namayingo,UGA.4_1,,,UGA.4_1,centroid,FALSE
+Uganda,Namisindwa,0.863,34.383,UGA,namisindwa,UGA.38_1,,,UGA.38_1,centroid,FALSE
+Uganda,Namutumba,0.887,33.666,UGA,namutumba,UGA.10_1,,,UGA.10_1,centroid,FALSE
+Uganda,Napak,2.395,34.26,UGA,napak,UGA.40_1,,,UGA.40_1,centroid,FALSE
+Uganda,Nebbi,2.433,31.163,UGA,nebbi,UGA.47_1,,UGA.47_1,UGA.47_1,name,FALSE
+Uganda,Ngora,1.496,33.774,UGA,ngora,UGA.29_1,,,UGA.29_1,centroid,FALSE
+Uganda,Ntoroko,0.99,30.387,UGA,ntoroko,UGA.5_1,,,UGA.5_1,centroid,FALSE
+Uganda,Ntungamo,-0.956,30.3,UGA,ntungamo,UGA.48_1,,UGA.48_1,UGA.48_1,name,FALSE
+Uganda,Nwoya,2.526,31.872,UGA,nwoya,UGA.8_1,,,UGA.8_1,centroid,FALSE
+Uganda,Obongi,3.364,31.537,UGA,obongi,UGA.41_1,,,UGA.41_1,centroid,FALSE
+Uganda,Omoro,2.643,32.497,UGA,omoro,UGA.8_1,,,UGA.8_1,centroid,FALSE
+Uganda,Oyam,2.346,32.424,UGA,oyam,UGA.2_1,,,UGA.2_1,centroid,FALSE
+Uganda,Pakwach,2.465,31.396,UGA,pakwach,UGA.47_1,,,UGA.47_1,centroid,FALSE
+Uganda,Pallisa,1.217,33.691,UGA,pallisa,UGA.50_1,,UGA.50_1,UGA.50_1,name,FALSE
+Uganda,Rakai,-0.726,31.339,UGA,rakai,UGA.51_1,,UGA.51_1,UGA.51_1,name,FALSE
+Uganda,Rubanda,-1.174,29.9,UGA,rubanda,UGA.12_1,,,UGA.12_1,centroid,FALSE
+Uganda,Rubirizi,-0.261,30.051,UGA,rubirizi,UGA.6_1,,,UGA.6_1,centroid,FALSE
+Uganda,Rukiga,0.48,30.202,UGA,rukiga,UGA.13_1,,,UGA.13_1,centroid,FALSE
+Uganda,Rukungiri,-0.718,29.896,UGA,rukungiri,UGA.52_1,,UGA.52_1,UGA.52_1,name,FALSE
+Uganda,Rwampara,-0.735,30.461,UGA,rwampara,UGA.39_1,,,UGA.39_1,centroid,FALSE
+Uganda,Serere,1.492,33.359,UGA,serere,UGA.55_1,,,UGA.55_1,centroid,FALSE
+Uganda,Sheema,-0.595,30.373,UGA,sheema,UGA.6_1,,,UGA.6_1,centroid,FALSE
+Uganda,Sironko,1.188,34.292,UGA,sironko,UGA.54_1,,UGA.54_1,UGA.54_1,name,FALSE
+Uganda,Soroti,1.788,33.607,UGA,soroti,UGA.55_1,,UGA.55_1,UGA.55_1,name,FALSE
+Uganda,Ssembabule,-0.055,31.374,UGA,ssembabule,UGA.53_1,,,UGA.53_1,centroid,FALSE
+Uganda,Tororo,0.739,34.103,UGA,tororo,UGA.56_1,,UGA.56_1,UGA.56_1,name,FALSE
+Uganda,Wakiso,0.288,32.478,UGA,wakiso,UGA.57_1,,UGA.57_1,UGA.57_1,name,FALSE
+Uganda,Yumbe,3.488,31.285,UGA,yumbe,UGA.58_1,,UGA.58_1,UGA.58_1,name,FALSE
+Uganda,Zombo,2.522,30.875,UGA,zombo,UGA.47_1,,,UGA.47_1,centroid,FALSE
+Zambia,Central,-14.279,28.583,ZMB,central,ZMB.1_1,,ZMB.1_1,ZMB.1_1,name,FALSE
+Zambia,Copperbelt,-13.08,27.953,ZMB,copperbelt,ZMB.2_1,,ZMB.2_1,ZMB.2_1,name,FALSE
+Zambia,Eastern,-13.29,32.302,ZMB,eastern,ZMB.3_1,,ZMB.3_1,ZMB.3_1,name,FALSE
+Zambia,Luapula,-10.422,29.043,ZMB,luapula,ZMB.4_1,,ZMB.4_1,ZMB.4_1,name,FALSE
+Zambia,Lusaka,-15.533,29.006,ZMB,lusaka,ZMB.5_1,,ZMB.5_1,ZMB.5_1,name,FALSE
+Zambia,Muchinga,-11.246,32.051,ZMB,muchinga,ZMB.6_1,,ZMB.6_1,ZMB.6_1,name,FALSE
+Zambia,North-Western,-12.809,25.407,ZMB,northwestern,ZMB.7_1,,ZMB.7_1,ZMB.7_1,name,FALSE
+Zambia,Northern,-9.892,31.053,ZMB,northern,ZMB.8_1,,ZMB.8_1,ZMB.8_1,name,FALSE
+Zambia,Southern,-16.794,26.698,ZMB,southern,ZMB.9_1,,ZMB.9_1,ZMB.9_1,name,FALSE
+Zambia,Western,-15.683,23.625,ZMB,western,ZMB.10_1,,,ZMB.10_1,centroid,FALSE
+Zimbabwe,Bulawayo,-20.106,28.535,ZWE,bulawayo,ZWE.1_1,,ZWE.1_1,ZWE.1_1,name,FALSE
+Zimbabwe,Harare,-17.855,31.052,ZWE,harare,ZWE.2_1,,ZWE.2_1,ZWE.2_1,name,FALSE
+Zimbabwe,Manicaland,-19.286,32.07,ZWE,manicaland,ZWE.3_1,,ZWE.3_1,ZWE.3_1,name,FALSE
+Zimbabwe,Mashonaland Central,-16.681,31.61,ZWE,mashonalandcentral,ZWE.4_1,,ZWE.4_1,ZWE.4_1,name,FALSE
+Zimbabwe,Mashonaland East,-17.978,31.602,ZWE,mashonalandeast,ZWE.5_1,,ZWE.5_1,ZWE.5_1,name,FALSE
+Zimbabwe,Mashonaland West,-17.26,29.868,ZWE,mashonalandwest,ZWE.6_1,,ZWE.6_1,ZWE.6_1,name,FALSE
+Zimbabwe,Masvingo,-20.783,31.343,ZWE,masvingo,ZWE.7_1,,ZWE.7_1,ZWE.7_1,name,FALSE
+Zimbabwe,Matabeleland North,-18.621,27.452,ZWE,matabelelandnorth,ZWE.8_1,,ZWE.8_1,ZWE.8_1,name,FALSE
+Zimbabwe,Matabeleland South,-20.918,28.645,ZWE,matabelelandsouth,ZWE.9_1,,ZWE.9_1,ZWE.9_1,name,FALSE
+Zimbabwe,Midlands,-19.082,29.862,ZWE,midlands,ZWE.10_1,,ZWE.10_1,ZWE.10_1,name,FALSE
+eSwatini,Hhohho,-26.103,31.364,SWZ,hhohho,SWZ.1_1,,SWZ.1_1,SWZ.1_1,name,FALSE
+eSwatini,Lubombo,-26.555,31.862,SWZ,lubombo,SWZ.2_1,,SWZ.2_1,SWZ.2_1,name,FALSE
+eSwatini,Manzini,-26.526,31.189,SWZ,manzini,SWZ.3_1,,SWZ.3_1,SWZ.3_1,name,FALSE
+eSwatini,Shiselweni,-27.024,31.314,SWZ,shiselweni,SWZ.4_1,,SWZ.4_1,SWZ.4_1,name,FALSE

@@ -1,0 +1,58 @@
+city,iso3,gid_0,gid_1,name_1,method
+Luanda,AGO,AGO,AGO.11_1,Luanda,within
+Bujumbura,BDI,BDI,BDI.2_1,Bujumbura Mairie,within
+Cotonou,BEN,BEN,BEN.8_1,Littoral,within
+Ouagadougou,BFA,BFA,BFA.7_1,Centre,within
+Gaborone,BWA,BWA,BWA.4_1,Gaborone,within
+Bangui,CAF,CAF,CAF.2_1,Bangui,within
+Abidjan,CIV,CIV,CIV.1_1,Abidjan,within
+Yaounde,CMR,CMR,CMR.2_1,Centre,within
+Kinshasa,COD,COD,COD.10_1,Kinshasa,within
+Brazzaville,COG,COG,COG.2_1,Brazzaville,within
+Moroni,COM,COM,COM.2_1,Njazídja,within
+Praia,CPV,CPV,CPV.7_1,Praia,within
+Djibouti,DJI,DJI,DJI.3_1,Djibouti,within
+Algiers,DZA,DZA,DZA.4_1,Alger,within
+Cairo,EGY,EGY,EGY.11_1,Al Qahirah,within
+Asmara,ERI,ERI,ERI.1_1,Anseba,within
+Addis Ababa,ETH,ETH,ETH.1_1,Addis Abeba,within
+Libreville,GAB,GAB,GAB.1_1,Estuaire,within
+Accra,GHA,GHA,GHA.5_1,Greater Accra,within
+Conakry,GIN,GIN,GIN.2_1,Conakry,within
+Banjul,GMB,GMB,GMB.1_1,Banjul,within
+Bissau,GNB,GNB,GNB.3_1,Bissau,nearest
+Malabo,GNQ,GNQ,GNQ.2_1,Bioko Norte,within
+Nairobi,KEN,KEN,KEN.30_1,Nairobi,within
+Monrovia,LBR,LBR,LBR.11_1,Montserrado,within
+Tripoli,LBY,LBY,LBY.20_1,Tripoli,within
+Maseru,LSO,LSO,LSO.5_1,Maseru,within
+Rabat,MAR,MAR,MAR.11_1,Rabat - Salé - Zemmour - Zaer,within
+Antananarivo,MDG,MDG,MDG.1_1,Antananarivo,within
+Bamako,MLI,MLI,MLI.1_1,Bamako,within
+Maputo,MOZ,MOZ,MOZ.5_1,Maputo City,within
+Nouakchott,MRT,MRT,MRT.10_1,Nouakchott,within
+Port Louis,MUS,MUS,MUS.8_1,Port Louis,within
+Lilongwe,MWI,MWI,MWI.11_1,Lilongwe,within
+Mamoudzou,MYT,MYT,MYT.12_1,Mamoudzou,within
+Windhoek,NAM,NAM,NAM.5_1,Khomas,within
+Niamey,NER,NER,NER.5_1,Niamey,within
+Abuja,NGA,NGA,NGA.15_1,Federal Capital Territory,within
+Saint-Denis,REU,REU,REU.2_1,Saint-Denis,within
+Kigali,RWA,RWA,RWA.5_1,Umujyi wa Kigali,within
+Khartoum,SDN,SDN,SDN.7_1,Khartoum,within
+Dakar,SEN,SEN,SEN.1_1,Dakar,within
+Jamestown,SHN,SHN,SHN.2_1,Saint Helena,within
+Freetown,SLE,SLE,SLE.4_1,Western,within
+Mogadishu,SOM,SOM,SOM.3_1,Banaadir,within
+Juba,SSD,SSD,SSD.1_1,Central Equatoria,within
+Sao Tome,STP,STP,STP.2_1,São Tomé,within
+Lobamba,SWZ,SWZ,SWZ.1_1,Hhohho,within
+Victoria,SYC,SYC,SYC.9_1,Bel Air,within
+N'Djamena,TCD,TCD,TCD.22_1,Ville de N'Djamena,within
+Lome,TGO,TGO,TGO.3_1,Maritime,within
+Tunis,TUN,TUN,TUN.23_1,Tunis,within
+Dodoma,TZA,TZA,TZA.3_1,Dodoma,within
+Kampala,UGA,UGA,UGA.16_1,Kampala,within
+Pretoria,ZAF,ZAF,ZAF.3_1,Gauteng,within
+Lusaka,ZMB,ZMB,ZMB.5_1,Lusaka,within
+Harare,ZWE,ZWE,ZWE.2_1,Harare,within

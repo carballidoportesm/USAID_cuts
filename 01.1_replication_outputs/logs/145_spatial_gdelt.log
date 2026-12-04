@@ -1,0 +1,7 @@
+Spherical geometry (s2) switched off
+Warning messages:
+1: package 'sf' was built under R version 4.6.2 
+2: package 'terra' was built under R version 4.6.2 
+3: package 'exactextractr' was built under R version 4.6.2 
+4: package 'data.table' was built under R version 4.6.2 
+22:28:26 | GDELT extract not found ( C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/GDELT_data/gdelt_africa_2024m3_2025m11.csv ); skipping. See 01_replication_code/README_gdelt.md 

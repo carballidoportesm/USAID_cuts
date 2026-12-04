@@ -64,7 +64,9 @@ RAW SOURCES (to rebuild the merged dataset)
      (fights/battles), for the same window. The authors drop an anomalous Sinai, Egypt spike.
    Data page:  https://www.gdeltproject.org/data.html
    Raw files:  http://data.gdeltproject.org/gdeltv2/masterfilelist.txt   (15-minute event files)
-   Easier:     Google BigQuery table gdelt-bq.gdeltv2.events
+   Easier:     Google BigQuery table gdelt-bq.gdeltv2.events. The ready-made query is
+               01_replication_code/145_gdelt_extract.sql; step-by-step instructions in
+               01_replication_code/README_gdelt.md (save to GDELT_data/gdelt_africa_2024m3_2025m11.csv).
 
 4. WorldPop   [DENOMINATOR: population for aid per 1,000 inhabitants]
    What it is used for: gridded 2020 population, summed to ADM1 (and ADM2).

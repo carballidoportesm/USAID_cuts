@@ -1,0 +1,9 @@
+Spherical geometry (s2) switched off
+Warning messages:
+1: package 'sf' was built under R version 4.6.2 
+2: package 'terra' was built under R version 4.6.2 
+3: package 'exactextractr' was built under R version 4.6.2 
+4: package 'data.table' was built under R version 4.6.2 
+22:26:17 | Reading GODAD ADM1 region IDs 
+22:26:18 | Reading GADM 3.6 level-1 polygons 
+22:26:43 | Saved 870 regions in 58 countries 

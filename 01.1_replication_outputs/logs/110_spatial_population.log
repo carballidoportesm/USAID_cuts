@@ -1,0 +1,10 @@
+Spherical geometry (s2) switched off
+Warning messages:
+1: package 'sf' was built under R version 4.6.2 
+2: package 'terra' was built under R version 4.6.2 
+3: package 'exactextractr' was built under R version 4.6.2 
+4: package 'data.table' was built under R version 4.6.2 
+22:26:50 | Zonal sums for WorldPop product r2025a 
+|---------|---------|---------|---------|=========================================                                          22:27:05 | Zonal sums for WorldPop product classic 
+|---------|---------|---------|---------|=========================================                                          22:27:22 | Regions with zero population: MUS.1_1, MUS.11_1, SHN.1_1, SHN.3_1 
+22:27:22 | Africa total (millions): R2025A 1360.9 | classic 1358.8 

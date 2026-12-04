@@ -1,0 +1,2579 @@
+------------------------------------------------------------------------------------------------------------------------
+      name:  master
+       log:  C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/logs/replication_run.log
+  log type:  text
+ opened on:   3 Dec 2026, 22:26:03
+
+. display as result "Replication run started $S_DATE $S_TIME"
+Replication run started  3 Dec 2026 22:26:03
+
+. 
+. *--------------------------- 1XX  build: R spatial ----------------------------
+. * Set to 0 to reuse the spatial outputs from a previous run (they take ~5 min).
+. local run_spatial 1
+
+. if `run_spatial' {
+.     foreach s in 100_spatial_regions 110_spatial_population 120_spatial_capitals ///
+>                  130_spatial_acled_crosswalk 140_spatial_climate 145_spatial_gdelt {
+  2.         display as text "Running `s'.R ..."
+  3.         shell $rscript "$code/`s'.R" > "$logs/`s'.log" 2>&1
+  4.         * R stops on any failed check; its log must end with a timestamped success line
+.         tempname fh
+  5.         file open `fh' using "$logs/`s'.log", read text
+  6.         local ok 0
+  7.         file read `fh' line
+  8.         while r(eof) == 0 {
+  9.             if strpos(`"`macval(line)'"', "Error") local ok -1
+ 10.             if `ok' >= 0 & regexm(`"`macval(line)'"', "^[0-9][0-9]:[0-9][0-9]:[0-9][0-9] \|") local ok 1
+ 11.             file read `fh' line
+ 12.         }
+ 13.         file close `fh'
+ 14.         if `ok' != 1 {
+ 15.             display as error "`s'.R failed; see $logs/`s'.log"
+ 16.             exit 9
+ 17.         }
+ 18.     }
+Running 100_spatial_regions.R ...
+Running 110_spatial_population.R ...
+Running 120_spatial_capitals.R ...
+Running 130_spatial_acled_crosswalk.R ...
+Running 140_spatial_climate.R ...
+Running 145_spatial_gdelt.R ...
+. }
+
+. 
+. *--------------------------- 1XX  build: Stata --------------------------------
+. do "$code/150_import_spatial.do"        // R hand-offs -> .dta
+
+. *==============================================================================
+. * 150_import_spatial.do
+. * Brings the CSV hand-offs of the R spatial scripts (100-140) into Stata format,
+. * checking keys and counts, so every later script reads .dta files only.
+. *
+. *   In : $spatial/regions_adm1.csv, population_adm1.csv, capital_regions_adm1.csv
+. *        $crosswalks/acled_admin1_to_gid1.csv
+. *   Out: $build/_regions.dta, _population.dta, _capitals.dta, _acled_xwalk.dta
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$spatial/regions_adm1.csv", varnames(1) clear encoding(UTF-8)
+(5 vars, 870 obs)
+
+. keep gid_0 gid_1 name_0 name_1
+
+. isid gid_1
+
+. assert _N == $n_regions
+
+. save "$build/_regions.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/_regions.dta saved
+
+. 
+. import delimited using "$spatial/population_adm1.csv", varnames(1) clear encoding(UTF-8) asdouble
+(3 vars, 870 obs)
+
+. isid gid_1
+
+. assert _N == $n_regions
+
+. save "$build/_population.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/_population.dta saved
+
+. 
+. import delimited using "$spatial/capital_regions_adm1.csv", varnames(1) clear encoding(UTF-8)
+(6 vars, 57 obs)
+
+. keep gid_1
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(0 observations are duplicates)
+
+. generate byte capital = 1
+
+. save "$build/_capitals.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/_capitals.dta saved
+
+. 
+. import delimited using "$crosswalks/acled_admin1_to_gid1.csv", varnames(1) clear encoding(UTF-8) ///
+>     stringcols(_all)
+(5 vars, 847 obs)
+
+. keep country admin1 gid_1
+
+. isid country admin1
+
+. save "$build/_acled_xwalk.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/_acled_xwalk.dta saved
+
+. 
+end of do-file
+
+. do "$code/160_build_aid_exposure.do"    // treatment and alternative exposures
+
+. *==============================================================================
+. * 160_build_aid_exposure.do
+. * Region-level aid exposure (one row per region): average yearly disbursements
+. * over 2017-2020 (constant 2014 USD) from GODAD's ADM1 file, per 1,000 people
+. * (2020 WorldPop), IHS-transformed; plus every alternative measure used in the
+. * robustness tables.
+. *
+. *   In : $raw_godad/GODAD_adm1.csv
+. *        $spatial/regions_adm1.csv, $spatial/population_adm1.csv
+. *   Out: $build/aid_exposure_adm1.dta   (870 rows, key gid_1)
+. *   Serves: treatment of every table; Tables S10-S11 (donors), S16-S20, Fig. S6
+. *   Decisions: D07, D08, D10, D11, D12, D14, D15
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. *--------------------------- GODAD ADM1, 2015-2020 ----------------------------
+. import delimited using "$raw_godad/GODAD_adm1.csv", varnames(1) clear encoding(UTF-8) asdouble
+(766 vars, 126,350 obs)
+
+. keep gid_0 gid_1 year usa_disb usa_disb_eco_split usa_disb_soc_split usa_disb_prod_split ///
+>      usa_disb_other_split wb_disb chn_comm fra_disb ger_disb gbr_disb
+
+. keep if inrange(year, 2015, $exp_y1)
+(104,690 observations deleted)
+
+. merge m:1 gid_1 using "$build/_regions.dta", keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             5,220  
+    -----------------------------------------
+
+. foreach v of varlist usa_* wb_disb chn_comm fra_disb ger_disb gbr_disb {
+  2.     quietly replace `v' = 0 if missing(`v')           // D11: years without aid count as 0
+  3. }
+
+. assert _N == $n_regions * 6
+
+. generate double eu3_disb = fra_disb + ger_disb + gbr_disb   // D14: France + Germany + UK
+
+. 
+. * Average yearly amounts over the main window and over the Fig. S6 windows
+. foreach y0 in 2015 2016 2017 2018 2019 2020 {
+  2.     bysort gid_1: egen double us_lvl_y`y0' = mean(cond(year >= `y0', usa_disb, .))
+  3. }
+
+. keep if inrange(year, $exp_y0, $exp_y1)
+(1,740 observations deleted)
+
+. collapse (mean) usa_disb usa_disb_eco_split usa_disb_soc_split usa_disb_prod_split ///
+>     usa_disb_other_split wb_disb chn_comm eu3_disb (firstnm) us_lvl_y*, by(gid_0 gid_1)
+
+. rename (usa_disb usa_disb_eco_split usa_disb_soc_split usa_disb_prod_split usa_disb_other_split ///
+>         wb_disb chn_comm eu3_disb) ///
+>        (us_lvl us_lvl_eco us_lvl_soc us_lvl_prod us_lvl_oth wb_lvl cn_lvl eu_lvl)
+
+. generate double nonus_lvl = wb_lvl + cn_lvl + eu_lvl
+
+. 
+. * D12 check: the four GODAD sector splits add up to the total
+. generate double _gap = abs(us_lvl_eco + us_lvl_soc + us_lvl_prod + us_lvl_oth - us_lvl)
+
+. quietly summarize _gap
+
+. assert r(max) < 100            // float rounding only (totals are in the 1e8 range)
+
+. drop _gap
+
+. assert reldif(us_lvl, us_lvl_y2017) < 1e-9
+
+. 
+. *--------------------------- Population and scaling ---------------------------
+. merge 1:1 gid_1 using "$build/_population.dta", assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               870  
+    -----------------------------------------
+
+. generate double pop = pop_$pop_product
+
+. 
+. * Aid per 1,000 people. Four uninhabited island regions have zero population in the
+. * constrained WorldPop product; they receive no US aid, so their per-capita aid is 0.
+. capture program drop percap
+
+. program define percap
+  1.     args newvar lvl popvar scale
+  2.     generate double `newvar' = cond(`lvl' == 0, 0, `lvl' / `popvar' * `scale')
+  3. end
+
+. quietly count if pop <= 0 & us_lvl != 0
+
+. assert r(N) == 0
+
+. 
+. percap us_pc        us_lvl     pop 1000
+
+. percap us_pc_classic us_lvl    pop_classic 1000
+
+. percap us_pc_r2025a  us_lvl    pop_r2025a 1000
+
+. percap us_pp        us_lvl     pop 1
+
+. foreach s in eco soc prod oth {
+  2.     percap us_pc_`s' us_lvl_`s' pop 1000
+  3. }
+
+. foreach d in wb cn eu nonus {
+  2.     percap `d'_pc `d'_lvl pop 1000
+  3. }
+(2 missing values generated)
+(2 missing values generated)
+
+. foreach y0 in 2015 2016 2017 2018 2019 2020 {
+  2.     percap us_pc_y`y0' us_lvl_y`y0' pop 1000
+  3. }
+
+. 
+. *--------------------------- Transformations ----------------------------------
+. generate double ihs_us     = asinh(us_pc)                  // main treatment
+
+. generate double ihs_us_lvl = asinh(us_lvl)                 // Table S18
+
+. generate double ihs_us_pp  = asinh(us_pp)                  // Table S20
+
+. generate double log_us     = ln(1 + us_pc)                 // Table S17
+
+. _pctile us_pc, p(99)
+
+. generate double us_pc_w = min(us_pc, r(r1))                // Table S16: winsorized at p99
+
+. generate double ihs_us_w = asinh(us_pc_w)
+
+. foreach s in eco soc prod oth {
+  2.     generate double ihs_us_`s' = asinh(us_pc_`s')          // Table S21
+  3. }
+
+. foreach d in wb cn eu nonus {
+  2.     generate double ihs_`d' = asinh(`d'_pc)                // Tables S10-S11
+  3. }
+(2 missing values generated)
+(2 missing values generated)
+
+. foreach y0 in 2015 2016 2017 2018 2019 2020 {
+  2.     generate double ihs_us_y`y0' = asinh(us_pc_y`y0')      // Fig. S6
+  3. }
+
+. 
+. * Binary treatments (D15: percentiles across the 870 regions, strict inequality)
+. _pctile us_pc, p(75)
+
+. scalar p75_pc = r(r1)
+
+. _pctile us_lvl, p(75)
+
+. scalar p75_lvl = r(r1)
+
+. generate byte treat_p75     = us_pc  > scalar(p75_pc)      // event studies, Table S19 A
+
+. generate byte treat_lvl_p75 = us_lvl > scalar(p75_lvl)     // Table S19 B
+
+. generate byte treat_any     = us_lvl > 0                   // Fig. S3, Table S19 C
+
+. summarize cn_pc, meanonly
+
+. generate byte china_high    = cn_pc > r(mean)              // Table S25 (above sample mean)
+
+. display as result "p75 of US aid per 1,000: " %9.2f scalar(p75_pc) ///
+>     "   p75 of US aid level: " %12.0f scalar(p75_lvl)
+p75 of US aid per 1,000:    254.20   p75 of US aid level:       316451
+
+. 
+. isid gid_1
+
+. assert _N == $n_regions
+
+. compress
+  (0 bytes saved)
+
+. save "$build/aid_exposure_adm1.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/aid_exposure_adm1.dta saved
+
+. 
+end of do-file
+
+. do "$code/165_build_aid_types.do"       // aid types (Table S23 mapping)
+
+. *==============================================================================
+. * 165_build_aid_types.do
+. * US aid by type (Governance, Humanitarian, Economic development, Other), built
+. * from GODAD's project-location file by grouping OECD sector codes as in
+. * Table S23. Writes the Table S23 tabulation and region-level exposures.
+. *
+. *   In : $raw_godad/GODAD_projectlevel.csv
+. *        $build/_regions.dta, $build/_population.dta
+. *   Out: $build/aid_types_s23.dta    (category x subcategory: locations, USD)
+. *        $build/aid_types_adm1.dta   (870 rows: ihs_us_gov ihs_us_hum ihs_us_ecodev ihs_us_othtype)
+. *        $checks/165_types_vs_adm1_total.csv
+. *   Serves: Tables S2, S22, S23.   Decisions: D13 (mapping matches Table S23 exactly)
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$raw_godad/GODAD_projectlevel.csv", varnames(1) clear encoding(UTF-8) ///
+>     bindquote(strict) maxquotedrows(unlimited) stringcols(_all)
+(63 vars, 903,253 obs)
+
+. keep if donor == "United States"
+(848,978 observations deleted)
+
+. keep donor gid_1 paymentyear sector_codes disb_loc_evensplit
+
+. generate double _d = real(disb_loc_evensplit)
+(2,009 missing values generated)
+
+. drop disb_loc_evensplit
+
+. rename _d disb_loc_evensplit
+
+. destring paymentyear, replace force
+paymentyear: all characters numeric; replaced as int
+
+. keep if inrange(paymentyear, $exp_y0, $exp_y1)
+(35,772 observations deleted)
+
+. merge m:1 gid_1 using "$build/_regions.dta", keep(match) nogenerate keepusing(gid_0)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             8,996  
+    -----------------------------------------
+
+. replace disb_loc_evensplit = 0 if missing(disb_loc_evensplit)
+(0 real changes made)
+
+. 
+. * OECD sector code (3 digits) -> Table S23 subcategory and category
+. generate sector3 = real(substr(sector_codes, 1, 3))
+
+. generate str32 subcat = ""
+(8,996 missing values generated)
+
+. replace subcat = "I.1 Education"              if inrange(sector3, 110, 114)
+(587 real changes made)
+
+. replace subcat = "I.2 Health"                 if inrange(sector3, 120, 123)
+(909 real changes made)
+
+. replace subcat = "I.3 Pop./Repro. Health"     if sector3 == 130
+(1,523 real changes made)
+
+. replace subcat = "I.4 Water/Sanitation"       if sector3 == 140
+(369 real changes made)
+
+. replace subcat = "I.5 Govt and Civil Society" if inlist(sector3, 150, 151, 152)
+(831 real changes made)
+
+. replace subcat = "I.6 Other Social Infra."    if sector3 == 160
+(127 real changes made)
+
+. replace subcat = "II Economic Infrastructure" if inrange(sector3, 210, 250)
+(492 real changes made)
+
+. replace subcat = "III Production Sectors"     if inrange(sector3, 310, 332)
+(1,117 real changes made)
+
+. replace subcat = "IV Multi-Sector"            if inrange(sector3, 400, 430)
+(1,105 real changes made)
+
+. replace subcat = "VI Food Aid"                if sector3 == 520
+(269 real changes made)
+
+. replace subcat = "VIII Emergency Response"    if inrange(sector3, 700, 740)
+(1,661 real changes made)
+
+. replace subcat = "IX Unallocated"             if sector3 >= 900
+(6 real changes made)
+
+. replace subcat = "VI Other Commodity Aid"     if inlist(sector3, 510, 530)
+(0 real changes made)
+
+. replace subcat = "VII Debt"                   if sector3 == 600
+(0 real changes made)
+
+. replace subcat = "Missing sector"             if subcat == ""
+(0 real changes made)
+
+. 
+. generate str14 cat = "othtype"
+
+. replace cat = "gov"    if inlist(subcat, "I.5 Govt and Civil Society", "I.6 Other Social Infra.")
+(958 real changes made)
+
+. replace cat = "hum"    if inlist(subcat, "VI Food Aid", "VIII Emergency Response")
+(1,930 real changes made)
+
+. replace cat = "ecodev" if inlist(subcat, "II Economic Infrastructure", "III Production Sectors")
+(1,609 real changes made)
+
+. 
+. * Table S23 tabulation (project locations and USD, 2017-2020 totals)
+. preserve
+
+. generate n = 1
+
+. collapse (sum) n disb = disb_loc_evensplit, by(cat subcat)
+
+. save "$build/aid_types_s23.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/aid_types_s23.dta saved
+
+. restore
+
+. 
+. * Region exposures: average yearly disbursements by type, per 1,000 people
+. collapse (sum) disb = disb_loc_evensplit, by(gid_1 cat)
+
+. replace disb = disb / ($exp_y1 - $exp_y0 + 1)
+(929 real changes made)
+
+. reshape wide disb, i(gid_1) j(cat) string
+(j = ecodev gov hum othtype)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,016   ->   550         
+Number of variables                   3   ->   5           
+j variable (4 values)               cat   ->   (dropped)
+xij variables:
+                                   disb   ->   disbecodev disbgov ... disbothtype
+-----------------------------------------------------------------------------
+
+. merge 1:1 gid_1 using "$build/_regions.dta", nogenerate keepusing(gid_0)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           320
+        from master                         0  
+        from using                        320  
+
+    Matched                               550  
+    -----------------------------------------
+
+. merge 1:1 gid_1 using "$build/_population.dta", assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               870  
+    -----------------------------------------
+
+. foreach c in gov hum ecodev othtype {
+  2.     capture confirm variable disb`c'
+  3.     if _rc generate double disb`c' = 0
+  4.     replace disb`c' = 0 if missing(disb`c')
+  5.     generate double us_pc_`c' = cond(disb`c' == 0, 0, disb`c' / pop_$pop_product * 1000)
+  6.     generate double ihs_us_`c' = asinh(us_pc_`c')
+  7. }
+(656 real changes made)
+(698 real changes made)
+(617 real changes made)
+(493 real changes made)
+
+. 
+. * Consistency with GODAD's ADM1 totals (USA_disb) used for the main treatment
+. generate double types_total = disbgov + disbhum + disbecodev + disbothtype
+
+. merge 1:1 gid_1 using "$build/aid_exposure_adm1.dta", keepusing(us_lvl) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               870  
+    -----------------------------------------
+
+. generate double gap = types_total - us_lvl
+
+. quietly summarize gap
+
+. display as result "Types total vs ADM1 USA_disb: max abs gap = " %12.2f max(abs(r(min)), abs(r(max)))
+Types total vs ADM1 USA_disb: max abs gap =         2.67
+
+. preserve
+
+. keep gid_1 types_total us_lvl gap
+
+. export delimited using "$checks/165_types_vs_adm1_total.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/165_types_vs_adm1_total.csv saved
+
+. restore
+
+. 
+. keep gid_1 ihs_us_gov ihs_us_hum ihs_us_ecodev ihs_us_othtype us_pc_gov us_pc_hum us_pc_ecodev us_pc_othtype
+
+. isid gid_1
+
+. assert _N == $n_regions
+
+. save "$build/aid_types_adm1.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/aid_types_adm1.dta saved
+
+. 
+end of do-file
+
+. do "$code/170_build_conflict_panel.do"  // ACLED -> region-month outcomes
+
+. *==============================================================================
+. * 170_build_conflict_panel.do
+. * ACLED outcomes. Maps the weekly Admin1 rows of the aggregated ACLED file to
+. * GADM regions, keeps them as a weekly file, then builds the 870 x 21
+. * region-month outcome panel with make_conflict_panel (see _progs.do).
+. *
+. *   In : $raw_acled (weekly Admin1 aggregated file, Africa)
+. *        $build/_acled_xwalk.dta
+. *   Out: $build/acled_weekly_gid.dta     (gid_1 x week x event type)
+. *        $build/conflict_adm1_month.dta  (18,270 rows: counts, deaths, incidence, IHS)
+. *   Decisions: D01 ($week_rule), D02, D03 ($all_events), D04, D05
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$raw_acled", varnames(1) clear encoding(UTF-8) stringcols(1 2 3 4 5 6 10)
+(12 vars, 74,645 obs)
+
+. keep week country admin1 event_type events fatalities
+
+. generate wk = date(week, "YMD")
+
+. format wk %td
+
+. assert !missing(wk)
+
+. * keep every week that can touch the window under any assignment rule
+. keep if inrange(wk, mdy(2, 15, 2024), mdy(12, 6, 2025))
+(27,930 observations deleted)
+
+. drop if country == "British Indian Ocean Territory"      // outside the 58-country sample
+(1 observation deleted)
+
+. 
+. merge m:1 country admin1 using "$build/_acled_xwalk.dta", keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            46,714  (_merge==3)
+    -----------------------------------------
+
+. quietly count if _merge == 1
+
+. assert r(N) == 0
+
+. drop _merge
+
+. 
+. collapse (sum) events fatalities, by(gid_1 wk event_type)
+
+. save "$build/acled_weekly_gid.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/acled_weekly_gid.dta saved
+
+. 
+. make_conflict_panel, rule($week_rule) events($all_events)
+(1,276 observations deleted)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,676
+        from master                     9,676  
+        from using                          0  
+
+    Matched                             8,594  
+    -----------------------------------------
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+
+. isid gid_1 m
+
+. compress
+  variable m was float now int
+  variable n_all was double now int
+  variable n_bat was double now int
+  variable n_pr was double now byte
+  variable n_vac was double now int
+  variable d_all was double now int
+  variable d_bat was double now int
+  variable d_pr was double now int
+  variable d_vac was double now int
+  (931,770 bytes saved)
+
+. save "$build/conflict_adm1_month.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/conflict_adm1_month.dta saved
+
+. 
+end of do-file
+
+. do "$code/180_build_institutions.do"    // Polity V executive constraints
+
+. *==============================================================================
+. * 180_build_institutions.do
+. * Country-level executive constraints from Polity V: average XCONST over
+. * 2000-2018 (special codes -66/-77/-88 treated as missing), countries missing
+. * more than half of the years excluded, and a High/Low split at the median of
+. * the country averages (Table S24 note).
+. *
+. *   In : $raw_polity (p5v2018.xls)
+. *   Out: $build/institutions_country.dta   (gid_0, xconst_avg, n_valid, high_xconst)
+. *   Serves: Tables S2 (Avg. Exc. Constraint), S24.   Decisions: D16, D17
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import excel using "$raw_polity", firstrow clear
+(37 vars, 17,574 obs)
+
+. keep ccode country year xconst
+
+. keep if inrange(year, 2000, 2018) & inrange(ccode, 400, 699)
+(16,330 observations deleted)
+
+. 
+. * Correlates of War codes -> ISO3 (African countries in Polity V)
+. generate str3 gid_0 = ""
+(1,244 missing values generated)
+
+. local map "402 CPV 404 GNB 411 GNQ 420 GMB 432 MLI 433 SEN 434 BEN 435 MRT 436 NER 437 CIV 438 GIN 439 BFA 450 LBR 451
+>  SLE 452 GHA 461 TGO 471 CMR 475 NGA 481 GAB 482 CAF 483 TCD 484 COG 490 COD 500 UGA 501 KEN 510 TZA 516 BDI 517 RWA 5
+> 20 SOM 522 DJI 525 SSD 529 ETH 530 ETH 531 ERI 540 AGO 541 MOZ 551 ZMB 552 ZWE 553 MWI 560 ZAF 565 NAM 570 LSO 571 BWA
+>  572 SWZ 580 MDG 581 COM 590 MUS 600 MAR 615 DZA 616 TUN 620 LBY 625 SDN 626 SDN 651 EGY"
+
+. while "`map'" != "" {
+  2.     gettoken cc map : map
+  3.     gettoken iso map : map
+  4.     quietly replace gid_0 = "`iso'" if ccode == `cc'
+  5. }
+
+. keep if gid_0 != ""
+(266 observations deleted)
+
+. 
+. * Sudan appears as ccode 625 until 2011 and 626 ("Sudan-North") after: one row per year
+. replace xconst = . if !inrange(xconst, 1, 7)               // D17: -66/-77/-88 -> missing
+(58 real changes made, 58 to missing)
+
+. collapse (mean) xconst, by(gid_0 year)
+
+. collapse (mean) xconst_avg = xconst (count) n_valid = xconst, by(gid_0)
+
+. generate byte excluded = n_valid < 19 / 2                  // more than half of 19 years missing
+
+. replace xconst_avg = . if excluded
+(2 real changes made, 2 to missing)
+
+. summarize xconst_avg, detail
+
+                        (mean) xconst
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%            1              1
+ 5%     1.894737              1
+10%     2.026316       1.894737       Obs                  50
+25%            3              2       Sum of wgt.          50
+
+50%     4.157895                      Mean           4.159504
+                        Largest       Std. dev.      1.628292
+75%     5.263158       6.947369
+90%     6.552632              7       Variance       2.651336
+95%            7              7       Skewness       .0609502
+99%            7              7       Kurtosis       2.081374
+
+. generate byte high_xconst = xconst_avg > r(p50) if !missing(xconst_avg)   // D16
+(2 missing values generated)
+
+. list gid_0 xconst_avg n_valid excluded high_xconst, clean noobs
+
+    gid_0   xconst_~g   n_valid   excluded   high_x~t  
+      AGO           3        19          0          0  
+      BDI   5.2666669        15          0          1  
+      BEN           5        19          0          1  
+      BFA   3.6315789        19          0          0  
+      BWA           7        19          0          1  
+      CAF           4        16          0          0  
+      CIV           5        10          0          1  
+      CMR           2        19          0          0  
+      COD   4.5384617        13          0          1  
+      COG   1.8947369        19          0          0  
+      COM   6.0526314        19          0          1  
+      CPV   6.9473686        19          0          1  
+      DJI   3.3157895        19          0          0  
+      DZA   4.5789475        19          0          1  
+      EGY   2.9444444        18          0          0  
+      ERI   2.0526316        19          0          0  
+      ETH   3.1052632        19          0          0  
+      GAB   3.0526316        19          0          0  
+      GHA   5.8947368        19          0          1  
+      GIN   3.3157895        19          0          0  
+      GMB   2.3157895        19          0          0  
+      GNB   5.2105265        19          0          1  
+      GNQ           1        19          0          0  
+      KEN   6.3684211        19          0          1  
+      LBR        5.25        16          0          1  
+      LBY           1        11          0          0  
+      LSO   6.7368422        19          0          1  
+      MAR   3.4210527        19          0          0  
+      MDG   5.2631578        19          0          1  
+      MLI           5        18          0          1  
+      MOZ   4.3157897        19          0          1  
+      MRT   2.5263157        19          0          0  
+      MUS           7        19          0          1  
+      MWI   5.6842103        19          0          1  
+      NAM           5        19          0          1  
+      NER   4.8947368        19          0          1  
+      NGA   5.2105265        19          0          1  
+      RWA   2.8421052        19          0          0  
+      SDN           2        19          0          0  
+      SEN   5.3684211        19          0          1  
+      SLE   5.7058825        17          0          1  
+      SOM           .         7          1          .  
+      SSD           .         2          1          .  
+      SWZ           3        19          0          0  
+      TCD           3        19          0          0  
+      TGO   2.4736843        19          0          0  
+      TUN       3.375        16          0          0  
+      TZA   3.2105262        19          0          0  
+      UGA           3        19          0          0  
+      ZAF           7        19          0          1  
+      ZMB           5        19          0          1  
+      ZWE   3.2105262        19          0          0  
+
+. isid gid_0
+
+. save "$build/institutions_country.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/institutions_country.dta saved
+
+. 
+end of do-file
+
+. do "$code/185_build_climate.do"         // ERA5 extreme-weather flags
+
+. *==============================================================================
+. * 185_build_climate.do
+. * Extreme-weather flags for each region-month of the window: precipitation or
+. * temperature more than 2 SD above/below the region's own calendar-month mean
+. * over 1991-2020 (SM p. S13, Table S3).
+. *
+. *   In : $spatial/climate_adm1_month.csv   (gid_1, ym, t2m, tp; 1991-2025)
+. *   Out: $build/climate_adm1_month.dta     (18,270 rows: flood drought heatwave coldspell)
+. *   Serves: Tables S2, S12, S13.   Decisions: D19
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$spatial/climate_adm1_month.csv", varnames(1) clear encoding(UTF-8) stringcols(2)
+(4 vars, 365,400 obs)
+
+. generate m = monthly(ym, "YM")
+
+. format m %tm
+
+. generate cal = month(dofm(m))
+
+. foreach v in t2m tp {
+  2.     bysort gid_1 cal: egen double mu_`v' = mean(cond(inrange(year(dofm(m)), 1991, 2020), `v', .))
+  3.     bysort gid_1 cal: egen double sd_`v' = sd(cond(inrange(year(dofm(m)), 1991, 2020), `v', .))
+  4. }
+
+. generate byte flood     = tp  > mu_tp  + 2 * sd_tp
+
+. generate byte drought   = tp  < mu_tp  - 2 * sd_tp
+
+. generate byte heatwave  = t2m > mu_t2m + 2 * sd_t2m
+
+. generate byte coldspell = t2m < mu_t2m - 2 * sd_t2m
+
+. keep if inrange(m, $win_start, $win_end)
+(347,130 observations deleted)
+
+. keep gid_1 m flood drought heatwave coldspell
+
+. isid gid_1 m
+
+. assert _N == $n_regions * $n_months
+
+. save "$build/climate_adm1_month.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/climate_adm1_month.dta saved
+
+. 
+end of do-file
+
+. do "$code/187_build_gdelt.do"           // GDELT outcomes (skipped until the extract is in)
+
+. *==============================================================================
+. * 187_build_gdelt.do
+. * GDELT outcomes for Tables S14-S15: region-month counts of protest events
+. * (CAMEO roots 14 + 15, as the SM groups them) and battle events (root 19),
+. * their incidence and IHS. Also builds the alternatives tested for D20:
+. * protests from root 14 only, and counts excluding country-level geocodes.
+. * Skipped, with a message, if the GDELT extract has not been processed.
+. *
+. *   In : $spatial/gdelt_adm1_month.csv (from 145_spatial_gdelt.R), $build/_regions.dta
+. *   Out: $build/gdelt_adm1_month.dta   (18,270 rows)
+. *   Decisions: D20
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. capture confirm file "$spatial/gdelt_adm1_month.csv"
+
+. if _rc {
+.     display as text "187_build_gdelt.do: no GDELT extract yet; skipping (see README_gdelt.md)."
+187_build_gdelt.do: no GDELT extract yet; skipping (see README_gdelt.md).
+.     exit
+
+end of do-file
+
+. do "$code/190_build_analysis_panel.do"  // analysis file (18,270 rows)
+
+. *==============================================================================
+. * 190_build_analysis_panel.do
+. * The analysis file: one row per region-month (870 x 21 = 18,270), merging the
+. * conflict outcomes, aid exposures, institutions, climate flags and capital
+. * flag, and creating the fixed-effect identifiers and treatment timing.
+. *
+. *   In : $build/conflict_adm1_month.dta, aid_exposure_adm1.dta, aid_types_adm1.dta,
+. *        institutions_country.dta, climate_adm1_month.dta, _capitals.dta
+. *   Out: $build/analysis_adm1_month.dta
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/conflict_adm1_month.dta", clear
+
+. merge m:1 gid_1 using "$build/aid_exposure_adm1.dta", assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,270  
+    -----------------------------------------
+
+. merge m:1 gid_1 using "$build/aid_types_adm1.dta", assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,270  
+    -----------------------------------------
+
+. merge 1:1 gid_1 m using "$build/climate_adm1_month.dta", assert(match) nogenerate
+(variable m was int, now float to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,270  
+    -----------------------------------------
+
+. merge m:1 gid_0 using "$build/institutions_country.dta", keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         1,176
+        from master                     1,176  
+        from using                          0  
+
+    Matched                            17,094  
+    -----------------------------------------
+
+. merge m:1 gid_1 using "$build/_capitals.dta", keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        17,073
+        from master                    17,073  
+        from using                          0  
+
+    Matched                             1,197  
+    -----------------------------------------
+
+. replace capital = 0 if missing(capital)
+(17,073 real changes made)
+
+. 
+. * Identifiers and timing
+. egen long gid = group(gid_1)
+
+. egen int  cid = group(gid_0)
+
+. egen long cm  = group(gid_0 m)
+
+. generate int  et    = m - $post_start                       // event time, 0 = Feb 2025
+
+. generate byte post  = m >= $post_start
+
+. generate byte post1 = inrange(m, ym(2025, 2), ym(2025, 7))   // Table S7
+
+. generate byte post2 = m >= ym(2025, 8)
+
+. 
+. label variable ihs_us "IHS(US aid per 1,000)"
+
+. label variable post   "Post (Feb 2025 onward)"
+
+. isid gid m
+
+. assert _N == $n_regions * $n_months
+
+. assert !missing(ihs_us, post, cm)
+
+. compress
+  variable m was float now int
+  variable n_valid was long now byte
+  variable gid was long now int
+  variable cid was int now byte
+  variable cm was long now int
+  variable et was int now byte
+  (200,970 bytes saved)
+
+. save "$build/analysis_adm1_month.dta", replace
+file C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/USAID/created/build/analysis_adm1_month.dta saved
+
+. 
+end of do-file
+
+. 
+. *--------------------------- 2XX  checks and descriptives ---------------------
+. do "$code/200_check_population.do"      // population / treatment check
+
+. *==============================================================================
+. * 200_check_population.do
+. * THE POPULATION CHECK. Compares the US-aid treatment built with each WorldPop
+. * product against every number the paper reports about it. The aid level
+. * (no population involved) tests the GODAD aggregation on its own; the
+. * per-1,000 figures then test the population denominator.
+. *
+. *   In : $build/aid_exposure_adm1.dta, $build/_regions.dta
+. *   Out: $checks/200_population_vs_published.csv, $tables/check_population.tex
+. *   Decisions tested: D08, D09, D10, D11, D15
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/aid_exposure_adm1.dta", clear
+
+. merge 1:1 gid_1 using "$build/_regions.dta", assert(match) nogenerate keepusing(name_1)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               870  
+    -----------------------------------------
+
+. 
+. tempname fh
+
+. postfile `fh' str40 stat double(published r2025a classic) using "$checks/_pop_check.dta", replace
+(file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/_pop_check.dta not found)
+
+. 
+. * Named regions (SM p. S9)
+. foreach r in "Kibale 0" "Kayunga 251" "Kitgum 1393" {
+  2.     local nm : word 1 of `r'
+  3.     local pv : word 2 of `r'
+  4.     quietly summarize us_pc_r2025a if gid_0 == "UGA" & name_1 == "`nm'", meanonly
+  5.     local a = r(mean)
+  6.     quietly summarize us_pc_classic if gid_0 == "UGA" & name_1 == "`nm'", meanonly
+  7.     post `fh' ("`nm' (USD per 1,000)") (`pv') (`a') (r(mean))
+  8. }
+
+. * Distribution statistics (Table S2 and SM p. S9), on the region-month panel
+. expand $n_months
+(17,400 observations created)
+
+. foreach p in r2025a classic {
+  2.     generate double ihs_`p' = asinh(us_pc_`p')
+  3.     generate double log_`p' = ln(1 + us_pc_`p')
+  4.     quietly summarize us_pc_`p', detail
+  5.     local mean_`p' = r(mean)
+  6.     local sd_`p'   = r(sd)
+  7.     local med_`p'  = r(p50)
+  8.     local max_`p'  = r(max)
+  9.     quietly summarize ihs_`p', detail
+ 10.     local imean_`p' = r(mean)
+ 11.     local isd_`p'   = r(sd)
+ 12.     local imed_`p'  = r(p50)
+ 13.     quietly summarize log_`p', meanonly
+ 14.     local lmean_`p' = r(mean)
+ 15.     _pctile us_pc_`p', p(75)
+ 16.     local p75_`p' = r(r1)
+ 17. }
+
+. quietly summarize ihs_us_lvl, detail
+
+. local lvl_mean = r(mean)
+
+. local lvl_sd   = r(sd)
+
+. _pctile us_lvl, p(75)
+
+. local lvl_p75 = r(r1)
+
+. 
+. post `fh' ("p75 of aid per 1,000 (cutoff)")   (254.2)    (`p75_r2025a')   (`p75_classic')
+
+. post `fh' ("Mean of aid per 1,000")            (857.64)   (`mean_r2025a')  (`mean_classic')
+
+. post `fh' ("SD of aid per 1,000")              (4021.79)  (`sd_r2025a')    (`sd_classic')
+
+. post `fh' ("Median of aid per 1,000")          (11.46)    (`med_r2025a')   (`med_classic')
+
+. post `fh' ("Max of aid per 1,000")             (73245.78) (`max_r2025a')   (`max_classic')
+
+. post `fh' ("Mean of IHS(aid per 1,000)")       (3.37)     (`imean_r2025a') (`imean_classic')
+
+. post `fh' ("SD of IHS(aid per 1,000)")         (3.34)     (`isd_r2025a')   (`isd_classic')
+
+. post `fh' ("Mean of log(1 + aid per 1,000)")   (2.99)     (`lmean_r2025a') (`lmean_classic')
+
+. post `fh' ("p75 of aid level (USD, no pop.)")  (316451)   (`lvl_p75')      (`lvl_p75')
+
+. post `fh' ("Mean of IHS(aid level)")           (7.56)     (`lvl_mean')     (`lvl_mean')
+
+. post `fh' ("SD of IHS(aid level)")             (6.53)     (`lvl_sd')       (`lvl_sd')
+
+. postclose `fh'
+
+. 
+. use "$checks/_pop_check.dta", clear
+
+. erase "$checks/_pop_check.dta"
+
+. export delimited using "$checks/200_population_vs_published.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/200_population_vs_published.csv saved
+
+. list, clean noobs
+
+                               stat   publis~d      r2025a     classic  
+             Kibale (USD per 1,000)          0           0           0  
+            Kayunga (USD per 1,000)        251   251.31914   240.13862  
+             Kitgum (USD per 1,000)       1393   1392.8184   1302.3856  
+      p75 of aid per 1,000 (cutoff)      254.2   254.20344   257.45112  
+              Mean of aid per 1,000     857.64   857.64377   836.79497  
+                SD of aid per 1,000    4021.79   4021.7928   3513.3142  
+            Median of aid per 1,000      11.46   11.462544   11.140322  
+               Max of aid per 1,000   73245.78    73245.78   62314.543  
+         Mean of IHS(aid per 1,000)       3.37     3.37257   3.3828139  
+           SD of IHS(aid per 1,000)       3.34   3.3404414   3.3387959  
+     Mean of log(1 + aid per 1,000)       2.99   2.9914218   3.0009435  
+    p75 of aid level (USD, no pop.)     316451   316450.69   316450.69  
+             Mean of IHS(aid level)       7.56   7.5612589   7.5612589  
+               SD of IHS(aid level)       6.53   6.5297917   6.5297917  
+
+. 
+. * LaTeX table
+. file open `fh' using "$tables/check_population.tex", write replace
+
+. file write `fh' "\begin{tabular}{lrrr}" _n "\toprule" _n ///
+>     "Statistic & Published & WorldPop R2025A & WorldPop classic \\" _n "\midrule" _n
+
+. forvalues i = 1/`=_N' {
+  2.     local f = cond(abs(published[`i']) >= 1000, "%12.0fc", "%10.2f")
+  3.     file write `fh' "`=stat[`i']' & `=strtrim(string(published[`i'], "`f'"))' & " ///
+>         "`=strtrim(string(r2025a[`i'], "`f'"))' & `=strtrim(string(classic[`i'], "`f'"))' \\" _n
+  4. }
+
+. file write `fh' "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. 
+end of do-file
+
+. do "$code/210_check_conflict.do"        // week-to-month rule and "all events"
+
+. *==============================================================================
+. * 210_check_conflict.do
+. * Tests the ambiguous ACLED choices against Table S2: rebuilds the outcome
+. * panel for each week-to-month rule (D01) and each definition of "all events"
+. * (D03) and compares the summary statistics with the published ones.
+. *
+. *   In : $build/acled_weekly_gid.dta, $code/inputs/published_table_s2.csv
+. *   Out: $checks/210_conflict_rules.csv, $tables/check_conflict_rules.tex
+. *   Decisions tested: D01, D02, D03, D04
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$code/inputs/published_table_s2.csv", varnames(1) clear
+(encoding automatically selected: ISO-8859-1)
+(7 vars, 32 obs)
+
+. keep if regexm(var, "^(n|d|inc)_")
+(20 observations deleted)
+
+. tempfile pub
+
+. save `pub'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+
+. 
+. import delimited using "$code/inputs/published_coefficients.csv", varnames(1) clear stringcols(1 2 3 4)
+(encoding automatically selected: ISO-8859-1)
+(6 vars, 410 obs)
+
+. keep if table == "S4"
+(398 observations deleted)
+
+. tempfile pubS4
+
+. save `pubS4'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000002.tmp saved as .dta format
+
+. 
+. local vars "n_all n_bat n_pr n_vac d_all d_bat d_pr d_vac inc_all inc_bat inc_pr inc_vac"
+
+. tempname fh fc
+
+. postfile `fh' str8 rule str5 events str8 var double(mean sd max) using "$checks/_rules.dta", replace
+(file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/_rules.dta not found)
+
+. postfile `fc' str8 rule str5 events str4 panel str4 outcome double b using "$checks/_rules_s4.dta", replace
+(file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/_rules_s4.dta not found)
+
+. foreach rule in start mid end {
+  2.     foreach ev in all6 five {
+  3.         make_conflict_panel, rule(`rule') events(`ev')
+  4.         foreach v of local vars {
+  5.             quietly summarize `v'
+  6.             post `fh' ("`rule'") ("`ev'") ("`v'") (r(mean)) (r(sd)) (r(max))
+  7.         }
+  8.         * Table S4 under this rule: the sharper test
+.         quietly merge m:1 gid_1 using "$build/aid_exposure_adm1.dta", keepusing(ihs_us) assert(match) nogenerate
+  9.         quietly egen long gid = group(gid_1)
+ 10.         quietly egen long cm  = group(gid_0 m)
+ 11.         quietly generate double x_us = ihs_us * (m >= $post_start)
+ 12.         foreach p in inc cnt dth {
+ 13.             local pre = cond("`p'" == "inc", "inc_", cond("`p'" == "cnt", "ihs_cnt_", "ihs_dth_"))
+ 14.             foreach o of global outcomes {
+ 15.                 quietly reghdfe `pre'`o' x_us, absorb(gid cm) vce(cluster gid)
+ 16.                 post `fc' ("`rule'") ("`ev'") ("`p'") ("`o'") (_b[x_us])
+ 17.             }
+ 18.         }
+ 19.     }
+ 20. }
+(1,276 observations deleted)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,676
+        from master                     9,676  
+        from using                          0  
+
+    Matched                             8,594  
+    -----------------------------------------
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(1,276 observations deleted)
+(2,777 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,676
+        from master                     9,676  
+        from using                          0  
+
+    Matched                             8,594  
+    -----------------------------------------
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(9,676 real changes made)
+(1,707 observations deleted)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,720
+        from master                     9,720  
+        from using                          0  
+
+    Matched                             8,550  
+    -----------------------------------------
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(1,707 observations deleted)
+(2,745 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,720
+        from master                     9,720  
+        from using                          0  
+
+    Matched                             8,550  
+    -----------------------------------------
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(9,720 real changes made)
+(1,277 observations deleted)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,725
+        from master                     9,725  
+        from using                          0  
+
+    Matched                             8,545  
+    -----------------------------------------
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(1,277 observations deleted)
+(2,775 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+(5 vars, 870 obs)
+(17,400 observations created)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,725
+        from master                     9,725  
+        from using                          0  
+
+    Matched                             8,545  
+    -----------------------------------------
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+(9,725 real changes made)
+
+. postclose `fh'
+
+. postclose `fc'
+
+. 
+. use "$checks/_rules_s4.dta", clear
+
+. erase "$checks/_rules_s4.dta"
+
+. merge m:1 panel outcome using `pubS4', keep(match) nogenerate
+(variable outcome was str4, now str9 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                72  
+    -----------------------------------------
+
+. generate double absdiff = abs(b - b_pub)
+
+. generate byte exact = absdiff <= 0.0005 + 1e-9
+
+. collapse (mean) s4_absdiff = absdiff s4_exact = exact, by(rule events)
+
+. tempfile s4
+
+. save `s4'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000003.tmp saved as .dta format
+
+. 
+. use "$checks/_rules.dta", clear
+
+. erase "$checks/_rules.dta"
+
+. merge m:1 var using `pub', keep(match) nogenerate
+(variable var was str8, now str14 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                72  
+    -----------------------------------------
+
+. generate double dev_mean = abs(mean - mean_pub) / mean_pub
+
+. generate double dev_sd   = abs(sd - sd_pub) / sd_pub
+
+. generate double dev_max  = abs(max - max_pub) / max_pub
+
+. export delimited rule events var label mean sd max mean_pub sd_pub max_pub dev_* ///
+>     using "$checks/210_conflict_rules.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/210_conflict_rules.csv saved
+
+. 
+. * Summary by rule: deviation from Table S2 and from the Table S4 coefficients
+. collapse (mean) dev_mean dev_sd dev_max, by(rule events)
+
+. merge 1:1 rule events using `s4', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                 6  
+    -----------------------------------------
+
+. gsort s4_absdiff
+
+. list, clean noobs
+
+     rule   events    dev_mean      dev_sd     dev_max   s4_absd~f   s4_exact  
+    start     five   .04561045   .08963159    .0919393   .00052105    .583333  
+    start     all6   .04153765   .07755939   .09614243   .00052932    .583333  
+      mid     five   .04330367   .08909204   .10317685   .00070015    .416667  
+      end     five   .04562286   .09195805   .10412351    .0007149         .5  
+      mid     all6   .03547602   .07533479   .10716126   .00077015        .25  
+      end     all6   .04159075   .08034526   .11688252    .0008273    .333333  
+
+. export delimited using "$checks/210_conflict_rules_summary.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/210_conflict_rules_summary.csv saved
+
+. file open `fh' using "$tables/check_conflict_rules.tex", write replace
+
+. file write `fh' "\begin{tabular}{llrrrrr}" _n "\toprule" _n ///
+>     " & & \multicolumn{3}{c}{Mean abs.\ dev.\ from Table S2 (\%)} & \multicolumn{2}{c}{Table S4 coefficients} \\" _n /
+> //
+>     "Week-to-month rule & All events & Means & SDs & Maxima & Mean abs. diff. & Exact (\%) \\" _n "\midrule" _n
+
+. forvalues i = 1/`=_N' {
+  2.     local r = cond(rule[`i'] == "start", "First day (Saturday)", cond(rule[`i'] == "mid", "Middle day (Tuesday)", "
+> Last day (Friday)"))
+  3.     local e = cond(events[`i'] == "all6", "6 types", "5 types")
+  4.     file write `fh' "`r' & `e' & `=string(100*dev_mean[`i'], "%5.1f")' & " ///
+>         "`=string(100*dev_sd[`i'], "%5.1f")' & `=string(100*dev_max[`i'], "%5.1f")' & " ///
+>         "`=string(s4_absdiff[`i'], "%6.4f")' & `=string(100*s4_exact[`i'], "%5.0f")' \\" _n
+  5. }
+
+. file write `fh' "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. 
+end of do-file
+
+. do "$code/220_tab_summary_stats.do"     // Table S2
+
+. *==============================================================================
+. * 220_tab_summary_stats.do
+. * Table S2: summary statistics of the main variables on the analysis panel,
+. * next to the published values.
+. *
+. *   In : $build/analysis_adm1_month.dta, $code/inputs/published_table_s2.csv
+. *   Out: $tables/tab_s2_summary.tex, $checks/220_table_s2_vs_published.csv
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$code/inputs/published_table_s2.csv", varnames(1) clear
+(encoding automatically selected: ISO-8859-1)
+(7 vars, 32 obs)
+
+. generate order = _n
+
+. tempfile pub
+
+. save `pub'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+
+. local n = _N
+
+. forvalues i = 1/`n' {
+  2.     local v`i' = var[`i']
+  3.     local l`i' = label[`i']
+  4. }
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. tempname fh
+
+. postfile `fh' str16 var double(mean sd min median max N) using "$checks/_s2.dta", replace
+(file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/_s2.dta not found)
+
+. forvalues i = 1/`n' {
+  2.     quietly summarize `v`i'', detail
+  3.     post `fh' ("`v`i''") (r(mean)) (r(sd)) (r(min)) (r(p50)) (r(max)) (r(N))
+  4. }
+
+. postclose `fh'
+
+. use "$checks/_s2.dta", clear
+
+. erase "$checks/_s2.dta"
+
+. merge 1:1 var using `pub', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                32  
+    -----------------------------------------
+
+. sort order
+
+. export delimited var label mean sd min median max N mean_pub sd_pub median_pub max_pub ///
+>     using "$checks/220_table_s2_vs_published.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/220_table_s2_vs_published.csv saved
+
+. 
+. file open `fh' using "$tables/tab_s2_summary.tex", write replace
+
+. file write `fh' "\begin{tabular}{lrrrrrr|rrrr}" _n "\toprule" _n ///
+>     " & \multicolumn{6}{c|}{Replication} & \multicolumn{4}{c}{Published} \\" _n ///
+>     "Variable & Mean & SD & Min & Median & Max & N & Mean & SD & Median & Max \\" _n "\midrule" _n
+
+. forvalues i = 1/`=_N' {
+  2.     local row "`=label[`i']'"
+  3.     foreach s in mean sd min median max {
+  4.         local row "`row' & `=strtrim(string(`s'[`i'], "%12.2f"))'"
+  5.     }
+  6.     local row "`row' & `=string(N[`i'], "%9.0f")'"
+  7.     foreach s in mean_pub sd_pub median_pub max_pub {
+  8.         local row "`row' & `=strtrim(string(`s'[`i'], "%12.2f"))'"
+  9.     }
+ 10.     file write `fh' "`row' \\" _n
+ 11. }
+
+. file write `fh' "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. 
+end of do-file
+
+. do "$code/230_tab_aid_types.do"         // Table S23
+
+. *==============================================================================
+. * 230_tab_aid_types.do
+. * Table S23: US aid by type and OECD subcategory, 2017-2020 totals (project
+. * locations and USD millions), next to the published values.
+. *
+. *   In : $build/aid_types_s23.dta, $code/inputs/published_table_s23.csv
+. *   Out: $tables/tab_s23_aid_types.tex, $checks/230_table_s23_vs_published.csv
+. *   Decision tested: D13
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. import delimited using "$code/inputs/published_table_s23.csv", varnames(1) clear stringcols(1 2)
+(encoding automatically selected: ISO-8859-1)
+(4 vars, 12 obs)
+
+. tempfile pub
+
+. save `pub'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+
+. 
+. use "$build/aid_types_s23.dta", clear
+
+. generate double disb_musd = disb / 1e6
+
+. merge 1:1 cat subcat using `pub', nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                12  
+    -----------------------------------------
+
+. foreach v in n disb_musd n_pub disb_musd_pub {
+  2.     replace `v' = 0 if missing(`v')
+  3. }
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+
+. generate catorder = cond(cat == "gov", 1, cond(cat == "hum", 2, cond(cat == "ecodev", 3, 4)))
+
+. sort catorder subcat
+
+. export delimited cat subcat n disb_musd n_pub disb_musd_pub using "$checks/230_table_s23_vs_published.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/230_table_s23_vs_published.csv saved
+
+. 
+. tempname fh
+
+. file open `fh' using "$tables/tab_s23_aid_types.tex", write replace
+
+. file write `fh' "\begin{tabular}{lrrrr}" _n "\toprule" _n ///
+>     " & \multicolumn{2}{c}{Replication} & \multicolumn{2}{c}{Published} \\" _n ///
+>     "Category / OECD subcategory & Locations & USD m & Locations & USD m \\" _n "\midrule" _n
+
+. foreach c in gov hum ecodev othtype {
+  2.     local cl = cond("`c'" == "gov", "Governance", cond("`c'" == "hum", "Humanitarian", ///
+>                cond("`c'" == "ecodev", "Econ. Development", "Other (residual)")))
+  3.     quietly summarize n if cat == "`c'"
+  4.     local a = r(sum)
+  5.     quietly summarize disb_musd if cat == "`c'"
+  6.     local b = r(sum)
+  7.     quietly summarize n_pub if cat == "`c'"
+  8.     local d = r(sum)
+  9.     quietly summarize disb_musd_pub if cat == "`c'"
+ 10.     file write `fh' "\textbf{`cl'} & \textbf{`=string(`a', "%9.0fc")'} & \textbf{`=string(`b', "%9.1f")'} & " ///
+>         "\textbf{`=string(`d', "%9.0fc")'} & \textbf{`=string(r(sum), "%9.1f")'} \\" _n
+ 11.     forvalues i = 1/`=_N' {
+ 12.         if cat[`i'] != "`c'" continue
+ 13.         file write `fh' "\quad `=subcat[`i']' & `=string(n[`i'], "%9.0fc")' & `=string(disb_musd[`i'], "%9.1f")' & 
+> " ///
+>             "`=string(n_pub[`i'], "%9.0fc")' & `=string(disb_musd_pub[`i'], "%9.1f")' \\" _n
+ 14.     }
+ 15. }
+
+. quietly summarize n
+
+. local a = r(sum)
+
+. quietly summarize disb_musd
+
+. local b = r(sum)
+
+. quietly summarize n_pub
+
+. local d = r(sum)
+
+. quietly summarize disb_musd_pub
+
+. file write `fh' "\midrule" _n "Total & `=string(`a', "%9.0fc")' & `=string(`b', "%9.1f")' & " ///
+>     "`=string(`d', "%9.0fc")' & `=string(r(sum), "%9.1f")' \\" _n "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. 
+end of do-file
+
+. 
+. *--------------------------- 3XX  analysis ------------------------------------
+. do "$code/300_main_did.do"              // Table S4, Figure 1
+
+. *==============================================================================
+. * 300_main_did.do
+. * Main result: Table S4 and Figure 1. Region and country-month fixed effects,
+. * SE clustered by region; treatment IHS(US aid per 1,000) x Post.
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_300.dta/.csv, $tables/tab_s4_main.tex,
+. *        $figures/fig1_did.pdf/.png
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. generate double x_us = ihs_us * post
+
+. 
+. res_open 300
+
+. run_grid, table(S4) regs(x_us)
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_300.csv saved
+
+. 
+. write_tab, results(300) table(S4) file(tab_s4_main) terms(x_us) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post""')
+(0 observations deleted)
+
+. 
+. *------------------------------- Figure 1 -------------------------------------
+. use "$checks/results_300.dta", clear
+
+. generate y = cond(panel == "inc", 3, cond(panel == "cnt", 2, 1))
+
+. generate double l95 = b - 1.96 * se
+
+. generate double h95 = b + 1.96 * se
+
+. generate double l90 = b - 1.645 * se
+
+. generate double h90 = b + 1.645 * se
+
+. local A "All types of conflict"
+
+. local B "Battle"
+
+. local C "Protest and riot"
+
+. local D "Violence against civilians"
+
+. local k = 0
+
+. foreach o in all bat pr vac {
+  2.     local ++k
+  3.     local L : word `k' of A B C D
+  4.     twoway (rcap l95 h95 y if outcome == "`o'", horizontal lcolor(gs8)) ///
+>            (rspike l90 h90 y if outcome == "`o'", horizontal lwidth(thick) lcolor(gs4)) ///
+>            (scatter y b if outcome == "`o'" & panel == "inc", msymbol(D) mcolor("214 39 110")) ///
+>            (scatter y b if outcome == "`o'" & panel == "cnt", msymbol(O) mcolor("44 160 44")) ///
+>            (scatter y b if outcome == "`o'" & panel == "dth", msymbol(T) mcolor("140 86 75")), ///
+>         xline(0, lcolor(black)) xscale(range(-0.01 0.03)) xlabel(-.01(.01).03) ///
+>         ylabel(3 "Incidence" 2 "Counts" 1 "Deaths", angle(0) labsize(small)) yscale(range(0.5 3.5)) ///
+>         ytitle("") xtitle("") title("`L'. ``L''", size(medsmall)) legend(off) $gopts name(f1_`o', replace) nodraw
+  5. }
+
+. graph combine f1_all f1_bat f1_pr f1_vac, cols(2) $gopts ///
+>     note("Markers: point estimates; thick lines: 90% CI; whiskers: 95% CI. ADM1 and country-month FE; SE clustered by 
+> ADM1.", size(vsmall))
+
+. graph export "$figures/fig1_did.pdf", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/fig1_did.pdf saved as PDF format
+
+. graph export "$figures/fig1_did.png", replace width(2000)
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/fig1_did.png saved as PNG format
+
+. 
+end of do-file
+
+. do "$code/310_event_study.do"           // Figure 2, Figures S1-S4, Table S9
+
+. *==============================================================================
+. * 310_event_study.do
+. * Event studies (t = -11..9, reference January 2025): Figure 2 (counts, treated
+. * = above p75), Figures S1 (incidence), S2 (deaths), S3 (counts, treated = any
+. * US aid), S4 (Figure 2 with numbered blocks) and Table S9 (block differences).
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_310.dta/.csv, $tables/tab_s9_blocks.tex,
+. *        $figures/fig2_es_counts, figS1_es_incidence, figS2_es_deaths, figS3_es_counts_any (.pdf/.png)
+. *   Decisions: D21 (block boundaries)
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. 
+. local t_inc_all "Any ACLED event"
+
+. local t_inc_bat "Any Battle"
+
+. local t_inc_pr  "Any Protest/Riot"
+
+. local t_inc_vac "Any VAC"
+
+. local t_cnt_all "IHS(Total event counts)"
+
+. local t_cnt_bat "IHS(event counts Battles)"
+
+. local t_cnt_pr  "IHS(Protest/Riots)"
+
+. local t_cnt_vac "IHS(event counts VAC)"
+
+. local t_dth_all "IHS(Total Fatalities)"
+
+. local t_dth_bat "IHS(fatalities Battles)"
+
+. local t_dth_pr  "IHS(Protest/Riot Fatalities)"
+
+. local t_dth_vac "IHS(fatalities VAC)"
+
+. 
+. res_open 310
+
+. * Treated = above the 75th percentile of US aid per 1,000
+. foreach p in inc cnt dth {
+  2.     local pre = cond("`p'" == "inc", "inc_", cond("`p'" == "cnt", "ihs_cnt_", "ihs_dth_"))
+  3.     local k = 0
+  4.     foreach o of global outcomes {
+  5.         local ++k
+  6.         local L : word `k' of A B C D
+  7.         es_run, y(`pre'`o') treat(treat_p75) table(ES_p75) panel(`p') outcome(`o') ///
+>             gname(es_`p'_`o') title("`L'. `t_`p'_`o''")
+  8.     }
+  9. }
+
+. * Treated = any US aid (Figure S3)
+. local k = 0
+
+. foreach o of global outcomes {
+  2.     local ++k
+  3.     local L : word `k' of A B C D
+  4.     es_run, y(ihs_cnt_`o') treat(treat_any) table(ES_any) panel(cnt) outcome(`o') ///
+>         gname(es_any_`o') title("`L'. `t_cnt_`o''")
+  5. }
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_310.csv saved
+
+. 
+. local win "Window: 2024m3-2025m11"
+
+. foreach f in "cnt fig2_es_counts Incidence Counts|p75" "inc figS1_es_incidence Incidence|p75" ///
+>              "dth figS2_es_deaths Intensity (Deaths)|p75" "any figS3_es_counts_any Incidence Counts|0" {
+  2.     gettoken p rest : f
+  3.     gettoken file rest : rest
+  4.     gettoken ttl thr : rest, parse("|")
+  5.     local thr = subinstr("`thr'", "|", "", .)
+  6.     local tr = cond("`thr'" == "p75", "Treated: USAID p.c. > p75", "Treated: USAID p.c. > 0")
+  7.     graph combine es_`p'_all es_`p'_bat es_`p'_pr es_`p'_vac, cols(2) $gopts ///
+>         title("Outcome: `=strtrim("`ttl'")' (ADM1)", size(medsmall)) subtitle("`tr' | `win'", size(small))
+  8.     graph export "$figures/`file'.pdf", replace
+  9.     graph export "$figures/`file'.png", replace width(2000)
+ 10. }
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/fig2_es_counts.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/fig2_es_counts.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS1_es_incidence.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS1_es_incidence.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS2_es_deaths.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS2_es_deaths.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS3_es_counts_any.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS3_es_counts_any.png saved as PNG format
+
+. 
+. *------------------------------- Table S9 -------------------------------------
+. use "$checks/results_310.dta", clear
+
+. keep if table == "ES_p75" & panel == "cnt" & strpos(term, "v") > 0
+(504 observations deleted)
+
+. tempname fh
+
+. file open `fh' using "$tables/tab_s9_blocks.tex", write replace
+
+. file write `fh' "\begin{tabular}{lrrrrr}" _n "\toprule" _n ///
+>     " & Diff & SE & p-value & Low95 & High95 \\" _n
+
+. local k = 0
+
+. foreach o of global outcomes {
+  2.     local ++k
+  3.     local L : word `k' of A B C D
+  4.     local nm = cond("`o'" == "all", "Total Counts", cond("`o'" == "bat", "Battle Counts", ///
+>                cond("`o'" == "pr", "Protest/Riot Counts", "VAC Counts")))
+  5.     file write `fh' "\midrule" _n "\multicolumn{6}{l}{\textit{Panel `L': `nm'}} \\" _n
+  6.     foreach d in B2vB1 B3vB2 B3vB1 B4vB3 B5vB3 B6vB3 {
+  7.         quietly summarize b if outcome == "`o'" & term == "`d'", meanonly
+  8.         local b = r(mean)
+  9.         quietly summarize se if outcome == "`o'" & term == "`d'", meanonly
+ 10.         local se = r(mean)
+ 11.         quietly summarize p if outcome == "`o'" & term == "`d'", meanonly
+ 12.         local p = r(mean)
+ 13.         fmt_coef `b' `p'
+ 14.         local lab = subinstr("`d'", "v", " vs.\ ", 1)
+ 15.         file write `fh' "`lab' & `r(s)' & `=string(`se', "%5.3f")' & `=string(`p', "%5.3f")' & " ///
+>             "`=string(`b' - 1.96*`se', "%6.3f")' & `=string(`b' + 1.96*`se', "%6.3f")' \\" _n
+ 16.     }
+ 17. }
+
+. file write `fh' "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. 
+end of do-file
+
+. do "$code/320_rob_sample_inference.do"  // Tables S5-S7
+
+. *==============================================================================
+. * 320_rob_sample_inference.do
+. * Sample and inference robustness: Table S5 (capital regions dropped), Table S6
+. * (SE clustered by country), Table S7 (two post periods, country clusters).
+. * Table S8 (ADM2) is not replicated: it needs event-level ACLED data (D06).
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_320.dta/.csv, $tables/tab_s5_nocapitals.tex,
+. *        tab_s6_cluster_country.tex, tab_s7_two_post.tex
+. *   Decisions: D18 (capital regions)
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. generate double x_us    = ihs_us * post
+
+. generate double x_post1 = ihs_us * post1
+
+. generate double x_post2 = ihs_us * post2
+
+. quietly count if !capital
+
+. assert r(N) == 17073                              // Table S5: N = 17,073 (57 capital regions)
+
+. 
+. res_open 320
+
+. run_grid, table(S5) regs(x_us) cond(if !capital)
+
+. run_grid, table(S6) regs(x_us) cluster(cid)
+
+. run_grid, table(S7) regs(x_post1 x_post2) cluster(cid)
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_320.csv saved
+
+. 
+. local lab `""IHS(US aid p.c.) $\times$ Post""'
+
+. write_tab, results(320) table(S5) file(tab_s5_nocapitals) terms(x_us) labels(`lab')
+(36 observations deleted)
+
+. write_tab, results(320) table(S6) file(tab_s6_cluster_country) terms(x_us) labels(`lab') cluster(ADM0)
+(36 observations deleted)
+
+. write_tab, results(320) table(S7) file(tab_s7_two_post) terms(x_post1 x_post2) cluster(ADM0) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post1" "IHS(US aid p.c.) $\times$ Post2""')
+(24 observations deleted)
+
+. 
+end of do-file
+
+. do "$code/330_rob_placebos.do"          // Tables S10-S13, Figure S5
+
+. *==============================================================================
+. * 330_rob_placebos.do
+. * Placebo tests: Tables S10 (other donors), S11 (pooled non-US donors), S12
+. * (extreme weather as outcome), S13 (heatwave control) and Figure S5 (random
+. * reshuffling of months).
+. *
+. * Figure S5 uses an exact shortcut instead of re-running reghdfe per draw. In a
+. * balanced panel with region and country-month FE, the FE residual of
+. * y_im is y_im - ybar_i - ybar_c(i)m + ybar_c(i), and that of a_i * s_m (a_i =
+. * IHS aid, s_m = placebo post dummy) is (a_i - abar_c)(s_m - 10/21). Hence
+. *   beta(S) = sum_{m in S} A_m / D,  A_m = sum_i (a_i - abar_c) ytilde_im,
+. * with D constant across draws. The script checks that this formula
+. * reproduces the reghdfe coefficient for the true post period.
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_330.dta/.csv, $checks/330_placebo_draws.dta,
+. *        $tables/tab_s10_donors.tex, tab_s11_nonus.tex, tab_s12_weather.tex,
+. *        tab_s13_heatwave.tex, $figures/figS5_placebo_{inc,cnt,dth}.pdf/.png
+. *   Decisions: D14 (donor definitions), D19 (weather), D22 (placebo draws)
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. foreach v in us wb cn eu nonus {
+  2.     generate double x_`v' = ihs_`v' * post
+  3. }
+(42 missing values generated)
+(42 missing values generated)
+
+. 
+. res_open 330
+
+. run_grid, table(S10) regs(x_us x_wb x_cn x_eu) terms(x_us x_wb x_cn x_eu)
+
+. run_grid, table(S11) regs(x_us x_nonus)
+
+. run_grid, table(S12) regs(x_us) absorb(gid m) panels(wx) dep(none) ///
+>     outcomes(drought flood heatwave coldspell)
+
+. run_grid, table(S13) regs(x_us heatwave)
+
+. 
+. *------------------------- Figure S5: time reshuffle --------------------------
+. bysort cid: egen double abar = mean(ihs_us)        // balanced panel: equal weights
+
+. generate double adev = ihs_us - abar
+
+. generate double adev2 = adev^2
+
+. quietly summarize adev2 if et == 0
+
+. local D = r(sum) * (10 * (11/21)^2 + 11 * (10/21)^2)
+
+. 
+. tempfile draws
+
+. local first = 1
+
+. foreach p in inc cnt dth {
+  2.     local pre = cond("`p'" == "inc", "inc_", cond("`p'" == "cnt", "ihs_cnt_", "ihs_dth_"))
+  3.     foreach o of global outcomes {
+  4.         local y "`pre'`o'"
+  5.         quietly {
+  6.             bysort gid: egen double _yi  = mean(`y')
+  7.             bysort cm:  egen double _ycm = mean(`y')
+  8.             bysort cid: egen double _yc  = mean(`y')
+  9.             generate double _yt = `y' - _yi - _ycm + _yc
+ 10.             generate double _A  = adev * _yt
+ 11.         }
+ 12.         preserve
+ 13.         collapse (sum) A = _A, by(et)
+ 14.         tempfile Am
+ 15.         quietly save `Am'
+ 16.         quietly summarize A if et >= 0
+ 17.         scalar bt = r(sum) / `D'
+ 18.         restore
+ 19.         drop _yi _ycm _yc _yt _A
+ 20.         * check the shortcut against reghdfe for the true post period
+.         quietly reghdfe `y' x_us, absorb(gid cm) vce(cluster gid)
+ 21.         assert reldif(scalar(bt), _b[x_us]) < 1e-6
+ 22.         * draws: a random permutation of the 21 month labels; post = the 10 months
+.         * that receive the labels Feb-Nov 2025 (a random 10-month subset)
+.         preserve
+ 23.         clear
+ 24.         set seed $seed
+ 25.         quietly set obs `=$n_placebo * $n_months'
+ 26.         generate draw = ceil(_n / $n_months)
+ 27.         generate et = mod(_n - 1, $n_months) - 11
+ 28.         generate double u = runiform()
+ 29.         bysort draw (u): generate byte sel = _n > 11
+ 30.         quietly merge m:1 et using `Am', assert(match) nogenerate
+ 31.         collapse (sum) beta = A if sel, by(draw)
+ 32.         replace beta = beta / `D'
+ 33.         generate str3 panel = "`p'"
+ 34.         generate str3 outcome = "`o'"
+ 35.         generate double beta_true = scalar(bt)
+ 36.         if !`first' append using `draws'
+ 37.         save `draws', replace
+ 38.         local first = 0
+ 39.         quietly count if beta >= scalar(bt)
+ 40.         local share_one = r(N) / _N
+ 41.         quietly count if abs(beta) >= abs(scalar(bt))
+ 42.         local share_two = r(N) / _N
+ 43.         restore
+ 44.         res_post FS5 `p' share_one `o' `share_one' . . $n_placebo
+ 45.         res_post FS5 `p' share_two `o' `share_two' . . $n_placebo
+ 46.     }
+ 47. }
+(1,000 real changes made)
+(file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp not found)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+(1,000 real changes made)
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_330.csv saved
+
+. 
+. use `draws', clear
+
+. save "$checks/330_placebo_draws.dta", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/330_placebo_draws.dta saved
+
+. local nm_inc "Any ACLED event|Any Battle|Any Protest/Riot|Any VAC"
+
+. local nm_cnt "IHS(Total event counts)|IHS(event counts Battles)|IHS(Protest/Riots)|IHS(event counts VAC)"
+
+. local nm_dth "IHS(Total Fatalities)|IHS(fatalities Battles)|IHS(Protest/Riot Fatalities)|IHS(fatalities VAC)"
+
+. foreach p in inc cnt dth {
+  2.     local names "`nm_`p''"
+  3.     foreach o of global outcomes {
+  4.         gettoken t names : names, parse("|")
+  5.         if "`t'" == "|" gettoken t names : names, parse("|")
+  6.         quietly summarize beta_true if panel == "`p'" & outcome == "`o'", meanonly
+  7.         local bt = r(mean)
+  8.         quietly count if panel == "`p'" & outcome == "`o'" & beta >= `bt'
+  9.         local sh = r(N) / $n_placebo
+ 10.         twoway (kdensity beta if panel == "`p'" & outcome == "`o'", lcolor(dkgreen)), ///
+>             xline(`bt', lcolor(cranberry)) xtitle("Placebo coefficient", size(small)) ytitle("Density", size(small)) /
+> //
+>             title("Placebo timing: `t'", size(medsmall)) note("Share more extreme than true effect: `=string(`sh', "%5
+> .3f")'", size(vsmall)) ///
+>             legend(off) $gopts name(p_`p'_`o', replace) nodraw
+ 11.     }
+ 12.     graph combine p_`p'_all p_`p'_bat p_`p'_pr p_`p'_vac, cols(2) $gopts
+ 13.     graph export "$figures/figS5_placebo_`p'.pdf", replace
+ 14.     graph export "$figures/figS5_placebo_`p'.png", replace width(2000)
+ 15. }
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_inc.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_inc.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_cnt.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_cnt.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_dth.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS5_placebo_dth.png saved as PNG format
+
+. 
+. *------------------------------- Tables ---------------------------------------
+. write_tab, results(330) table(S10) file(tab_s10_donors) terms(x_wb x_cn x_eu) ///
+>     labels(`""IHS(WB p.c.) $\times$ Post" "IHS(CN p.c.) $\times$ Post" "IHS(European p.c.) $\times$ Post""')
+(76 observations deleted)
+
+. write_tab, results(330) table(S11) file(tab_s11_nonus) terms(x_us x_nonus) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post" "IHS(non-US p.c.) $\times$ Post""')
+(100 observations deleted)
+
+. write_tab, results(330) table(S12) file(tab_s12_weather) terms(x_us) panels(wx) ///
+>     outcomes(drought flood heatwave coldspell) collabels(`""ERA5: Drought" "ERA5: Flood" "ERA5: Heatwave" "ERA5: Colds
+> pell""') ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post""') fe(`""ADM1 FE" "Month FE""')
+(120 observations deleted)
+
+. write_tab, results(330) table(S13) file(tab_s13_heatwave) terms(x_us heatwave) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post" "Heatwave""')
+(100 observations deleted)
+
+. 
+end of do-file
+
+. do "$code/340_rob_treatment_def.do"     // Tables S16-S20, Figure S6
+
+. *==============================================================================
+. * 340_rob_treatment_def.do
+. * Alternative treatment definitions: Tables S16 (winsorized), S17 (log(1+x),
+. * log outcomes), S18 (aid levels), S19 (binary treatments), S20 (aid per person)
+. * and Figure S6 (alternative exposure windows).
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_340.dta/.csv, $tables/tab_s16_winsor.tex, tab_s17_log.tex,
+. *        tab_s18_levels.tex, tab_s19_binary.tex, tab_s20_perperson.tex,
+. *        $figures/figS6_windows_{inc,cnt,dth}.pdf/.png
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. generate double x_usw = ihs_us_w   * post
+
+. generate double x_log = log_us     * post
+
+. generate double x_lvl = ihs_us_lvl * post
+
+. generate double x_pp  = ihs_us_pp  * post
+
+. generate double x_bin = .
+(18,270 missing values generated)
+
+. 
+. res_open 340
+
+. run_grid, table(S16) regs(x_usw)
+
+. run_grid, table(S17) regs(x_log) dep(inc_ lcnt_ ldth_)
+
+. run_grid, table(S18) regs(x_lvl)
+
+. foreach b in "p75pc treat_p75" "p75lvl treat_lvl_p75" "any treat_any" {
+  2.     gettoken nm v : b
+  3.     quietly replace x_bin = `v' * post
+  4.     run_grid, table(S19) regs(x_bin) names(`nm')
+  5. }
+
+. run_grid, table(S20) regs(x_pp)
+
+. foreach y0 in 2015 2016 2017 2018 2019 2020 {
+  2.     capture drop x_win
+  3.     generate double x_win = ihs_us_y`y0' * post
+  4.     run_grid, table(FS6_`y0') regs(x_win)
+  5. }
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_340.csv saved
+
+. 
+. write_tab, results(340) table(S16) file(tab_s16_winsor) terms(x_usw) ///
+>     labels(`""IHS(US aid p.c. Wins.) $\times$ Post""')
+(144 observations deleted)
+
+. write_tab, results(340) table(S17) file(tab_s17_log) terms(x_log) ///
+>     labels(`""log(US aid p.c.) $\times$ Post""')
+(144 observations deleted)
+
+. write_tab, results(340) table(S18) file(tab_s18_levels) terms(x_lvl) ///
+>     labels(`""IHS(US aid level) $\times$ Post""')
+(144 observations deleted)
+
+. write_tab, results(340) table(S19) file(tab_s19_binary) terms(p75pc p75lvl any) ///
+>     labels(`""1[US aid p.c. $>$ p75] $\times$ Post" "1[US aid level $>$ p75] $\times$ Post" "1[US aid $>$ 0] $\times$ 
+> Post""')
+(120 observations deleted)
+
+. write_tab, results(340) table(S20) file(tab_s20_perperson) terms(x_pp) ///
+>     labels(`""IHS(US aid p.p.) $\times$ Post""')
+(144 observations deleted)
+
+. 
+. *------------------------------- Figure S6 ------------------------------------
+. use "$checks/results_340.dta", clear
+
+. keep if substr(table, 1, 4) == "FS6_"
+(84 observations deleted)
+
+. generate y0 = real(substr(table, 5, 4))
+
+. generate xpos = y0 - 2014                    // 1 = 2015-20 ... 6 = 2020 only
+
+. generate double l95 = b - 1.96 * se
+
+. generate double h95 = b + 1.96 * se
+
+. local t_all "All events"
+
+. local t_bat "Battles"
+
+. local t_pr  "Protests and riots"
+
+. local t_vac "Violence against civilians"
+
+. foreach p in inc cnt dth {
+  2.     local k = 0
+  3.     foreach o of global outcomes {
+  4.         local ++k
+  5.         local L : word `k' of A B C D
+  6.         twoway (rcap l95 h95 xpos if panel == "`p'" & outcome == "`o'", lcolor(gs7)) ///
+>                (scatter b xpos if panel == "`p'" & outcome == "`o'" & y0 != 2017, mcolor(navy)) ///
+>                (scatter b xpos if panel == "`p'" & outcome == "`o'" & y0 == 2017, mcolor(cranberry) msymbol(D)), ///
+>             yline(0, lcolor(black)) xlabel(1 "15-20" 2 "16-20" 3 "17-20" 4 "18-20" 5 "19-20" 6 "20", labsize(small)) /
+> //
+>             xtitle("Exposure window", size(small)) ytitle("Coefficient", size(small)) ///
+>             title("`L'. `t_`o''", size(medsmall)) legend(off) $gopts name(w_`p'_`o', replace) nodraw
+  7.     }
+  8.     local ttl = cond("`p'" == "inc", "Incidence", cond("`p'" == "cnt", "Incidence counts", "Intensity (deaths)"))
+  9.     graph combine w_`p'_all w_`p'_bat w_`p'_pr w_`p'_vac, cols(2) $gopts title("`ttl'", size(medsmall)) ///
+>         note("Red diamond: main window (2017-2020). Whiskers: 95% CI.", size(vsmall))
+ 10.     graph export "$figures/figS6_windows_`p'.pdf", replace
+ 11.     graph export "$figures/figS6_windows_`p'.png", replace width(2000)
+ 12. }
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_inc.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_inc.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_cnt.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_cnt.png saved as PNG format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_dth.pdf saved as PDF format
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/figS6_windows_dth.png saved as PNG format
+
+. 
+end of do-file
+
+. do "$code/350_heterogeneity.do"         // Tables S21, S22, S24, S25
+
+. *==============================================================================
+. * 350_heterogeneity.do
+. * Mechanisms and heterogeneity: Tables S21 (aid sectors), S22 (aid types),
+. * S24 (high vs low executive constraints) and S25 (high vs low Chinese aid).
+. *
+. *   In : $build/analysis_adm1_month.dta
+. *   Out: $checks/results_350.dta/.csv, $tables/tab_s21_sectors.tex,
+. *        tab_s22_types.tex, tab_s24_institutions.tex, tab_s25_china.tex
+. *   Decisions: D12, D13, D16, D17
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. use "$build/analysis_adm1_month.dta", clear
+
+. foreach s in eco soc prod oth gov hum ecodev othtype {
+  2.     generate double x_`s' = ihs_us_`s' * post
+  3. }
+
+. generate double x_hi   = ihs_us * post * (high_xconst == 1) if !missing(high_xconst)
+(1,764 missing values generated)
+
+. generate double x_lo   = ihs_us * post * (high_xconst == 0) if !missing(high_xconst)
+(1,764 missing values generated)
+
+. generate double x_chhi = ihs_us * post * (china_high == 1)
+
+. generate double x_chlo = ihs_us * post * (china_high == 0)
+
+. 
+. res_open 350
+
+. run_grid, table(S21) regs(x_eco x_soc x_prod x_oth)
+
+. run_grid, table(S22) regs(x_ecodev x_gov x_hum x_othtype)
+
+. 
+. * Split-coefficient regressions with a Wald test of equality
+. foreach spec in "S24 x_hi x_lo" "S25 x_chhi x_chlo" {
+  2.     tokenize `spec'
+  3.     local cond = cond("`1'" == "S24", "if !missing(high_xconst)", "")
+  4.     foreach p in inc cnt dth {
+  5.         local pre = cond("`p'" == "inc", "inc_", cond("`p'" == "cnt", "ihs_cnt_", "ihs_dth_"))
+  6.         foreach o of global outcomes {
+  7.             quietly reghdfe `pre'`o' `2' `3' `cond', absorb(gid cm) vce(cluster gid)
+  8.             res_post_reg, table(`1') panel(`p') outcome(`o') terms(`2' `3')
+  9.             quietly test `2' = `3'
+ 10.             res_post `1' `p' pval_eq `o' `r(p)' . . `e(N)'
+ 11.         }
+ 12.     }
+ 13. }
+
+. res_close
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/results_350.csv saved
+
+. 
+. write_tab, results(350) table(S21) file(tab_s21_sectors) terms(x_eco x_soc x_prod x_oth) ///
+>     labels(`""IHS(US aid p.c., ECO) $\times$ Post" "IHS(US aid p.c., SOC) $\times$ Post" "IHS(US aid p.c., PROD) $\tim
+> es$ Post" "IHS(US aid p.c., Other) $\times$ Post""')
+(120 observations deleted)
+
+. write_tab, results(350) table(S22) file(tab_s22_types) terms(x_ecodev x_gov x_hum x_othtype) ///
+>     labels(`""IHS(US aid p.c., ECODEV) $\times$ Post" "IHS(US aid p.c., GOV) $\times$ Post" "IHS(US aid p.c., HUM) $\t
+> imes$ Post" "IHS(US aid p.c., Other) $\times$ Post""')
+(120 observations deleted)
+
+. write_tab, results(350) table(S24) file(tab_s24_institutions) terms(x_hi x_lo) pval(pval_eq) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post (High exec. constraints)" "IHS(US aid p.c.) $\times$ Post (Low exec. cons
+> traints)""')
+(132 observations deleted)
+
+. write_tab, results(350) table(S25) file(tab_s25_china) terms(x_chhi x_chlo) pval(pval_eq) ///
+>     labels(`""IHS(US aid p.c.) $\times$ Post (High China p.c.)" "IHS(US aid p.c.) $\times$ Post (Low China p.c.)""')
+(132 observations deleted)
+
+. 
+end of do-file
+
+. do "$code/360_rob_gdelt.do"             // Tables S14-S15 (skipped until GDELT is in)
+
+. *==============================================================================
+. * 360_rob_gdelt.do
+. * Alternative event data: Table S14 (main specification with ACLED and GDELT
+. * outcomes) and Table S15 (summary statistics). The Sinai region with the
+. * extreme GDELT battle reporting is dropped (N = 18,249 = 18,270 - 21).
+. * Also compares GDELT construction choices with the published Table S15 (D20).
+. * Skipped, with a message, if the GDELT extract has not been processed.
+. *
+. *   In : $build/analysis_adm1_month.dta, $build/gdelt_adm1_month.dta,
+. *        $code/inputs/published_table_s15.csv
+. *   Out: $checks/results_360.dta/.csv, $tables/tab_s14_gdelt.tex, tab_s15_gdelt_summary.tex,
+. *        $tables/check_gdelt_choices.tex, $checks/360_gdelt_choices.csv
+. *   Decisions: D20
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. capture confirm file "$build/gdelt_adm1_month.dta"
+
+. if _rc {
+.     display as text "360_rob_gdelt.do: no GDELT data yet; skipping (see README_gdelt.md)."
+360_rob_gdelt.do: no GDELT data yet; skipping (see README_gdelt.md).
+.     exit
+
+end of do-file
+
+. do "$code/380_compare_published.do"     // every coefficient vs the published one
+
+. *==============================================================================
+. * 380_compare_published.do
+. * Compares every replicated coefficient with the published one (transcribed in
+. * inputs/published_coefficients.csv) and summarises the match by table.
+. *
+. *   In : $checks/results_{300,310,320,330,340,350,360}.dta (360 only once GDELT is in), $code/inputs/published_coeffic
+> ients.csv
+. *   Out: $checks/380_coefficients_vs_published.csv, $tables/check_match_by_table.tex,
+. *        $figures/check_scatter_published.pdf/.png
+. * Match criteria: "exact" if our coefficient rounds to the published 3-decimal
+. * value (|diff| <= 0.0005); "close" if |diff| <= 0.002. Significance is compared
+. * at the 10% level, using t = b/se for the published values.
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. clear
+
+. foreach r in 300 310 320 330 340 350 360 {
+  2.     capture confirm file "$checks/results_`r'.dta"
+  3.     if !_rc append using "$checks/results_`r'.dta"
+  4.     else display as text "380: results_`r' not found (GDELT step skipped?); its table is left out."
+  5. }
+380: results_360 not found (GDELT step skipped?); its table is left out.
+
+. * Table S9 = block differences of the main event study (counts, treated > p75)
+. replace table = "S9" if table == "ES_p75" & panel == "cnt" & strpos(term, "v") > 0
+(24 real changes made)
+
+. tempfile ours
+
+. save `ours'
+file C:\Users\matia\AppData\Local\Temp\ST_4c84_000001.tmp saved as .dta format
+
+. 
+. levelsof table, local(have) clean
+ES_any ES_p75 FS5 FS6_2015 FS6_2016 FS6_2017 FS6_2018 FS6_2019 FS6_2020 S10 S11 S12 S13 S16 S17 S18 S19 S20 S21 S22 S24 
+> S25 S4 S5 S6 S7 S9
+
+. import delimited using "$code/inputs/published_coefficients.csv", varnames(1) clear stringcols(1 2 3 4)
+(encoding automatically selected: ISO-8859-1)
+(6 vars, 410 obs)
+
+. generate byte _keep = 0
+
+. foreach t of local have {
+  2.     replace _keep = 1 if table == "`t'"
+  3. }
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(36 real changes made)
+(24 real changes made)
+(4 real changes made)
+(24 real changes made)
+(12 real changes made)
+(12 real changes made)
+(12 real changes made)
+(36 real changes made)
+(12 real changes made)
+(48 real changes made)
+(48 real changes made)
+(24 real changes made)
+(24 real changes made)
+(12 real changes made)
+(12 real changes made)
+(12 real changes made)
+(24 real changes made)
+(24 real changes made)
+
+. keep if _keep
+(10 observations deleted)
+
+. drop _keep
+
+. merge 1:1 table panel term outcome using `ours', keep(master match)
+(variable table was str3, now str16 to accommodate using data's values)
+(variable panel was str3, now str8 to accommodate using data's values)
+(variable term was str9, now str16 to accommodate using data's values)
+(variable outcome was str9, now str10 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               400  (_merge==3)
+    -----------------------------------------
+
+. quietly count if _merge == 1
+
+. if r(N) > 0 {
+.     display as error "Published coefficients without a replicated counterpart:"
+.     list table panel term outcome if _merge == 1, clean noobs
+.     exit 459
+. }
+
+. drop _merge
+
+. generate double diff     = b - b_pub
+
+. generate byte   exact    = abs(diff) <= 0.0005 + 1e-9
+
+. generate byte   close    = abs(diff) <= 0.002 + 1e-9
+
+. generate byte   samesign = sign(round(b, 0.001)) == sign(b_pub) | (round(b, 0.001) == 0 & b_pub == 0)
+
+. generate byte   sig_pub  = abs(b_pub / se_pub) >= 1.645 if se_pub > 0
+(1 missing value generated)
+
+. generate byte   sig_ours = p < 0.10
+
+. generate byte   samesig  = sig_pub == sig_ours if !missing(sig_pub)
+(1 missing value generated)
+
+. generate double se_ratio = se / se_pub if se_pub > 0
+(1 missing value generated)
+
+. sort table panel term outcome
+
+. export delimited using "$checks/380_coefficients_vs_published.csv", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/checks/380_coefficients_vs_published.csv saved
+
+. 
+. * Summary by table
+. generate tabnum = real(substr(table, 2, .))
+
+. preserve
+
+. collapse (count) n = b (mean) exact close samesign samesig (max) maxdiff = diff ///
+>     (median) se_ratio, by(table tabnum)
+
+. sort tabnum
+
+. tempname fh
+
+. file open `fh' using "$tables/check_match_by_table.tex", write replace
+
+. file write `fh' "\begin{tabular}{lrrrrrr}" _n "\toprule" _n ///
+>     "Table & Coefs. & Exact (\%) & Within 0.002 (\%) & Same sign (\%) & Same 10\% signif. (\%) & Median SE ratio \\" _
+> n "\midrule" _n
+
+. forvalues i = 1/`=_N' {
+  2.     file write `fh' "`=table[`i']' & `=n[`i']' & `=string(100*exact[`i'], "%5.0f")' & " ///
+>         "`=string(100*close[`i'], "%5.0f")' & `=string(100*samesign[`i'], "%5.0f")' & " ///
+>         "`=string(100*samesig[`i'], "%5.0f")' & `=string(se_ratio[`i'], "%5.2f")' \\" _n
+  3. }
+
+. restore
+
+. quietly count
+
+. local N = r(N)
+
+. foreach v in exact close samesign samesig {
+  2.     quietly summarize `v'
+  3.     local m_`v' = string(100 * r(mean), "%5.0f")
+  4. }
+
+. quietly summarize se_ratio, detail
+
+. file write `fh' "\midrule" _n "All & `N' & `m_exact' & `m_close' & `m_samesign' & `m_samesig' & `=string(r(p50), "%5.2
+> f")' \\" _n ///
+>     "\bottomrule" _n "\end{tabular}" _n
+
+. file close `fh'
+
+. display as result "Coefficients compared: `N'; exact `m_exact'%; within 0.002 `m_close'%; same sign `m_samesign'%."
+Coefficients compared: 400; exact 28%; within 0.002 71%; same sign 90%.
+
+. 
+. * Headline numbers as LaTeX macros, \input by the report
+. quietly summarize close if inlist(table, "S4", "S5", "S6", "S7", "S16", "S17", "S18")
+
+. local m_core = string(100 * r(mean), "%5.0f")
+
+. quietly summarize exact if table == "S4"
+
+. local m_s4exact = string(100 * r(mean), "%5.0f")
+
+. file open `fh' using "$tables/num_match.tex", write replace
+
+. file write `fh' "\newcommand{\NumCoefs}{`N'}" _n "\newcommand{\PctExact}{`=strtrim("`m_exact'")'}" _n ///
+>     "\newcommand{\PctClose}{`=strtrim("`m_close'")'}" _n "\newcommand{\PctSign}{`=strtrim("`m_samesign'")'}" _n ///
+>     "\newcommand{\PctSig}{`=strtrim("`m_samesig'")'}" _n "\newcommand{\PctCoreClose}{`=strtrim("`m_core'")'}" _n ///
+>     "\newcommand{\PctSFourExact}{`=strtrim("`m_s4exact'")'}" _n
+
+. file close `fh'
+
+. 
+. * Scatter: replicated vs published coefficients
+. twoway (function y = x, range(-0.06 0.17) lcolor(gs10) lpattern(dash)) ///
+>        (scatter b b_pub if !inlist(table, "S19", "S20", "S9"), msize(small) mcolor(navy%60)) ///
+>        (scatter b b_pub if inlist(table, "S19", "S20", "S9"), msize(small) mcolor(cranberry%60)), ///
+>     xtitle("Published coefficient") ytitle("Replicated coefficient") ///
+>     legend(order(2 "Continuous treatment (S4-S18, S21-S25)" 3 "Binary/per-person/blocks (S9, S19, S20)") rows(2) size(
+> small)) $gopts
+
+. graph export "$figures/check_scatter_published.pdf", replace
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/check_scatter_published.pdf saved as PDF format
+
+. graph export "$figures/check_scatter_published.png", replace width(1600)
+file C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/figures/check_scatter_published.png saved as PNG format
+
+. 
+end of do-file
+
+. do "$code/390_export_overleaf.do"       // copy tables and figures to Overleaf
+
+. *==============================================================================
+. * 390_export_overleaf.do
+. * Copies the generated tables (.tex) and figures (.pdf) to the Overleaf
+. * project, which \inputs them from 01.1_replication_outputs/.
+. *
+. *   In : every .tex in $tables and every .pdf in $figures
+. *   Out: the same files in $ol_out/tables and $ol_out/figures
+. *==============================================================================
+. if "$code" == "" do "C:/Users/matia/dev/USAID_cuts/01_replication_code/_config.do"
+
+. 
+. capture mkdir "$ol_out"
+
+. capture mkdir "$ol_out/tables"
+
+. capture mkdir "$ol_out/figures"
+
+. local n = 0
+
+. local tex : dir "$tables" files "*.tex"
+
+. foreach f of local tex {
+  2.     copy "$tables/`f'" "$ol_out/tables/`f'", replace
+  3.     local ++n
+  4. }
+
+. local pdf : dir "$figures" files "*.pdf"
+
+. foreach f of local pdf {
+  2.     copy "$figures/`f'" "$ol_out/figures/`f'", replace
+  3.     local ++n
+  4. }
+
+. display as result "Copied `n' files to $ol_out"
+Copied 36 files to C:/Users/matia/Carballidoportesm Dropbox/M Carballido Portes/Aplicaciones/Overleaf/USAID/01.1_replica
+> tion_outputs
+
+. 
+end of do-file
+
+. 
+. display as result "Replication run finished $S_DATE $S_TIME"
+Replication run finished  3 Dec 2026 22:32:46
+
+. log close master
+      name:  master
+       log:  C:/Users/matia/dev/USAID_cuts/01.1_replication_outputs/logs/replication_run.log
+  log type:  text
+ closed on:   3 Dec 2026, 22:32:46
+------------------------------------------------------------------------------------------------------------------------
